@@ -1,13 +1,13 @@
 {
- "version": 10,
+ "version": 11,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 9,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v10/DreamKeepers-Beta-Update-v9-auf-v10.zip",
- "updateBytes": 26530226,
- "updateSha256": "0bbd7e13549e6c919c10a5e236f08bc933789dbc32bbabc83dced2f5e171db33",
- "notesDe": "Neu: Jedes Update kommt jetzt direkt im Spiel an.",
- "notesEn": "New: every update now arrives right in the game.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v10/DreamKeepers-Beta.zip",
- "fullBytes": 599456328,
- "fullSha256": "facf168bdaa5618141c2d311bad6c7bbb62d5e9600cad0cab07900f2e27cf2d9"
+ "updateFrom": 10,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v11/DreamKeepers-Beta-Update-v10-auf-v11.zip",
+ "updateBytes": 26739174,
+ "updateSha256": "c89be21514ed6cb5b05a312dda5b7cf2c6f818a0c2b6d344d368c9c6624c1aef",
+ "notesDe": "Neu: Neustart nach Sprachwechsel läuft zuverlässig.",
+ "notesEn": "New: the restart after a language change is reliable.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v11/DreamKeepers-Beta.zip",
+ "fullBytes": 599439280,
+ "fullSha256": "7913013749d42bebb844b46c52aeeb2c2b4539af121d1bc9f60ececa345b3979"
 }
