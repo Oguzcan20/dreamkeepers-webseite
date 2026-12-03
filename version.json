@@ -1,13 +1,13 @@
 {
- "version": 12,
+ "version": 13,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 11,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v12/DreamKeepers-Beta-Update-v11-auf-v12.zip",
- "updateBytes": 26511684,
- "updateSha256": "69003b71e991174e5e0a0ab12da8e6c41e19737759113534d53f652412bef234",
- "notesDe": "Der Riss: Ein Versuch dauert jetzt 60 echte Sekunden bei 1x (30 bei 2x, 20 bei 3x). Wochen-Stufen und Gold sind daran angepasst.",
- "notesEn": "The Rift: a try now lasts 60 real seconds at 1x (30 at 2x, 20 at 3x). Weekly tiers and gold are adjusted to it.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v12/DreamKeepers-Beta.zip",
- "fullBytes": 599439274,
- "fullSha256": "59bee613dc01328f1bc2ed3ecfc57104fb3360b8477025fc959cfbbb4dfc54e5"
+ "updateFrom": 12,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v13/DreamKeepers-Beta-Update-v12-auf-v13.zip",
+ "updateBytes": 26518531,
+ "updateSha256": "b8e550887739650ea30d07775a83b0859f64038ddda0c489516511c66d1cb3ec",
+ "notesDe": "Die Standardangriffe der Hüter haben jetzt Namen (Hüter-Ansicht und Sammlung).",
+ "notesEn": "The keepers' basic attacks now have names (keeper view and collection).",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v13/DreamKeepers-Beta.zip",
+ "fullBytes": 599444700,
+ "fullSha256": "0fe60af910f7185c2ae02c6cc6f1acaa572b4ac49660ef6d44abf99e16c4850d"
 }
