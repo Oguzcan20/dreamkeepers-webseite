@@ -1,10 +1,13 @@
 {
- "version": 9,
+ "version": 10,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 8,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v9/DreamKeepers-Beta-Update-v8-auf-v9.zip",
- "updateBytes": 26531050,
- "updateSha256": "ff046e10637e96fd911bbec8c7a15672281e0414409e98585fb6f1708e3645c6",
- "notesDe": "Neu: kleine Verbesserungen am Update im Spiel.",
- "notesEn": "New: small improvements to the in-game update."
+ "updateFrom": 9,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v10/DreamKeepers-Beta-Update-v9-auf-v10.zip",
+ "updateBytes": 26530226,
+ "updateSha256": "0bbd7e13549e6c919c10a5e236f08bc933789dbc32bbabc83dced2f5e171db33",
+ "notesDe": "Neu: Jedes Update kommt jetzt direkt im Spiel an.",
+ "notesEn": "New: every update now arrives right in the game.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v10/DreamKeepers-Beta.zip",
+ "fullBytes": 599456328,
+ "fullSha256": "facf168bdaa5618141c2d311bad6c7bbb62d5e9600cad0cab07900f2e27cf2d9"
 }
