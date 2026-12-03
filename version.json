@@ -1,0 +1,10 @@
+{
+ "version": 8,
+ "page": "https://dreamkeepers.de/beta.html",
+ "updateFrom": 7,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v8/DreamKeepers-Beta-Update-v7-auf-v8.zip",
+ "updateBytes": 205371934,
+ "updateSha256": "9c4ba75bdfc912b08244c98623b4fb31f88f4800786d438238657ab80b2d9c97",
+ "notesDe": "Neu: Das Spiel meldet Updates jetzt selbst.",
+ "notesEn": "New: the game now tells you about updates itself."
+}
