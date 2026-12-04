@@ -150,7 +150,7 @@ section { padding: 70px 0; }
 @media (max-width: 520px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .card { padding: 7px 7px 11px; min-width: 0; }
-  .card h3 { font-size: .86rem; letter-spacing: .01em; overflow-wrap: anywhere; hyphens: auto; }
+  .card h3 { font-size: .86rem; letter-spacing: .01em; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
   .card .meta { flex-direction: column; gap: 0; font-size: .78rem; }
 }
 .rar { font-weight: 600; }
