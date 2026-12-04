@@ -1,13 +1,13 @@
 {
- "version": 15,
+ "version": 16,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 14,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v15/DreamKeepers-Beta-Update-v14-auf-v15.zip",
- "updateBytes": 205245185,
- "updateSha256": "cfec01b05a958ae4663a405f0e91d7c5c888bbd7d66f0ff965318d861271d1ff",
- "notesDe": "Neu: Community (Einstellungen, Konto-Kasten) verbindet dein Konto mit dreamkeepers.de. Zugreihenfolge im Kampf jetzt schmal am rechten Rand.",
- "notesEn": "New: Community (settings, account box) links your account with dreamkeepers.de. Turn order in battle is now a slim column at the right edge.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v15/DreamKeepers-Beta.zip",
- "fullBytes": 599556937,
- "fullSha256": "257be367bba62b361d7944b5dd2aa13e4a5fbe0b48a5e3e3f1c3f17fa00f9a74"
+ "updateFrom": 15,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v16/DreamKeepers-Beta-Update-v15-auf-v16.zip",
+ "updateBytes": 204693779,
+ "updateSha256": "fa2399cb0068a9df7e97a813a874dce6c6a2e7069df62dd51856185e2aa5df4e",
+ "notesDe": "Neu im Kampf: Effekte wie Verbrennung, Vergiftung und Rüstungsbruch, mit Zeichen an Karte und Lebensbalken.",
+ "notesEn": "New in battle: effects such as Burn, Poison and Armor Break, shown as marks on cards and health bars.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v16/DreamKeepers-Beta.zip",
+ "fullBytes": 599558677,
+ "fullSha256": "09a567496d795fd5f064861efb510b1a89c7161a03ec16e5a7573b8db2ab97ab"
 }
