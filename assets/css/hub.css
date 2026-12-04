@@ -1,0 +1,90 @@
+/* DreamKeepers – Spieler-Portal „Mein Konto“. Ergänzt site.css; eigene Klassen beginnen mit "hub". */
+.hub-section { padding-top: 20px; }
+.hub-section + .hub-section { padding-top: 0; }
+.hub { max-width: 980px; margin: 0 auto; padding: 32px 36px; }
+.hub [hidden] { display: none !important; }
+.hub h2 { font-size: 1.45rem; }
+.hub h2:focus { outline: none; }
+.hub h2[tabindex] { scroll-margin-top: 96px; }   /* nicht unter der festen Kopfzeile landen */
+.hub h3 { margin-top: 1.8em; font-size: 1.12rem; }
+.hub-working { cursor: progress; }
+.hub-working button { opacity: .6; cursor: progress; }
+.hub-small { font-size: .9rem; }
+.hub-lead { font-size: 1.08rem; color: #d9d0ea; }
+.hub-points { padding-left: 1.3em; margin: 0 0 1.4em; }
+.hub-points li { margin: .35em 0; }
+.hub .steps { margin: 0 0 1.2em; }
+
+/* Meldungen */
+.hub-msg { margin: 14px 0 0; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255, 255, 255, .04); }
+.hub-msg:empty { display: none; }
+.hub-msg.hub-bad { border-color: rgba(255, 125, 155, .6); background: rgba(255, 125, 155, .08); color: #ffd3dc; }
+
+/* Code-Eingabe */
+.hub-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 14px; }
+.hub-form label { flex: 1 1 100%; font-family: var(--head); letter-spacing: .08em; color: var(--gold-hi); margin-bottom: -4px; }
+.hub-form input {
+  flex: 0 1 280px; min-width: 0; padding: 13px 18px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); font: 600 1.5rem/1.2 var(--body); letter-spacing: .18em; text-transform: uppercase;
+}
+.hub-form input::placeholder { color: rgba(169, 159, 191, .55); }
+.hub-foot { margin: 26px 0 0; }
+.hub-linkbtn { background: none; border: 0; padding: 0; font: inherit; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.hub-linkbtn:hover { color: var(--gold-hi); }
+
+/* Prüfzahl */
+.hub-check { margin: 22px 0; text-align: center; }
+.hub-check-label { display: block; font-family: var(--head); letter-spacing: .3em; font-size: .8rem; color: var(--gold); margin-bottom: 6px; }
+.hub-check-num {
+  display: inline-block; min-width: 4.6em; padding: 10px 26px 10px 38px; border-radius: 14px; border: 1px solid var(--gold-hi);
+  background: rgba(216, 180, 106, .1); font: 600 clamp(2.4rem, 9vw, 3.4rem)/1.1 var(--head); letter-spacing: .28em; color: #fff3cf;
+}
+
+/* Kopf von „Mein Konto“ */
+.hub-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 14px 24px; }
+.hub-head h2 { margin-bottom: .2em; }
+.hub-head p { margin: 0; }
+.hub-name { font-size: 1.08rem; }
+.hub-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hub-confirm { margin-top: 18px; padding: 16px 18px; border-radius: 12px; border: 1px dashed rgba(255, 195, 94, .7); background: rgba(255, 195, 94, .08); }
+.hub-confirm p { margin: 0 0 12px; }
+.hub-confirm p:last-child { margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Zahlen */
+.hub-stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.hub-stat { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hub-stat-label { color: var(--muted); font-size: .9rem; }
+.hub-stat-value { font: 600 1.7rem/1.2 var(--head); color: var(--gold-hi); overflow-wrap: anywhere; }
+.hub-stat-of { font: 400 .95rem var(--body); color: var(--muted); letter-spacing: 0; }
+.hub-stat-unit { color: var(--muted); font-size: .85rem; }
+.hub-bar { display: block; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); overflow: hidden; margin-top: 8px; }
+.hub-bar span { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--gold), var(--gold-hi)); }
+
+/* Karten: Team und Sammlung */
+.hub-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.hub-cards li { min-width: 0; display: flex; }
+.hub-card { display: block; text-decoration: none; cursor: default; }
+a.hub-card { cursor: pointer; }
+.hub-card .pic { display: block; }
+.hub-card-name { display: block; font: 600 .86rem/1.25 var(--head); letter-spacing: .01em; margin: 11px 4px 3px; overflow-wrap: anywhere; hyphens: auto; }
+.hub-card-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; margin: 0 4px; font-size: .84rem; color: var(--muted); }
+.hub-card-count { display: block; margin: 3px 4px 0; font-size: .8rem; color: var(--muted); }
+.hub-stars { color: var(--gold-hi); letter-spacing: .06em; white-space: nowrap; }
+.hub-card.hub-missing { opacity: .5; }
+.hub-card.hub-missing .pic img:not(.crystal) { filter: grayscale(1); }
+.hub-card.hub-missing:hover, .hub-card.hub-missing:focus-visible { opacity: 1; }
+.hub-card.hub-other:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.hub-card.hub-other .pic { display: grid; place-items: center; background: rgba(255, 255, 255, .03); }
+.hub-card.hub-other .pic img { width: 38%; height: auto; object-fit: contain; opacity: .45; }
+
+@media (max-width: 640px) {
+  .hub { padding: 22px 16px; }
+  .hub-form input { flex: 1 1 100%; font-size: 1.3rem; }
+  .hub-form .btn { flex: 1 1 100%; justify-content: center; }
+  .hub-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub-stat { padding: 12px 12px 11px; }
+  .hub-stat-value { font-size: 1.35rem; }
+  .hub-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hub-actions { width: 100%; }
+  .hub-actions .btn { flex: 1 1 auto; justify-content: center; }
+}

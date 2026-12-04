@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spieler-Portal – DreamKeepers</title>
-<meta name="description" content="Bald: Ranglisten und Spielerprofil von DreamKeepers im Browser.">
+<meta name="description" content="Dein DreamKeepers-Konto im Browser: Fortschritt, Team und Sammlung.">
 <meta name="theme-color" content="#07060d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://player-auth.services.api.unity.com https://cloud-code.services.api.unity.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/hub.css">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -27,19 +30,112 @@
 <main id="inhalt">
   <div class="page-head wrap">
     <h1>Spieler-<span class="gold">Portal</span></h1>
-    <p>Bald kannst du hier im Browser die Ranglisten und dein Profil ansehen.</p>
+    <p>Dein Fortschritt aus dem Spiel, hier im Browser.</p>
   </div>
-  <section style="padding-top:20px">
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="hub frame" id="hub">
+        <noscript>
+          <h2>Mein Konto</h2>
+          <p>Für „Mein Konto“ bitte JavaScript einschalten.</p>
+        </noscript>
+
+        <div data-view="load" hidden>
+          <h2 tabindex="-1">Mein Konto</h2>
+          <p class="muted" role="status">Einen Moment …</p>
+        </div>
+
+        <div data-view="off" hidden>
+          <h2 tabindex="-1">Mein Konto</h2>
+          <p>„Mein Konto“ ist gerade ausgeschaltet. Deinen Fortschritt findest du im Spiel.</p>
+        </div>
+
+        <div data-view="fail" hidden>
+          <h2 tabindex="-1">Mein Konto</h2>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="fail-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-gold" data-act="retry">Noch einmal versuchen</button></p>
+        </div>
+
+        <div data-view="intro" hidden>
+          <h2 tabindex="-1">Mein Konto</h2>
+          <p class="hub-lead">Sieh dir deinen Fortschritt, dein Team und deine Sammlung im Browser an.</p>
+          <ul class="hub-points">
+            <li>Du verbindest diese Seite mit einem Code aus dem Spiel. Kein Passwort, keine neue Registrierung.</li>
+            <li>Die Seite kann nur lesen. Sie kann deinen Spielstand nicht ändern und dein Konto nicht löschen.</li>
+            <li>Du kannst die Verbindung jederzeit trennen: hier oder im Spiel.</li>
+          </ul>
+          <p><button type="button" class="btn btn-gold" data-act="start">Mit dem Spiel verbinden</button></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="intro-msg"></p>
+          <p class="muted hub-small">Erst mit diesem Knopf nimmt die Seite Kontakt zu den Online-Diensten des Spiels auf (Unity Gaming Services) und merkt sich eine Anmeldung in diesem Browser. Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</p>
+        </div>
+
+        <div data-view="code" hidden>
+          <h2 tabindex="-1">Code aus dem Spiel eingeben</h2>
+          <ol class="steps">
+            <li>Öffne das Spiel und tippe oben rechts auf das <strong>Zahnrad</strong>.</li>
+            <li>Wähle im Kontobereich <strong>„Community“</strong> und tippe auf <strong>„Code erzeugen“</strong>. Der Code gilt 10 Minuten.</li>
+            <li>Gib den Code hier ein und bestätige danach die Verbindung im Spiel.</li>
+          </ol>
+          <form class="hub-form" data-form="code" novalidate>
+            <label for="hub-code">Code</label>
+            <input id="hub-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX" aria-describedby="hub-code-msg">
+            <button type="submit" class="btn btn-gold">Code prüfen</button>
+          </form>
+          <p class="hub-msg" role="status" aria-live="polite" id="hub-code-msg" data-out="code-msg"></p>
+          <p class="hub-foot"><button type="button" class="hub-linkbtn" data-act="forget">Anmeldung in diesem Browser löschen</button></p>
+        </div>
+
+        <div data-view="wait" hidden>
+          <h2 tabindex="-1">Jetzt im Spiel bestätigen</h2>
+          <p data-out="wait-who"></p>
+          <p class="hub-check"><span class="hub-check-label">Prüfzahl</span><span class="hub-check-num" data-out="check"></span></p>
+          <p>Im Spiel erscheint dieselbe Prüfzahl. Stimmt sie überein, tippe dort auf <strong>„Ja, verbinden“</strong>. Zeigt das Spiel eine andere Zahl, tippe dort auf „Nein, ablehnen“.</p>
+          <p class="muted" data-out="wait-time"></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="wait-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-ghost" data-act="cancel">Abbrechen</button></p>
+        </div>
+
+        <div data-view="account" hidden>
+          <div class="hub-head">
+            <div>
+              <h2 tabindex="-1">Mein Konto</h2>
+              <p class="hub-name" data-out="name"></p>
+              <p class="muted hub-small" data-out="saved"></p>
+            </div>
+            <p class="hub-actions">
+              <button type="button" class="btn btn-ghost btn-small" data-act="reload">Neu laden</button>
+              <button type="button" class="btn btn-ghost btn-small" data-act="unlink">Verbindung trennen</button>
+            </p>
+          </div>
+          <div class="hub-confirm" data-box="unlink" hidden>
+            <p>Verbindung wirklich trennen? Diese Seite zeigt deinen Fortschritt dann nicht mehr an. Dein Spielstand bleibt, wie er ist.</p>
+            <p><button type="button" class="btn btn-gold btn-small" data-act="unlink-yes">Ja, trennen</button><button type="button" class="btn btn-ghost btn-small" data-act="unlink-no">Nein</button></p>
+          </div>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="account-msg"></p>
+          <div data-box="nosave" hidden>
+            <p>Für dieses Konto liegt noch kein Online-Spielstand vor. Spiel eine Runde und tippe dann auf „Neu laden“.</p>
+          </div>
+          <div data-box="profile" hidden>
+            <h3>Fortschritt</h3>
+            <ul class="hub-stats" data-out="stats"></ul>
+            <h3>Dein Team</h3>
+            <ul class="hub-cards" data-out="team"></ul>
+            <p class="muted" data-out="team-empty" hidden>Du hast noch kein Team aufgestellt.</p>
+            <h3>Deine Sammlung</h3>
+            <p class="muted" data-out="coll-count"></p>
+            <ul class="hub-cards" data-out="coll"></ul>
+          </div>
+          <p class="muted hub-small hub-foot">Die Zahlen stammen aus deinem zuletzt online gespeicherten Spielstand. Diese Seite kann nur lesen.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hub-section">
     <div class="wrap">
       <div class="modes">
-        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🏆</div><h3>Riss-Rangliste</h3><p>Wochen- und Saison-Rangliste mit Platz, Spielername und Punkten – ohne das Spiel zu starten.</p></article>
-        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🪪</div><h3>Dein Profil</h3><p>Dein Spielername, dein Team und deine Sammlung auf einen Blick.</p></article>
-        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🔐</div><h3>Mit deinem Spielkonto</h3><p>Anmeldung mit demselben Konto wie im Spiel. Keine neue Registrierung.</p></article>
-      </div>
-      <div class="band reveal" style="margin-top:40px">
-        <h2>In Arbeit</h2>
-        <p>Das Portal wird gerade gebaut. Bis dahin findest du die Ranglisten im Spiel unter „Der Riss“.</p>
-        <p style="margin-top:22px"><a class="btn btn-gold" href="beta.html">Zur Beta</a></p>
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🏆</div><h3>Riss-Rangliste</h3><p>Wochen- und Saison-Rangliste mit Platz, Spielername und Punkten – ohne das Spiel zu starten. In Arbeit: Bis dahin findest du die Ranglisten im Spiel unter „Der Riss“.</p></article>
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🔐</div><h3>Mit deinem Spielkonto</h3><p>Du verbindest die Seite mit einem Code aus dem Spiel. Keine neue Registrierung, kein Passwort.</p></article>
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">👁️</div><h3>Nur lesen</h3><p>Die Seite zeigt deinen Fortschritt an. Ändern oder löschen kann sie nichts.</p></article>
       </div>
     </div>
   </section>
@@ -49,6 +145,10 @@
   <div>© <span id="jahr">2026</span> DreamKeepers</div>
   <nav><a href="wiki/index.html">Wiki</a><a href="beta.html">Beta</a><a href="portal.html">Spieler-Portal</a><a href="konto-loeschen.html">Konto löschen</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
 </div></footer>
+<script src="assets/js/figuren.js"></script>
+<script src="assets/js/hub-data.js"></script>
+<script src="assets/js/hub-config.js"></script>
+<script src="assets/js/hub.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

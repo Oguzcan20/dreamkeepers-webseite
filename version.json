@@ -1,13 +1,13 @@
 {
- "version": 14,
+ "version": 15,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 13,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v14/DreamKeepers-Beta-Update-v13-auf-v14.zip",
- "updateBytes": 26524293,
- "updateSha256": "bf626506358addbc5d9f782d8cda392b54ec683e4a7829866a1501a26efda369",
- "notesDe": "Neu: Promo-Codes (Einstellungen, Konto-Kasten) und ein Ladebalken im Update-Fenster.",
- "notesEn": "New: promo codes (settings, account box) and a loading bar in the update window.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v14/DreamKeepers-Beta.zip",
- "fullBytes": 599450259,
- "fullSha256": "aba0392a0303aa070bb04bf6150395cd880dd3d1671078d796be2438d52ff464"
+ "updateFrom": 14,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v15/DreamKeepers-Beta-Update-v14-auf-v15.zip",
+ "updateBytes": 205245185,
+ "updateSha256": "cfec01b05a958ae4663a405f0e91d7c5c888bbd7d66f0ff965318d861271d1ff",
+ "notesDe": "Neu: Community (Einstellungen, Konto-Kasten) verbindet dein Konto mit dreamkeepers.de. Zugreihenfolge im Kampf jetzt schmal am rechten Rand.",
+ "notesEn": "New: Community (settings, account box) links your account with dreamkeepers.de. Turn order in battle is now a slim column at the right edge.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v15/DreamKeepers-Beta.zip",
+ "fullBytes": 599556937,
+ "fullSha256": "257be367bba62b361d7944b5dd2aa13e4a5fbe0b48a5e3e3f1c3f17fa00f9a74"
 }
