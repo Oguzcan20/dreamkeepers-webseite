@@ -62,6 +62,8 @@
     dlg.querySelector("[data-role]").textContent = f.role;
     var r = dlg.querySelector("[data-rar]"); r.textContent = RAR[f.rar]; r.className = "rar rar-" + f.rar;
     dlg.querySelector("[data-soon]").hidden = f.bild;
+    var w = dlg.querySelector("[data-wiki]");
+    if (w) w.href = "wiki/keeper/" + f.id + ".html";
     dlg.showModal();
   }
   if (dlg) {

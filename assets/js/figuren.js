@@ -22,7 +22,7 @@ window.DK_FIGUREN = [
 "id": "forest_spirit",
 "name": "Waldgeist",
 "el": 2,
-"role": "Unterstützung",
+"role": "Unterstützer",
 "rar": 1,
 "flavor": "Gewachsen aus dem Traum eines vergessenen Gartens.",
 "bild": false
@@ -94,7 +94,7 @@ window.DK_FIGUREN = [
 "id": "coral_warden",
 "name": "Korallenwächter",
 "el": 1,
-"role": "Unterstützung",
+"role": "Unterstützer",
 "rar": 1,
 "flavor": "Gewachsen aus einem Riff, das nur im Tiefschlaf blüht.",
 "bild": true
@@ -103,7 +103,7 @@ window.DK_FIGUREN = [
 "id": "cinder_sprite",
 "name": "Aschekobold",
 "el": 0,
-"role": "Unterstützung",
+"role": "Unterstützer",
 "rar": 1,
 "flavor": "Ein Funke, der nie ganz erlischt, egal wie dunkel es wird.",
 "bild": true
@@ -121,7 +121,7 @@ window.DK_FIGUREN = [
 "id": "ripple_minnow",
 "name": "Kräuselfischchen",
 "el": 1,
-"role": "Unterstützung",
+"role": "Unterstützer",
 "rar": 0,
 "flavor": "Schwimmt im flachen Teil von Träumen, zu klein für alles Größere.",
 "bild": true
@@ -220,7 +220,7 @@ window.DK_FIGUREN = [
 "id": "verdant_stag",
 "name": "Grünhirsch",
 "el": 2,
-"role": "Unterstützung",
+"role": "Unterstützer",
 "rar": 3,
 "flavor": "Trägt eine Krone, gewachsen aus dem ältesten, sanftesten Traum eines Waldes.",
 "bild": true
@@ -268,6 +268,15 @@ window.DK_FIGUREN = [
 "role": "Kontrolle",
 "rar": 5,
 "flavor": "Herrscht über den Raum zwischen dem Ende eines Traums und dem Beginn des nächsten.",
+"bild": true
+},
+{
+"id": "star_carapace",
+"name": "Sternpanzer",
+"el": 4,
+"role": "Tank",
+"rar": 3,
+"flavor": "Unter seinen goldgesäumten Platten ziehen ganze Sternennebel vorbei.",
 "bild": true
 }
 ];
