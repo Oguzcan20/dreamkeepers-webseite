@@ -31,7 +31,7 @@
 
   // Figuren
   var EL = ["Glut", "Flut", "Blüte", "Mond", "Astral"], ELF = ["ember", "tide", "bloom", "lunar", "astral"];
-  var RAR = ["Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mythisch"];
+  var RAR = ["Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mythisch", "Exklusiv"];
   var data = window.DK_FIGUREN || [];
   var dlg = document.getElementById("figur");
 

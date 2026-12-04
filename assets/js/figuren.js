@@ -271,6 +271,24 @@ window.DK_FIGUREN = [
 "bild": true
 },
 {
+"id": "igo",
+"name": "Igo",
+"el": 1,
+"role": "Wächter",
+"rar": 6,
+"flavor": "Überhaupt kein Geschöpf des Traums — Igo ist einer von nur zwei Menschen, die je für immer im Traumhafen blieben, ein Außenseiter, der sich entschied, dessen Schild zu werden. Die Traumhüter nennen ihn Traumwandler, nie einen der Ihren, und ihm wäre es nicht anders recht.",
+"bild": true
+},
+{
+"id": "ames",
+"name": "Ames",
+"el": 0,
+"role": "Schaden",
+"rar": 6,
+"flavor": "Ames kam einst in den Traumhafen und ging schlicht nie wieder — die zweite der beiden Menschen, die diesen Ort für immer zur Heimat machten. Kein Traumgeschöpf brennt so wie sie; das Feuer gehört ganz und stur ihr allein.",
+"bild": true
+},
+{
 "id": "star_carapace",
 "name": "Sternpanzer",
 "el": 4,

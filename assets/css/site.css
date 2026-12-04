@@ -155,6 +155,7 @@ section { padding: 70px 0; }
 }
 .rar { font-weight: 600; }
 .rar-0 { color: #c9c3d6; } .rar-1 { color: #7fe08c; } .rar-2 { color: #6fc4ff; } .rar-3 { color: #c79bff; } .rar-4 { color: #ffc35e; } .rar-5 { color: #ff7d9b; }
+.rar-6 { color: #ffe98a; text-shadow: 0 0 10px rgba(255, 219, 102, .45); }
 .el-0 { --el: var(--ember); } .el-1 { --el: var(--tide); } .el-2 { --el: var(--bloom); } .el-3 { --el: var(--lunar); } .el-4 { --el: var(--astral); }
 
 /* Filter */
