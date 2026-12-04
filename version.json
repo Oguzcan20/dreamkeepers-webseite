@@ -1,13 +1,13 @@
 {
- "version": 13,
+ "version": 14,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 12,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v13/DreamKeepers-Beta-Update-v12-auf-v13.zip",
- "updateBytes": 26518531,
- "updateSha256": "b8e550887739650ea30d07775a83b0859f64038ddda0c489516511c66d1cb3ec",
- "notesDe": "Die Standardangriffe der Hüter haben jetzt Namen (Hüter-Ansicht und Sammlung).",
- "notesEn": "The keepers' basic attacks now have names (keeper view and collection).",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261203-v13/DreamKeepers-Beta.zip",
- "fullBytes": 599444700,
- "fullSha256": "0fe60af910f7185c2ae02c6cc6f1acaa572b4ac49660ef6d44abf99e16c4850d"
+ "updateFrom": 13,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v14/DreamKeepers-Beta-Update-v13-auf-v14.zip",
+ "updateBytes": 26524293,
+ "updateSha256": "bf626506358addbc5d9f782d8cda392b54ec683e4a7829866a1501a26efda369",
+ "notesDe": "Neu: Promo-Codes (Einstellungen, Konto-Kasten) und ein Ladebalken im Update-Fenster.",
+ "notesEn": "New: promo codes (settings, account box) and a loading bar in the update window.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v14/DreamKeepers-Beta.zip",
+ "fullBytes": 599450259,
+ "fullSha256": "aba0392a0303aa070bb04bf6150395cd880dd3d1671078d796be2438d52ff464"
 }
