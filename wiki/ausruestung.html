@@ -71,6 +71,16 @@
           <li>Eile: verkürzt die Abklingzeit der aktiven Fähigkeit.</li>
           <li>Heilkraft: verstärkt Heilungen und Regeneration des Trägers.</li>
         </ul>
+        <h3 id="bonus-hoehe">Wie groß eine Bonuszeile ist</h3>
+        <ul>
+          <li>Jede Bonuszeile hat eine eigene Güte zwischen 40&nbsp;% und 100&nbsp;%. Sie steht mit dem Fund fest und ändert sich nicht mehr.</li>
+          <li>Ein fester Bonus (Lebenspunkte, Angriff, Verteidigung oder Tempo) beträgt je nach Güte 7,2&nbsp;% bis 18&nbsp;% dessen, was ein gleich starkes Teil als Hauptwert auf diesen Wert gäbe (Güte × 18&nbsp;%). Er wächst mit Stufe und Sternen des Teils mit.</li>
+          <li>Ein Prozent-Bonus ist Güte × Höchstwert seiner Seltenheit (Tabelle). Jede Stufe des Teils macht ihn um 2&nbsp;% seines Anfangswerts größer, auf Stufe&nbsp;10 also um 18&nbsp;%. Sterne ändern ihn nicht.</li>
+        </ul>
+        <div class="table-wrap"><table class="data"><caption>Höchstwert einer Prozent-Bonuszeile auf Stufe 1</caption>
+          <thead><tr><th scope="col">Seltenheit</th><th scope="col" class="num">Krit-Chance</th><th scope="col" class="num">Krit-Schaden</th><th scope="col" class="num">Lebensraub</th><th scope="col" class="num">Eile</th><th scope="col" class="num">Heilkraft</th></tr></thead>
+          <tbody><tr><th scope="row"><span class="rar rar-0">Gewöhnlich</span></th><td class="num">2&nbsp;%</td><td class="num">8&nbsp;%</td><td class="num">1,4&nbsp;%</td><td class="num">2,4&nbsp;%</td><td class="num">4,8&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-1">Ungewöhnlich</span></th><td class="num">2,5&nbsp;%</td><td class="num">10&nbsp;%</td><td class="num">1,75&nbsp;%</td><td class="num">3&nbsp;%</td><td class="num">6&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-2">Selten</span></th><td class="num">3,1&nbsp;%</td><td class="num">12,4&nbsp;%</td><td class="num">2,17&nbsp;%</td><td class="num">3,72&nbsp;%</td><td class="num">7,44&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-3">Episch</span></th><td class="num">3,75&nbsp;%</td><td class="num">15&nbsp;%</td><td class="num">2,63&nbsp;%</td><td class="num">4,5&nbsp;%</td><td class="num">9&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-4">Legendär</span></th><td class="num">4,4&nbsp;%</td><td class="num">17,6&nbsp;%</td><td class="num">3,08&nbsp;%</td><td class="num">5,28&nbsp;%</td><td class="num">10,56&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-5">Mythisch</span></th><td class="num">5&nbsp;%</td><td class="num">20&nbsp;%</td><td class="num">3,5&nbsp;%</td><td class="num">6&nbsp;%</td><td class="num">12&nbsp;%</td></tr></tbody></table></div>
+        <p class="muted small">Der kleinste Wert einer Zeile ist 40&nbsp;% des Höchstwerts. Die Obergrenzen oben gelten für alle Teile und Sets eines Keepers zusammen.</p>
       </div>
       <div class="frame box" id="aufwerten">
         <h2>Aufwerten</h2>
@@ -95,6 +105,7 @@
           <li>Der Faktor der Seltenheit ist derselbe wie beim <a href="#aufwerten">Aufwerten</a>.</li>
           <li>Beispiel: Ein Teil der Seltenheit Selten von Stufe&nbsp;50 der Kampagne, nie aufgewertet, bringt 187&nbsp;Gold.</li>
           <li>Die Tasche hat keine Obergrenze. Kein Fund geht verloren, und verkaufen musst du nie.</li>
+          <li><strong>Vorsicht bei Keepern:</strong> Ausrüstung, die ein Keeper trägt, liegt nicht in der Tasche. Sie geht verloren, wenn du den Keeper <a href="fortschritt.html#verkaufen">verkaufst</a> oder als Duplikat für einen <a href="fortschritt.html#sterne">Stern</a> verschmilzt. Lege sie vorher ab (Knopf „Alles ablegen“).</li>
         </ul>
       </div>
       <div class="frame box" id="beute">
