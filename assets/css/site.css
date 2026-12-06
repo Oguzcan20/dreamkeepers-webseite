@@ -332,6 +332,20 @@ blockquote.flavor { font-style: italic; color: #d9d0ea; border-left: 2px solid v
   .facts dd:last-child { margin-bottom: 0; }
 }
 
+/* Neuigkeiten */
+.news-now { text-align: center; color: var(--muted); margin: 0 0 26px; }
+.news-now strong { color: var(--text); }
+.news-list { max-width: 820px; margin: 0 auto; display: grid; gap: 22px; }
+.news { padding: 28px 34px 30px; scroll-margin-top: 88px; }
+.news-date { margin: 0 0 8px; color: var(--gold); font-family: var(--head); font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; }
+.news h2 { font-size: clamp(1.25rem, 2.6vw, 1.55rem); margin: 0 0 .7em; }
+.news ul { padding-left: 1.3em; margin: 0; }
+.news li { margin: .45em 0; }
+.news-more { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
+.news-feed { margin-top: 34px; scroll-margin-top: 88px; }
+.news-feed p:last-child { margin-bottom: 0; }
+@media (max-width: 640px) { .news { padding: 22px 18px 24px; } }
+
 /* Fußzeile */
 .site-foot { margin-top: 60px; border-top: 1px solid rgba(216, 180, 106, .18); padding: 36px 0 46px; color: var(--muted); font-size: .92rem; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; }

@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="de">
+  <title>DreamKeepers – Neuigkeiten</title>
+  <subtitle>Was sich im Spiel und auf der Webseite ändert. Das Neueste steht oben.</subtitle>
+  <id>https://dreamkeepers.de/neuigkeiten.html</id>
+  <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
+  <updated>2026-12-06T05:46:31+01:00</updated>
+  <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 17: Anzeige-Einstellungen, gleichmäßigere Kampagne, neue Ziele nach dem Endboss</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v17</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v17"/>
+    <published>2026-12-06T05:46:31+01:00</published>
+    <updated>2026-12-06T05:46:31+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Einstellungen: neue Seite „Anzeige“. Dort wählst du Fenstermodus (Randlos, Vollbild, Fenster), Auflösung, V-Sync und FPS-Limit (30 bis 240 oder unbegrenzt). Auf Wunsch läuft das Spiel im Hintergrund mit 30 FPS und zeigt eine FPS-Anzeige. Ein neuer Fenstermodus oder eine neue Auflösung gilt erst nach „Behalten“ und springt ohne Antwort nach 15 Sekunden von selbst zurück. Wer nichts ändert, spielt wie bisher.&lt;/li&gt;&lt;li&gt;Kampagne: Sie läuft gleichmäßiger. Die großen Boss-Sprünge in den mittleren Welten sind geglättet, Gegner ab Stufe 16 steigen sanfter an, und dein Konto steigt schneller auf (+30 Energie je Kontostufe).&lt;/li&gt;&lt;li&gt;Nach dem Endboss (Etappe 150) geht es weiter: 24 Pass-Bonusstufen je Saison, Bonusstufen im Riss, Splitter für Arena-Wiederholungssiege ab Etage 81, Erfolgsstufen 5 und 6, das Schmiedestück und der Essenzkristall.&lt;/li&gt;&lt;li&gt;Neu für alle: Meisterstufen ab Kontostufe 60 (Edelsteine und Energie), der Erfolg „Herzensbande“ und der Splittersack im Laden.&lt;/li&gt;&lt;li&gt;Kampfleiste: Jede Figur hat ihre eigene Karte, mit mittigen Symbolen und ruhigeren Kristallen.&lt;/li&gt;&lt;li&gt;Schließen des Spiels: Das Spiel beendet sich jetzt selbst, bevor die Stelle erreicht wird, an der es bisher manchmal mit einer Windows-Fehlermeldung abstürzte. Auf unserem Test-PC schloss es damit 52 von 52 Mal sauber. Dein Spielstand ist zu diesem Zeitpunkt schon gespeichert.&lt;/li&gt;&lt;li&gt;Update im Spiel: Dieses Mal lädt das Spiel das ganze Paket (572 MB), weil sich fast alle großen Dateien geändert haben.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Version 16: Effekte im Kampf</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v16</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v16"/>
+    <published>2026-12-04T14:13:05+01:00</published>
+    <updated>2026-12-04T14:13:05+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Keeper können Gegner verbrennen, vergiften und ihre Rüstung brechen oder das eigene Team schützen und heilen. Runde Zeichen an Karte und Lebensbalken zeigen, was gerade wirkt; antippen erklärt es.&lt;/li&gt;&lt;li&gt;Treffen passende Effekte zusammen, gibt es eine Reaktion: Toxische Explosion oder Zerschmetterung.&lt;/li&gt;&lt;li&gt;21 Keeper haben dafür Zusätze an ihren Fähigkeiten bekommen. Im Spiel stehen sie bei den Fähigkeiten der Figur (goldene Zeile „Effekt“).&lt;/li&gt;&lt;li&gt;Absturz beim Schließen des Spiels: erste Gegenmaßnahme (Grafik-Einstellung geändert). Der eigentliche Schutz kam mit Version 17.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Version 15: Dein Konto im Browser</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v15</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v15"/>
+    <published>2026-12-04T08:19:45+01:00</published>
+    <updated>2026-12-04T08:19:45+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;„Community“: In den Einstellungen gibt es im Konto-Kasten den Knopf „Community“. Damit verbindest du dein Konto mit dreamkeepers.de. Im Spieler-Portal siehst du dann deinen Fortschritt, dein Team und deine Sammlung im Browser. Die Webseite kann nur lesen.&lt;/li&gt;&lt;li&gt;Kampfansicht: Die Zugreihenfolge steht als schmale Spalte am rechten Rand. Trefferzahlen verdecken Tasten, das Leben des Bosses und die Uhr im Riss nicht mehr.&lt;/li&gt;&lt;li&gt;Spielername: Wählen zwei Spieler im selben Moment denselben Namen, bekommt ihn sicher nur einer.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Version 14: Promo-Codes</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v14</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v14"/>
+    <published>2026-12-04T01:22:17+01:00</published>
+    <updated>2026-12-04T01:22:17+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;In den Einstellungen gibt es im Konto-Kasten den Knopf „Promo-Code“. Jeder Code geht pro Konto einmal.&lt;/li&gt;&lt;li&gt;Das Update-Fenster zeigt beim Laden einen Ladebalken.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Versionen 8 bis 13: Updates direkt im Spiel, neuer Takt im Riss</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v8-v13</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v8-v13"/>
+    <published>2026-12-03T23:43:26+01:00</published>
+    <updated>2026-12-03T23:43:26+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Das Spiel meldet selbst, wenn es eine neue Version gibt, und aktualisiert sich auf Knopfdruck. Dein Spielstand bleibt erhalten. Seit Version 10 kommt jedes Update im Spiel an, auch wenn du eine Version ausgelassen hast.&lt;/li&gt;&lt;li&gt;Der Riss: Ein Versuch dauert 60 echte Sekunden bei 1x (30 Sekunden bei 2x, 20 Sekunden bei 3x). Die Uhr läuft auch, während die Keeper laufen und zuschlagen. Wochen-Stufen und Gold pro Versuch sind an die kürzere Zeit angepasst.&lt;/li&gt;&lt;li&gt;Die Standardangriffe der Keeper haben Namen. Sie stehen im Spiel bei der Figur und in der Sammlung.&lt;/li&gt;&lt;li&gt;Der Neustart nach einem Sprachwechsel läuft zuverlässig.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Versionen 5 bis 7: Jede Figur kämpft in ihrem eigenen Stil</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v5-v7</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v5-v7"/>
+    <published>2026-12-03T06:40:15+01:00</published>
+    <updated>2026-12-03T06:40:15+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Eigene Angriffshaltungen und Zeichen bei jedem Angriff, auch bei Gegnern und Bossen.&lt;/li&gt;&lt;li&gt;Bosse zeigen ihr Ultimate im Kampf: eigener Name, eigene Haltung und Zeichen.&lt;/li&gt;&lt;li&gt;Konto löschen: Du meldest dich zur Sicherheit noch einmal bei Unity an und tippst dann „LÖSCHEN“ ein. Eine E-Mail ist dafür nicht mehr nötig.&lt;/li&gt;&lt;li&gt;Neuer Support-Knopf in den Einstellungen.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Versionen 2 bis 4: Figuren in 3D</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v2-v4</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v2-v4"/>
+    <published>2026-12-02T23:14:11+01:00</published>
+    <updated>2026-12-02T23:14:11+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Neue 3D-Figuren: Glutphönix, Glutfuchs, Kristallgolem, Magmatitan und Weltenbaum-Wächter. Dazu eine überarbeitete Mondeule.&lt;/li&gt;&lt;li&gt;3D-Figuren auch außerhalb des Kampfes, überarbeiteter Traumhafen und Kampf.&lt;/li&gt;&lt;li&gt;Kleine Porträts aus den 3D-Modellen.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+  <entry>
+    <title>Beta-Start: Die Beta ist da</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v1</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v1"/>
+    <published>2026-12-01T03:58:59+01:00</published>
+    <updated>2026-12-01T03:58:59+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Die DreamKeepers-Beta für Windows ist gestartet: herunterladen, entpacken, anmelden, Spielernamen wählen und loslegen.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
+</feed>
