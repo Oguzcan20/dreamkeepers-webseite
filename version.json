@@ -1,13 +1,13 @@
 {
- "version": 17,
+ "version": 18,
  "page": "https://dreamkeepers.de/beta.html",
  "updateFrom": 0,
  "updateUrl": "",
  "updateBytes": 0,
  "updateSha256": "",
- "notesDe": "Neu: Anzeige-Einstellungen (Fenster, Auflösung, FPS), gleichmäßigere Kampagne, neue Ziele nach dem Endboss, Schutz gegen den Absturz beim Schließen.",
- "notesEn": "New: display settings (window, resolution, FPS), a smoother campaign, new goals after the final boss, a guard against the crash on closing.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v17/DreamKeepers-Beta.zip",
- "fullBytes": 599922127,
- "fullSha256": "043af17eadba7b571d77936f1cf95f8e87d6b484a1c8cc340c455431896389d5"
+ "notesDe": "Neu: Traumsaison und Traumtiefe mit Rangliste, eigene Regeln für alle Bosse ab Welt 3, Grafik- und Komfort-Einstellungen, Forum-Knopf, Ausrüstung bleibt beim Verkaufen.",
+ "notesEn": "New: Dream Season and Dream Depths with a leaderboard, own rules for every boss from world 3, graphics and comfort settings, a forum button, gear stays when you sell.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v18/DreamKeepers-Beta.zip",
+ "fullBytes": 600034643,
+ "fullSha256": "31b62a630bffe523ab932fcd08754a219c9a1edc243598b117077f6b81a972cd"
 }
