@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kampfregeln – Dream-Wiki</title>
+<meta name="description" content="So rechnet DreamKeepers im Kampf: Angriffsleiste, Schadensformel, Ziele, Schilde, Betäubung, Fähigkeiten je Rolle und die Regeln der Bosse.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Kampfregeln – Dream-Wiki">
+<meta property="og:description" content="So rechnet DreamKeepers im Kampf: Angriffsleiste, Schadensformel, Ziele, Schilde, Betäubung, Fähigkeiten je Rolle und die Regeln der Bosse.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/wiki/kampf.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<link rel="canonical" href="https://dreamkeepers.de/wiki/kampf.html">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../index.html"><img src="../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav class="nav" id="nav">
+    <a href="../index.html">Spiel</a>
+    <a href="../figuren.html">Figuren</a>
+    <a href="../wiki/index.html" aria-current="page">Wiki</a>
+    <a href="../neuigkeiten.html">Neues</a>
+    <a href="../forum.html">Forum</a>
+    <a href="../beta.html">Beta</a>
+    <a href="../portal.html">Portal</a>
+  </nav>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>So läuft der <span class="gold">Kampf</span></h1>
+    <p>Alle Regeln und Formeln, nach denen ein Kampf abläuft – mit den Zahlen aus dem Spiel.</p>
+  </div>
+  <nav class="wiki-nav wrap" aria-label="Wiki-Bereiche"><a href="index.html">Übersicht</a><a href="keeper/index.html">Keeper</a><a href="elemente.html">Elemente</a><a href="rollen.html">Rollen</a><a href="kampf.html" aria-current="page">Kampf</a><a href="effekte.html">Effekte</a><a href="gegner.html">Gegner</a><a href="welten.html">Welten</a><a href="spielmodi.html">Spielmodi</a><a href="fortschritt.html">Fortschritt</a><a href="ausruestung.html">Ausrüstung</a><a href="beschwoerung.html">Beschwörung</a><a href="belohnungen.html">Belohnungen</a></nav>
+  <section style="padding-top:10px">
+    <div class="wrap wiki-col">
+      <p class="tags" style="justify-content:center"><a class="tag" href="#ablauf">Ablauf</a><a class="tag" href="#schaden">Schaden eines Treffers</a><a class="tag" href="#ziele">Wer greift wen an</a><a class="tag" href="#faehigkeiten">Was Fähigkeiten bewirken</a><a class="tag" href="#schilde">Schilde und Betäubung</a><a class="tag" href="#passiv">Passive Fähigkeiten</a><a class="tag" href="#bosse">Bosse der Kampagne</a><a class="tag" href="#phasen">Bosse mit Phasen</a></p>
+      <div class="frame box" id="ablauf">
+        <h2>Ablauf</h2>
+        <ul>
+          <li>Ein Team besteht aus bis zu 4 Keepern. In der Kampagne steht ihm auf jeder Stufe ein Gegner gegenüber; auf Boss-Stufen kommen erst 2 Gegner als Vorhut und dann der Boss. Alle Gegner stehen unter <a href="gegner.html">Gegner</a>.</li>
+          <li>Jeder Kämpfer füllt eine Angriffsleiste. Pro Sekunde kommt Tempo&nbsp;÷&nbsp;100 dazu: Mit Tempo&nbsp;100 greift ein Kämpfer einmal pro Sekunde an, mit Tempo&nbsp;50 alle zwei Sekunden.</li>
+          <li>Das Spiel rechnet in Schritten von 0,1&nbsp;Sekunden. In jedem Schritt greift höchstens ein Kämpfer an: der mit der vollsten Leiste, bei Gleichstand der schnellere. Die anderen behalten ihre volle Leiste und sind in den nächsten Schritten dran.</li>
+          <li>Jeder eigene Standardangriff lädt die ultimative Fähigkeit um 1 auf. Wie viele Treffer sie braucht, steht auf der Seite jedes Keepers.</li>
+          <li>Die aktive Fähigkeit ist nach ihrer Abklingzeit wieder bereit. Eile aus <a href="ausruestung.html">Ausrüstung</a> verkürzt die Abklingzeit, höchstens um 50&nbsp;%.</li>
+          <li>Ist eine Welle besiegt, kommt die nächste. Lebenspunkte werden dazwischen nicht aufgefüllt.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="schaden">
+        <h2>Schaden eines Treffers</h2>
+        <p class="formel"><strong>Schaden = (Angriff × Element × Faktor − Verteidigung × 0,5) × Zufall</strong></p>
+        <dl class="facts"><dt>Angriff</dt><dd>Der Angriffswert des Angreifers mit allen Verstärkungen, die im Kampf dazugekommen sind.</dd><dt>Element</dt><dd>×&nbsp;1,25 im Vorteil, ×&nbsp;0,8 im Nachteil, sonst ×&nbsp;1. Wer wen schlägt, steht unter <a href="elemente.html">Elemente</a>.</dd><dt>Faktor</dt><dd>1 beim Standardangriff, sonst der Faktor der Fähigkeit. Er steht auf jeder Keeper-Seite unter „Im Kampf“.</dd><dt>Verteidigung</dt><dd>50&nbsp;% der Verteidigung des Ziels werden abgezogen.</dd><dt>Zufall</dt><dd>Jeder Treffer schwankt zufällig zwischen ×&nbsp;0,9 und ×&nbsp;1,1.</dd><dt>Mindestens</dt><dd>Ein Treffer richtet immer mindestens 1 Schaden an.</dd><dt>Kritisch</dt><dd>Kritische Treffer gibt es nur mit Krit-Chance aus <a href="ausruestung.html">Ausrüstung</a>. Ein kritischer Treffer richtet ×&nbsp;(1,5 + Krit-Schaden) an.</dd></dl>
+        <p>Beispiel: <a href="keeper/ember_fox.html">Glutfuchs</a> auf Stufe&nbsp;60 mit 5&nbsp;Sternen hat 140&nbsp;Angriff. Seine ultimative Fähigkeit (×&nbsp;2,2) trifft Flammenzahn (30&nbsp;Verteidigung, Element-Faktor ×&nbsp;1): 140 × 1 × 2,2 − 30 × 0,5 = 293. Mit dem Zufall werden daraus 264 bis 322&nbsp;Schaden.</p>
+        <p class="muted small">Danach wirken, in dieser Reihenfolge: Rüstungsbruch, Zerschmetterung, Schadensreduktion und Schild. Die ersten drei stehen unter <a href="effekte.html">Effekte</a>.</p>
+      </div>
+      <div class="frame box" id="ziele">
+        <h2>Wer greift wen an</h2>
+        <ul>
+          <li>Deine Keeper greifen immer den vordersten lebenden Gegner an.</li>
+          <li>Gegner greifen zuerst Tanks und Wächter an. Stehen mehrere im Team, trifft es den mit dem geringsten Anteil an Lebenspunkten.</li>
+          <li>Lebt kein Tank und kein Wächter mehr, trifft es den Keeper mit dem geringsten Anteil an Lebenspunkten.</li>
+          <li>Die Heilung einer aktiven Fähigkeit geht an den Verbündeten mit dem geringsten Anteil an Lebenspunkten.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="faehigkeiten">
+        <h2>Was Fähigkeiten bewirken</h2>
+        <p>Die Beschreibung einer Fähigkeit erzählt, wie sie aussieht. Was sie bewirkt, bestimmt die <a href="rollen.html">Rolle</a> des Keepers:</p>
+        <div class="table-wrap"><table class="data"><caption class="skip">Wirkung der aktiven und der ultimativen Fähigkeit je Rolle</caption>
+          <thead><tr><th scope="col">Rolle</th><th scope="col">Aktive Fähigkeit</th><th scope="col">Ultimative Fähigkeit</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="rollen.html#tank">Tank</a></th><td>Treffer mit Angriff × Faktor</td><td>Treffer mit Angriff × Faktor</td></tr><tr><th scope="row"><a href="rollen.html#schaden">Schaden</a></th><td>Treffer mit Angriff × Faktor</td><td>Treffer mit Angriff × Faktor</td></tr><tr><th scope="row"><a href="rollen.html#unterstuetzer">Unterstützer</a></th><td>Eigener Angriff × (1 + (Faktor − 1) × 0,5), bis zum Ende des Kampfes</td><td>Angriff aller lebenden Verbündeten × (1 + (Faktor − 1) × 0,5), bis zum Ende des Kampfes</td></tr><tr><th scope="row"><a href="rollen.html#heiler">Heiler</a></th><td>Heilt den Verbündeten mit dem geringsten Anteil an Lebenspunkten um Angriff × Faktor × (1 + Heilkraft)</td><td>Heilt alle lebenden Verbündeten um Angriff × Faktor × (1 + Heilkraft)</td></tr><tr><th scope="row"><a href="rollen.html#kontrolle">Kontrolle</a></th><td>Treffer mit Angriff × Faktor</td><td>Treffer mit Angriff × Faktor, dazu Betäubung für 2&nbsp;Sekunden</td></tr><tr><th scope="row"><a href="rollen.html#waechter">Wächter</a></th><td>Treffer mit Angriff × Faktor, dazu Betäubung für 1&nbsp;Sekunde</td><td>Schildladungen für alle lebenden Verbündeten: 3 × Faktor, gerundet, mindestens 1</td></tr></tbody></table></div>
+        <ul>
+          <li>Den Faktor jedes Keepers findest du auf seiner Seite unter „Im Kampf“.</li>
+          <li>Fähigkeiten lassen sich verbessern: auf Stufe&nbsp;2 gilt der Faktor ×&nbsp;1,15 und auf Stufe&nbsp;3 gilt der Faktor ×&nbsp;1,3. Was das kostet, steht unter <a href="fortschritt.html#faehigkeiten">Fortschritt</a>.</li>
+          <li>Verstärkungen von Unterstützern vervielfachen sich. Zwei Verstärkungen um je 25 % ergeben zusammen +56 %.</li>
+          <li>Heilkraft kommt aus <a href="ausruestung.html">Ausrüstung</a>. Ohne sie zählt nur Angriff × Faktor.</li>
+          <li>Zusätzlich setzen viele Fähigkeiten <a href="effekte.html">Effekte</a> wie Verbrennung oder Rüstungsbruch.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="schilde">
+        <h2>Schilde und Betäubung</h2>
+        <ul>
+          <li>Ein Schild besteht aus Ladungen. Trifft ein direkter Treffer ein Ziel mit Schild, richtet er nur 40&nbsp;% seines Schadens an und verbraucht eine Ladung.</li>
+          <li>Schaden durch <a href="effekte.html">Effekte</a> (Verbrennung, Vergiftung) geht am Schild vorbei und verbraucht keine Ladung.</li>
+          <li>Schildladungen werden nicht addiert: Ein neuer Schild zählt nur, wenn er mehr Ladungen hat als der alte.</li>
+          <li>Ein betäubter Kämpfer füllt seine Angriffsleiste nicht. Eine Betäubung von 2&nbsp;Sekunden kostet einen Gegner mit Tempo&nbsp;100 also zwei Angriffe.</li>
+          <li>Betäubungen addieren sich nicht: Eine neue zählt nur, wenn sie länger ist als der Rest der alten.</li>
+          <li>Kündigt ein Boss einen Großangriff an, bricht eine Betäubung ihn ab (siehe <a href="#phasen">Bosse mit Phasen</a>).</li>
+        </ul>
+      </div>
+      <div class="frame box" id="passiv">
+        <h2>Passive Fähigkeiten</h2>
+        <ul>
+          <li>Die meisten passiven Fähigkeiten geben einen festen Bonus auf einzelne Werte. Er ist in allen Werten des Wikis schon enthalten; wie hoch er ist, steht auf der Seite des Keepers unter „Im Kampf“.</li>
+          <li><a href="keeper/ames.html">Ames</a>: Der Angriff steigt, je weniger Lebenspunkte übrig sind – um bis zu 60&nbsp;%. Bei halben Lebenspunkten sind es 30&nbsp;%.</li>
+          <li><a href="keeper/igo.html">Igo</a> kehrt einmal pro Kampf mit 30&nbsp;% der Lebenspunkte zurück, statt zu fallen. Schädliche Effekte enden dabei.</li>
+          <li><strong>Zwillingsband:</strong> Stehen <a href="keeper/igo.html">Igo</a> und <a href="keeper/ames.html">Ames</a> zusammen im Team, haben beide ×&nbsp;1,75 Angriff und Verteidigung.</li>
+          <li>Lebensraub aus <a href="ausruestung.html">Ausrüstung</a> heilt den Angreifer um einen Anteil des Schadens, den sein Treffer anrichtet.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="bosse">
+        <h2>Bosse der Kampagne</h2>
+        <p>Die letzte Stufe jeder Welt ist ein Boss-Kampf mit drei Wellen: 2 Gegner als Vorhut, dann der Boss. Die Vorhut sind die Gegner der dritten und vierten Stufe derselben Welt, mit 30&nbsp;% ihrer Lebenspunkte und 40&nbsp;% ihres Angriffs.</p>
+        <p>Jeder Boss lädt wie ein Keeper eine ultimative Fähigkeit auf. Ist sie voll, zeigt er sie anstelle seines nächsten Standardangriffs. In Beta-Version 17 richtet sie denselben Schaden an wie ein Standardangriff.</p>
+        <p>Dazu hat jeder Boss eine eigene Regel. Sie löst einmal pro Kampf aus:</p>
+        <div class="table-wrap"><table class="data"><caption class="skip">Regeln der Bosse in der Kampagne</caption>
+          <thead><tr><th scope="col">Regel</th><th scope="col">Wirkung</th><th scope="col">Bosse der Welten</th></tr></thead>
+          <tbody><tr><th scope="row">Selbstheilung</th><td>Fällt der Boss auf 50&nbsp;% seiner Lebenspunkte, heilt er sich um 25&nbsp;% der vollen Lebenspunkte.</td><td><a href="gegner.html#welt-1">1</a>, <a href="gegner.html#welt-7">7</a>, <a href="gegner.html#welt-11">11</a>, <a href="gegner.html#welt-17">17</a>, <a href="gegner.html#welt-21">21</a>, <a href="gegner.html#welt-27">27</a></td></tr><tr><th scope="row">Raserei</th><td>Fällt der Boss auf 30&nbsp;% seiner Lebenspunkte, steigt sein Angriff auf ×&nbsp;1,5.</td><td><a href="gegner.html#welt-2">2</a>, <a href="gegner.html#welt-6">6</a>, <a href="gegner.html#welt-12">12</a>, <a href="gegner.html#welt-16">16</a>, <a href="gegner.html#welt-22">22</a>, <a href="gegner.html#welt-26">26</a></td></tr><tr><th scope="row">Schild</th><td>Der Boss beginnt den Kampf mit 3&nbsp;Schildladungen.</td><td><a href="gegner.html#welt-3">3</a>, <a href="gegner.html#welt-4">4</a>, <a href="gegner.html#welt-13">13</a>, <a href="gegner.html#welt-14">14</a>, <a href="gegner.html#welt-23">23</a>, <a href="gegner.html#welt-24">24</a></td></tr><tr><th scope="row">Energie-Entzug</th><td>Fällt der Boss auf 50&nbsp;% seiner Lebenspunkte, setzt er die Aufladung der ultimativen Fähigkeit aller Keeper auf 0.</td><td><a href="gegner.html#welt-5">5</a>, <a href="gegner.html#welt-15">15</a>, <a href="gegner.html#welt-25">25</a></td></tr><tr><th scope="row">Neuer Schild</th><td>Fällt der Boss auf 50&nbsp;% seiner Lebenspunkte, erhält er 3&nbsp;Schildladungen.</td><td><a href="gegner.html#welt-8">8</a>, <a href="gegner.html#welt-18">18</a>, <a href="gegner.html#welt-28">28</a></td></tr><tr><th scope="row">Phasenwechsel</th><td>Fällt der Boss auf 50&nbsp;% seiner Lebenspunkte, steigt sein Angriff auf ×&nbsp;1,35 und er erhält 3&nbsp;Schildladungen.</td><td><a href="gegner.html#welt-9">9</a>, <a href="gegner.html#welt-19">19</a>, <a href="gegner.html#welt-29">29</a></td></tr><tr><th scope="row">Herrscher</th><td>Fällt der Boss auf 40&nbsp;% seiner Lebenspunkte, heilt er sich um 20&nbsp;% der vollen Lebenspunkte, sein Angriff steigt auf ×&nbsp;1,5 und er erhält 3&nbsp;Schildladungen.</td><td><a href="gegner.html#welt-10">10</a>, <a href="gegner.html#welt-20">20</a>, <a href="gegner.html#welt-30">30</a></td></tr></tbody></table></div>
+      </div>
+      <div class="frame box" id="phasen">
+        <h2>Bosse mit Phasen</h2>
+        <p>Die Bosse im <a href="spielmodi.html#traumturm">Traumturm</a> und im <a href="spielmodi.html#riss">Riss</a> kämpfen in Phasen und kündigen Großangriffe an.</p>
+        <ul>
+          <li>Ein Großangriff wird 3&nbsp;Sekunden vorher angekündigt. In dieser Zeit kannst du reagieren: Eine Betäubung bricht ihn ab, Schilde und Schadensreduktion schwächen ihn.</li>
+          <li>Eine neue Phase beginnt, sobald die Lebenspunkte des Bosses auf den genannten Anteil gefallen sind. Die Änderungen bleiben und vervielfachen sich.</li>
+          <li>Der erste Großangriff einer Phase kommt schon nach der halben Wartezeit.</li>
+          <li>Im Riss beginnen die Phasen nicht nach Lebenspunkten, sondern nach Zeit: nach 20 und nach 40&nbsp;Sekunden.</li>
+        </ul>
+        <div class="table-wrap"><table class="data"><caption>Bosse mit drei Phasen</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Beginn</th><th scope="col">Änderung</th><th scope="col">Großangriff</th></tr></thead>
+          <tbody><tr><th scope="row">1</th><td>Von Anfang an</td><td>–</td><td>Alle 9&nbsp;Sekunden auf die zwei Keeper mit dem höchsten Angriff, ×&nbsp;2 Angriff</td></tr><tr><th scope="row">2</th><td>Bei 70&nbsp;% Lebenspunkten</td><td>Angriff ×&nbsp;1,2, 3&nbsp;Schildladungen</td><td>Alle 7,65&nbsp;Sekunden auf die zwei Keeper mit dem höchsten Angriff, ×&nbsp;2,4 Angriff</td></tr><tr><th scope="row">3</th><td>Bei 35&nbsp;% Lebenspunkten</td><td>Angriff ×&nbsp;1,15, Tempo ×&nbsp;1,15</td><td>Alle 7,2&nbsp;Sekunden auf alle Keeper, ×&nbsp;1,6 Angriff</td></tr></tbody></table></div>
+        <div class="table-wrap"><table class="data"><caption>Bosse mit zwei Phasen</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Beginn</th><th scope="col">Änderung</th><th scope="col">Großangriff</th></tr></thead>
+          <tbody><tr><th scope="row">1</th><td>Von Anfang an</td><td>–</td><td>Alle 10&nbsp;Sekunden auf die zwei Keeper mit dem höchsten Angriff, ×&nbsp;1,9 Angriff</td></tr><tr><th scope="row">2</th><td>Bei 50&nbsp;% Lebenspunkten</td><td>Angriff ×&nbsp;1,2, 2&nbsp;Schildladungen</td><td>Alle 8,5&nbsp;Sekunden auf alle Keeper, ×&nbsp;1,5 Angriff</td></tr></tbody></table></div>
+        <p class="muted small">Das sind die Grundwerte. Einzelne Modi ändern den Abstand und die Stärke der Großangriffe.</p>
+      </div>
+      <p class="stand">Stand: Beta-Version 17. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../wiki/index.html">Wiki</a><a href="../neuigkeiten.html">Neuigkeiten</a><a href="../forum.html">Forum</a><a href="../beta.html">Beta</a><a href="../portal.html">Spieler-Portal</a><a href="../konto-loeschen.html">Konto löschen</a><a href="../datenschutz.html">Datenschutz</a><a href="../impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
