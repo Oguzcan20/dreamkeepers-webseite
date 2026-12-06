@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-06T13:09:07+01:00</updated>
+  <updated>2026-12-06T17:59:40+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 19: Jeder Hüter hat ein Kit, Seite „Lizenzen“</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v19</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v19"/>
+    <published>2026-12-06T17:59:40+01:00</published>
+    <updated>2026-12-06T17:59:40+01:00</updated>
+    <content type="html">&lt;ul&gt;&lt;li&gt;Jeder Hüter hat jetzt ein Kit: Magmatitan, Abgrundkrake, Leviathan-Königin, Glutphönix, Schattenpanther, Aschekobold und Igo bringen im Kampf eigene Effekte mit. Ames setzt mit ihrer Fähigkeit jetzt zusätzlich Rüstungsbruch.&lt;/li&gt;&lt;li&gt;Lizenzen: In den Einstellungen steht oben neben „Erweitert“ der neue Eintrag „Lizenzen“. Er nennt Schriften, Stimmen, Texturen und Technik; „Datei öffnen“ zeigt alle Lizenztexte aus der Datei „Lizenzen.txt“ im Spielordner.&lt;/li&gt;&lt;li&gt;Behoben: Die Zeile des Standardangriffs ragte bei einigen Hütern über ihr Feld hinaus.&lt;/li&gt;&lt;li&gt;Vorläufig: Die Effekte der neuen Hüter-Kits und der Rüstungsbruch von Ames sind noch nicht endgültig.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 18 hat, lädt im Spiel nur die geänderten Dateien (196 MB statt 572 MB).&lt;/li&gt;&lt;li&gt;Webseite: Im Wiki steht das neue Kit bei jedem Hüter im Kasten „Im Kampf“ und auf der Seite Effekte unter „Wer setzt was“.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 18: Traumsaison und Traumtiefe, Regeln für alle Bosse, Grafik- und Komfort-Einstellungen</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v18</id>

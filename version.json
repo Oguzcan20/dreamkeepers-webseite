@@ -1,13 +1,13 @@
 {
- "version": 18,
+ "version": 19,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 0,
- "updateUrl": "",
- "updateBytes": 0,
- "updateSha256": "",
- "notesDe": "Neu: Traumsaison und Traumtiefe mit Rangliste, eigene Regeln für alle Bosse ab Welt 3, Grafik- und Komfort-Einstellungen, Forum-Knopf, Ausrüstung bleibt beim Verkaufen.",
- "notesEn": "New: Dream Season and Dream Depths with a leaderboard, own rules for every boss from world 3, graphics and comfort settings, a forum button, gear stays when you sell.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v18/DreamKeepers-Beta.zip",
- "fullBytes": 600034643,
- "fullSha256": "31b62a630bffe523ab932fcd08754a219c9a1edc243598b117077f6b81a972cd"
+ "updateFrom": 18,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v19/DreamKeepers-Beta-Update-v18-auf-v19.zip",
+ "updateBytes": 205476541,
+ "updateSha256": "46a06641de27f9ea90a5b9177d72c5efe60604ec04cec80b07257ab08f38140e",
+ "notesDe": "Neu: Jeder Hüter hat ein Kit, Ames setzt zusätzlich Rüstungsbruch (Werte vorläufig), Seite „Lizenzen“ in den Einstellungen, Standardangriff-Zeile passt ins Feld.",
+ "notesEn": "New: every keeper has a kit, Ames also applies Armor Break (provisional numbers), Licenses page in the settings, basic attack line fits its box.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v19/DreamKeepers-Beta.zip",
+ "fullBytes": 600073883,
+ "fullSha256": "df524c3e3924e6bd0f91c942dc3c83775954aff51449ae7127997ad69bb07666"
 }
