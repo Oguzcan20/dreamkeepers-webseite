@@ -1,13 +1,13 @@
 {
- "version": 19,
+ "version": 20,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 18,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v19/DreamKeepers-Beta-Update-v18-auf-v19.zip",
- "updateBytes": 205476541,
- "updateSha256": "46a06641de27f9ea90a5b9177d72c5efe60604ec04cec80b07257ab08f38140e",
- "notesDe": "Neu: Jeder Hüter hat ein Kit, Ames setzt zusätzlich Rüstungsbruch (Werte vorläufig), Seite „Lizenzen“ in den Einstellungen, Standardangriff-Zeile passt ins Feld.",
- "notesEn": "New: every keeper has a kit, Ames also applies Armor Break (provisional numbers), Licenses page in the settings, basic attack line fits its box.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v19/DreamKeepers-Beta.zip",
- "fullBytes": 600073883,
- "fullSha256": "df524c3e3924e6bd0f91c942dc3c83775954aff51449ae7127997ad69bb07666"
+ "updateFrom": 0,
+ "updateUrl": "",
+ "updateBytes": 0,
+ "updateSha256": "",
+ "notesDe": "Neu: Ames hat ein neues 3D-Modell; die Kit-Werte sind nicht mehr vorläufig.",
+ "notesEn": "New: Ames has a new 3D model; kit numbers are no longer provisional.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v20/DreamKeepers-Beta.zip",
+ "fullBytes": 609396419,
+ "fullSha256": "6c9b3501c5f60221850c33406921121c1513320e985bf56d08b27d3839717001"
 }
