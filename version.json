@@ -1,13 +1,13 @@
 {
- "version": 20,
+ "version": 21,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 0,
- "updateUrl": "",
- "updateBytes": 0,
- "updateSha256": "",
- "notesDe": "Neu: Ames hat ein neues 3D-Modell; die Kit-Werte sind nicht mehr vorläufig.",
- "notesEn": "New: Ames has a new 3D model; kit numbers are no longer provisional.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v20/DreamKeepers-Beta.zip",
- "fullBytes": 609396419,
- "fullSha256": "6c9b3501c5f60221850c33406921121c1513320e985bf56d08b27d3839717001"
+ "updateFrom": 20,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v21/DreamKeepers-Beta-Update-v20-auf-v21.zip",
+ "updateBytes": 213071107,
+ "updateSha256": "ab9f04075cd2f85f3a5ead0c23662f6af65e33816bc7fc5f8b882a86a4c98774",
+ "notesDe": "Neu: Knopf „Spiel beenden“ in den Einstellungen (Zahnrad).",
+ "notesEn": "New: “Quit game” key in the settings (gear).",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v21/DreamKeepers-Beta.zip",
+ "fullBytes": 609399620,
+ "fullSha256": "981832dade7d09d282019582a056a95220722844f45cfcb6e1bdbd4f8aafcbf3"
 }
