@@ -1,13 +1,13 @@
 {
- "version": 16,
+ "version": 17,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 15,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v16/DreamKeepers-Beta-Update-v15-auf-v16.zip",
- "updateBytes": 204693779,
- "updateSha256": "fa2399cb0068a9df7e97a813a874dce6c6a2e7069df62dd51856185e2aa5df4e",
- "notesDe": "Neu im Kampf: Effekte wie Verbrennung, Vergiftung und Rüstungsbruch, mit Zeichen an Karte und Lebensbalken.",
- "notesEn": "New in battle: effects such as Burn, Poison and Armor Break, shown as marks on cards and health bars.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261204-v16/DreamKeepers-Beta.zip",
- "fullBytes": 599558677,
- "fullSha256": "09a567496d795fd5f064861efb510b1a89c7161a03ec16e5a7573b8db2ab97ab"
+ "updateFrom": 0,
+ "updateUrl": "",
+ "updateBytes": 0,
+ "updateSha256": "",
+ "notesDe": "Neu: Anzeige-Einstellungen (Fenster, Auflösung, FPS), gleichmäßigere Kampagne, neue Ziele nach dem Endboss, Schutz gegen den Absturz beim Schließen.",
+ "notesEn": "New: display settings (window, resolution, FPS), a smoother campaign, new goals after the final boss, a guard against the crash on closing.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261206-v17/DreamKeepers-Beta.zip",
+ "fullBytes": 599922127,
+ "fullSha256": "043af17eadba7b571d77936f1cf95f8e87d6b484a1c8cc340c455431896389d5"
 }
