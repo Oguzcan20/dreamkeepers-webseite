@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forum – DreamKeepers</title>
-<meta name="description" content="Das Forum von DreamKeepers: Fragen stellen, Teams zeigen, Ideen vorschlagen und Fehler melden.">
+<meta name="description" content="Das Forum von DreamKeepers: Fragen stellen, Teams zeigen, Ideen vorschlagen und Fehler melden – mit deinem Spielkonto.">
 <meta name="theme-color" content="#07060d">
 <meta property="og:title" content="Forum – DreamKeepers">
-<meta property="og:description" content="Das Forum von DreamKeepers: Fragen stellen, Teams zeigen, Ideen vorschlagen und Fehler melden.">
+<meta property="og:description" content="Das Forum von DreamKeepers: Fragen stellen, Teams zeigen, Ideen vorschlagen und Fehler melden – mit deinem Spielkonto.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dreamkeepers.de/forum.html">
 <meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
 <link rel="canonical" href="https://dreamkeepers.de/forum.html">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://player-auth.services.api.unity.com https://cloud-code.services.api.unity.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/hub.css">
+<link rel="stylesheet" href="assets/css/forum.css">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -35,34 +39,131 @@
 <main id="inhalt">
   <div class="page-head wrap">
     <h1>Das <span class="gold">Forum</span></h1>
-    <p>Fragen stellen, Teams zeigen, Ideen vorschlagen, Fehler melden – hier treffen sich die Spieler von DreamKeepers.</p>
+    <p>Fragen stellen, Teams zeigen, Ideen vorschlagen, Fehler melden – mit deinem Spielkonto, direkt hier auf der Seite.</p>
   </div>
-  <section style="padding-top:20px">
+  <section class="hub-section">
     <div class="wrap">
-      <div class="band reveal">
-        <h2>Mitlesen kann jeder</h2>
-        <p>Das Forum läuft bei GitHub. Lesen und Suchen geht ohne Anmeldung. Zum Schreiben brauchst du dort ein kostenloses Konto.</p>
-        <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn btn-gold" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions" rel="noopener">Forum öffnen</a><a class="btn btn-ghost" href="wiki/index.html">Erst im Wiki nachschlagen</a></p>
+      <div class="hub frame forum-app" id="forum">
+        <noscript>
+          <h2>Forum</h2>
+          <p>Für das Forum bitte JavaScript einschalten.</p>
+        </noscript>
+
+        <div class="forum-bar" data-box="bar" hidden>
+          <p class="forum-crumbs" data-out="crumbs"></p>
+          <p class="forum-who" data-out="who"></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="mod-msg"></p>
+        </div>
+
+        <div data-view="load" hidden>
+          <h2 tabindex="-1">Forum</h2>
+          <p class="muted" role="status">Einen Moment …</p>
+        </div>
+
+        <div data-view="off" hidden>
+          <h2 tabindex="-1">Forum</h2>
+          <p>Das Forum ist gerade ausgeschaltet. Schau später wieder vorbei.</p>
+        </div>
+
+        <div data-view="fail" hidden>
+          <h2 tabindex="-1">Forum</h2>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="fail-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-gold" data-act="retry" data-out="fail-retry">Noch einmal versuchen</button> <a class="btn btn-ghost" href="#">Zur Übersicht</a></p>
+        </div>
+
+        <div data-view="intro" hidden>
+          <h2 tabindex="-1">Willkommen im Forum</h2>
+          <p class="hub-lead">Hier reden die Spieler von DreamKeepers miteinander: Fragen, Teams, Ideen und Fehler.</p>
+          <ul class="hub-points">
+            <li>Lesen kann jeder, ganz ohne Konto.</li>
+            <li>Schreiben kannst du mit deinem Spielkonto. Du verbindest die Seite dafür einmal mit einem Code aus dem Spiel – kein Passwort, keine neue Registrierung.</li>
+            <li>Im Forum steht dein Spielername aus dem Spiel.</li>
+          </ul>
+          <p><button type="button" class="btn btn-gold" data-act="open">Forum öffnen</button></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="intro-msg"></p>
+          <p class="muted hub-small">Erst mit diesem Knopf nimmt die Seite Kontakt zu den Online-Diensten des Spiels auf (Unity Gaming Services) und merkt sich eine Anmeldung in diesem Browser. Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</p>
+        </div>
+
+        <div data-view="boards" hidden>
+          <h2 tabindex="-1">Die Bereiche</h2>
+          <ul class="forum-boards" data-out="boards"></ul>
+          <p class="hub-foot"><button type="button" class="hub-linkbtn" data-act="reload">Neu laden</button></p>
+        </div>
+
+        <div data-view="board" hidden>
+          <div class="forum-head">
+            <div>
+              <h2 tabindex="-1" data-out="board-title">Bereich</h2>
+              <p class="muted" data-out="board-desc"></p>
+            </div>
+            <div data-box="board-new"></div>
+          </div>
+          <ul class="forum-threads" data-out="threads"></ul>
+          <p class="forum-pager" data-out="board-pager" hidden></p>
+        </div>
+
+        <div data-view="thread" hidden>
+          <h2 tabindex="-1" data-out="thread-title">Thema</h2>
+          <p class="forum-meta" data-out="thread-meta"></p>
+          <p class="forum-mod" data-box="thread-mod" hidden></p>
+          <ol class="forum-posts" data-out="posts"></ol>
+          <p class="forum-pager" data-out="thread-pager" hidden></p>
+          <div class="forum-write">
+            <p class="muted" data-out="reply-hint"></p>
+            <div data-box="reply" hidden>
+              <h3>Antworten</h3>
+              <form class="forum-form" data-form="reply" novalidate>
+                <label for="forum-reply-text">Deine Antwort</label>
+                <textarea id="forum-reply-text" rows="6" maxlength="2000" aria-describedby="forum-reply-msg"></textarea>
+                <span class="forum-count" data-out="reply-count"></span>
+                <p class="forum-form-row"><button type="submit" class="btn btn-gold btn-small">Antwort senden</button></p>
+              </form>
+              <p class="hub-msg" role="status" aria-live="polite" id="forum-reply-msg" data-out="reply-msg"></p>
+            </div>
+          </div>
+        </div>
+
+        <div data-view="new" hidden>
+          <h2 tabindex="-1">Neues Thema in „<span data-out="new-where"></span>“</h2>
+          <p class="muted" data-out="new-hint"></p>
+          <form class="forum-form" data-form="new" novalidate>
+            <label for="forum-new-title">Titel</label>
+            <input id="forum-new-title" type="text" maxlength="80" autocomplete="off" placeholder="Worum geht es?">
+            <label for="forum-new-text">Text</label>
+            <textarea id="forum-new-text" rows="9" maxlength="2000" aria-describedby="forum-new-msg"></textarea>
+            <span class="forum-count" data-out="new-count"></span>
+            <p class="forum-form-row"><button type="submit" class="btn btn-gold btn-small">Thema starten</button></p>
+          </form>
+          <p class="hub-msg" role="status" aria-live="polite" id="forum-new-msg" data-out="new-msg"></p>
+        </div>
+
+        <div data-view="mod" hidden>
+          <h2 tabindex="-1">Moderation</h2>
+          <p class="muted" data-out="mod-none">Die Moderation ist nur mit einem verbundenen Spielkonto mit Spielernamen möglich.</p>
+          <form class="forum-form forum-key" data-form="mod-key" novalidate hidden>
+            <label for="forum-mod-key">Moderations-Schlüssel</label>
+            <input id="forum-mod-key" type="password" autocomplete="off" spellcheck="false" maxlength="64">
+            <p class="forum-form-row"><button type="submit" class="btn btn-gold btn-small">Freischalten</button></p>
+            <p class="muted hub-small">Wer den Schlüssel einmal eingibt, moderiert mit seinem Spielkonto. Fünf falsche Versuche pro Stunde, dann ist eine Stunde Pause.</p>
+          </form>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="mod-key-msg"></p>
+          <div data-box="reports" hidden>
+            <h3>Gemeldete Beiträge</h3>
+            <ul class="forum-threads" data-out="reports"></ul>
+          </div>
+        </div>
       </div>
-      <div class="section-head reveal" style="margin-top:46px">
-        <span class="kicker">DIE BEREICHE</span>
-        <h2>Wohin mit deinem Thema?</h2>
-      </div>
-      <div class="modes">
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/q-a" rel="noopener"><div class="ico" aria-hidden="true">❓</div><h2>Fragen &amp; Antworten</h2><p>Du kommst an einer Stelle nicht weiter oder verstehst eine Regel nicht? Frag hier. Die beste Antwort lässt sich markieren.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „Q&amp;A“</p></a>
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/general" rel="noopener"><div class="ico" aria-hidden="true">💬</div><h2>Allgemeines</h2><p>Alles rund um DreamKeepers, was sonst nirgends hinpasst – auch Fehler, die dir aufgefallen sind.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „General“</p></a>
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/show-and-tell" rel="noopener"><div class="ico" aria-hidden="true">🏆</div><h2>Teams &amp; Erfolge</h2><p>Zeig dein Team, deine Sammlung oder deinen besten Versuch im Riss.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „Show and tell“</p></a>
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/ideas" rel="noopener"><div class="ico" aria-hidden="true">💡</div><h2>Ideen</h2><p>Wünsche und Vorschläge für das Spiel und für diese Webseite.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „Ideas“</p></a>
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/polls" rel="noopener"><div class="ico" aria-hidden="true">🗳️</div><h2>Umfragen</h2><p>Abstimmungen zu Fragen rund ums Spiel.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „Polls“</p></a>
-        <a class="mode frame reveal" href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions/categories/announcements" rel="noopener"><div class="ico" aria-hidden="true">📣</div><h2>Ankündigungen</h2><p>Hinweise zum Spiel. Neue Themen legt hier nur das Entwickler-Team an, antworten kann jeder.</p><p class="muted small" style="margin-top:10px">Bei GitHub: „Announcements“</p></a>
-      </div>
-      <div class="frame prose" style="margin-top:40px">
+    </div>
+  </section>
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="frame prose reveal forum-info" id="regeln">
         <h2>So machst du mit</h2>
         <ol class="steps">
-          <li>Öffne das <a href="https://github.com/Oguzcan20/dreamkeepers-webseite/discussions" rel="noopener">Forum</a>. Lesen und Suchen geht sofort.</li>
-          <li>Zum Schreiben meldest du dich bei GitHub an. Ein Konto dort kostet nichts. Mit deinem Spielkonto hat es nichts zu tun: Deinen Spielernamen kannst du im Beitrag nennen, musst du aber nicht.</li>
-          <li>Wähle einen Bereich, tippe auf „New discussion“ und schreib los. Antworten kannst du unter jedem Thema.</li>
-          <li>Schreib einen Titel, der sagt, worum es geht. Bei Fehlern hilft: die Version des Spiels, was du getan hast und was dann passiert ist.</li>
+          <li>Lesen kann jeder. Tippe oben auf „Forum öffnen“.</li>
+          <li>Zum Schreiben verbindest du diese Seite einmal mit deinem Spielkonto: im Spiel unter Einstellungen → „Community“ einen Code erzeugen und im <a href="portal.html">Spieler-Portal</a> eingeben. Kein Passwort, keine neue Registrierung.</li>
+          <li>Im Forum erscheinst du mit deinem Spielernamen aus dem Spiel. Änderst du ihn im Spiel, ändert er sich auch hier.</li>
+          <li>Wähle einen Bereich, tippe auf „Neues Thema“ oder antworte unter einem Thema. Bei Fehlern hilft: die Version des Spiels, was du getan hast und was dann passiert ist.</li>
         </ol>
         <h2>Regeln</h2>
         <ul>
@@ -71,16 +172,23 @@
           <li>Poste nie einen Code aus dem Spiel (zum Verbinden oder Löschen) und keine Anmeldedaten. Niemand vom Team fragt danach.</li>
           <li>Keine Cheats, keine veränderten Spielstände und keine Anleitungen dazu.</li>
           <li>Ein Thema pro Beitrag. Deutsch oder Englisch.</li>
-          <li>Beiträge, die gegen diese Regeln verstoßen, werden entfernt.</li>
+          <li>Beiträge, die gegen diese Regeln verstoßen, entfernt die Moderation. Wer die Regeln mehrfach bricht, kann im Forum gesperrt werden.</li>
+        </ul>
+        <h2>Melden und Moderation</h2>
+        <p>Unter jedem Beitrag steht „Melden“. Die Moderation sieht, dass ein Beitrag gemeldet wurde, aber nicht von wem. Melden drei Spieler denselben Beitrag, wird er ausgeblendet, bis die Moderation ihn prüft.</p>
+        <h2>Damit es ruhig bleibt</h2>
+        <ul>
+          <li>Ein neues Thema geht alle 5 Minuten, höchstens 5 am Tag. Eine Antwort geht alle 20 Sekunden, höchstens 60 am Tag.</li>
+          <li>Ein Titel hat 4 bis 80 Zeichen, ein Beitrag bis zu 2.000 Zeichen. Ein Thema fasst 300 Beiträge.</li>
+          <li>Eigene Beiträge kannst du in der ersten Stunde bearbeiten und jederzeit löschen.</li>
+          <li>Grobe Schimpfwörter lässt das Forum nicht durch.</li>
         </ul>
         <h2>Erst nachschlagen</h2>
-        <p>Viele Fragen beantwortet das <a href="wiki/index.html">Dream-Wiki</a>: Kampfregeln, Effekte und Kombinationen, alle Gegner, Ausrüstung, Beschwörung und Belohnungen. Mit der Suche auf der ersten Seite des Wikis findest du jedes Stichwort.</p>
-        <h2>Ohne Konto auf dem Laufenden</h2>
-        <p>Was sich mit jeder Version ändert, steht unter <a href="neuigkeiten.html">Neuigkeiten</a> – auch als <a href="neuigkeiten.html#abonnieren">Feed</a>, ganz ohne Anmeldung.</p>
+        <p>Viele Fragen beantwortet das <a href="wiki/index.html">Dream-Wiki</a>: Kampfregeln, Effekte und Kombinationen, alle Gegner, Ausrüstung, Beschwörung und Belohnungen. Was sich mit jeder Version ändert, steht unter <a href="neuigkeiten.html">Neuigkeiten</a>.</p>
         <h2>Lieber nicht öffentlich?</h2>
         <p>Im Forum liest jeder mit. Geht es um dein Konto oder um etwas Persönliches, schreib eine E-Mail an <a href="mailto:dreamkeeperssupport@gmail.com">dreamkeeperssupport@gmail.com</a>.</p>
         <h2>Gut zu wissen</h2>
-        <p>Das Forum liegt bei GitHub, nicht auf dieser Webseite. Dort gelten die Nutzungsbedingungen und die Datenschutzhinweise von GitHub. Deine Beiträge sind öffentlich und stehen unter deinem GitHub-Namen. Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</p>
+        <p>Die Beiträge liegen bei den Online-Diensten des Spiels (Unity Gaming Services), nicht bei einem fremden Forum. Löschst du dein Spielkonto, zeigt das Forum deinen Namen und deine Beiträge nicht mehr an. Mehr dazu unter <a href="datenschutz.html">Datenschutz</a>.</p>
       </div>
     </div>
   </section>
@@ -90,6 +198,8 @@
   <div>© <span id="jahr">2026</span> DreamKeepers</div>
   <nav><a href="wiki/index.html">Wiki</a><a href="neuigkeiten.html">Neuigkeiten</a><a href="forum.html">Forum</a><a href="beta.html">Beta</a><a href="portal.html">Spieler-Portal</a><a href="konto-loeschen.html">Konto löschen</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
 </div></footer>
+<script src="assets/js/hub-config.js"></script>
+<script src="assets/js/forum.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
