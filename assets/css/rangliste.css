@@ -1,0 +1,28 @@
+/* DreamKeepers – Riss-Rangliste. Ergänzt site.css und hub.css; eigene Klassen beginnen mit "rang". */
+.rang-app { max-width: 820px; }
+.rang-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
+.rang-tab { display: inline-block; padding: 7px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); text-decoration: none; font-size: .95rem; transition: border-color .2s, background .2s; }
+.rang-tab:hover, .rang-tab:focus-visible { border-color: rgba(246, 220, 159, .6); }
+.rang-tab-on { background: var(--gold); border-color: var(--gold); color: #1b1530; font-weight: 700; }
+.rang-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 20px; }
+.rang-head h2 { margin-bottom: .2em; }
+.rang-period { margin: 0 0 6px; color: var(--muted); font-size: .92rem; }
+.rang-total { margin: 0; color: var(--muted); font-size: .9rem; }
+.rang-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid rgba(216, 180, 106, .18); }
+.rang-row { display: grid; grid-template-columns: 3.2em minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; padding: 11px 8px; border-bottom: 1px solid rgba(216, 180, 106, .18); }
+.rang-place { font: 700 1.05rem/1 var(--head); color: var(--muted); text-align: right; }
+.rang-name { font-weight: 600; overflow-wrap: anywhere; }
+.rang-score { font-variant-numeric: tabular-nums; color: var(--gold-hi); text-align: right; white-space: nowrap; }
+.rang-you { padding: 1px 8px; border-radius: 999px; background: var(--gold); color: #1b1530; font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+.rang-top1 .rang-place { color: #ffd76a; font-size: 1.25rem; }
+.rang-top2 .rang-place { color: #e3e6f0; font-size: 1.18rem; }
+.rang-top3 .rang-place { color: #e6a36b; font-size: 1.12rem; }
+.rang-me { background: rgba(216, 180, 106, .1); border-radius: 10px; }
+.rang-empty { margin: 16px 0 0; color: var(--muted); }
+.rang-mine { margin: 18px 0 0; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--line); overflow-wrap: anywhere; }
+.rang-mine strong { color: var(--gold-hi); }
+.rang-mine a { color: var(--gold-hi); }
+@media (max-width: 520px) {
+  .rang-row { grid-template-columns: 2.4em minmax(0, 1fr) auto; }
+  .rang-you { grid-column: 2; justify-self: start; }
+}

@@ -69,13 +69,17 @@ p { margin: 0 0 1em; }
   border-bottom: 1px solid rgba(216, 180, 106, .18);
 }
 .site-head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 68px; }
-.brand { font-family: var(--head); font-size: 1.25rem; letter-spacing: .14em; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand { font-family: var(--head); font-size: 1.25rem; letter-spacing: .14em; text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; flex-shrink: 0; }
 .brand img { width: 22px; height: auto; }
 .nav { display: flex; gap: 6px; }
 .nav a { color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: .95rem; }
 .nav a:hover, .nav a[aria-current="page"] { background: rgba(216, 180, 106, .14); color: var(--gold-hi); }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
-@media (max-width: 760px) {
+@media (min-width: 901px) and (max-width: 1080px) {   /* eight menu entries: tighter so they stay on one line */
+  .nav { gap: 2px; }
+  .nav a { padding: 8px 10px; }
+}
+@media (max-width: 900px) {   /* eight menu entries need more room than the old 760 px: the menu button takes over earlier */
   .menu-btn { display: block; }
   .nav { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; padding: 10px 20px 18px; background: rgba(7, 6, 13, .97); border-bottom: 1px solid var(--line); display: none; }
   .nav.open { display: flex; }
