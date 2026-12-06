@@ -345,6 +345,8 @@ blockquote.flavor { font-style: italic; color: #d9d0ea; border-left: 2px solid v
 .news h2 { font-size: clamp(1.25rem, 2.6vw, 1.55rem); margin: 0 0 .7em; }
 .news ul { padding-left: 1.3em; margin: 0; }
 .news li { margin: .45em 0; }
+.news-pic { margin: 0 0 1.1em; }
+.news-pic img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #05040a; border-radius: 12px; border: 1px solid var(--line); }
 .news-more { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
 .news-feed { margin-top: 34px; scroll-margin-top: 88px; }
 .news-feed p:last-child { margin-bottom: 0; }
