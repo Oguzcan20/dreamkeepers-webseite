@@ -141,20 +141,20 @@ section { padding: 70px 0; }
 
 /* Figuren-Karten */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 18px; }
-.card { padding: 10px 10px 14px; cursor: pointer; text-align: left; color: inherit; font: inherit; width: 100%; transition: transform .25s, box-shadow .25s, border-color .25s; }
+.card { display: flex; flex-direction: column; justify-content: flex-start; padding: 10px 10px 14px; cursor: pointer; text-align: left; color: inherit; font: inherit; width: 100%; transition: transform .25s, box-shadow .25s, border-color .25s; }
 .card:hover, .card:focus-visible { transform: translateY(-5px); border-color: var(--el, var(--gold)); box-shadow: 0 14px 40px color-mix(in srgb, var(--el, #d8b46a) 30%, transparent); outline: none; }
 .card .pic { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #000; }
 .card .pic img { width: 100%; height: 100%; object-fit: cover; }
 .card .pic .soon { position: absolute; left: 8px; bottom: 8px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; background: rgba(0, 0, 0, .65); border: 1px solid rgba(255, 255, 255, .2); color: #ddd; }
 .card .pic img.crystal { position: absolute; width: auto; object-fit: contain; right: 8px; top: 8px; height: 30px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 0, 0, .7)); }
-.card h3 { font-size: 1rem; margin: 12px 4px 2px; letter-spacing: .03em; }
-.card .meta { display: flex; justify-content: space-between; gap: 6px; margin: 0 4px; font-size: .82rem; color: var(--muted); }
+.card h3 { font-size: 1rem; margin: 12px 4px 4px; letter-spacing: .03em; line-height: 1.25; white-space: nowrap; }   /* long names: site.js shrinks the font of that one card (fitNames) */
+.card .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1px 14px; margin: 0 4px; font-size: .82rem; color: var(--muted); }
 .cards[data-cards="vorschau"] { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 940px; margin-inline: auto; }
 @media (max-width: 600px) { .cards[data-cards="vorschau"] { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) {
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .card { padding: 7px 7px 11px; min-width: 0; }
-  .card h3 { font-size: .86rem; letter-spacing: .01em; overflow-wrap: anywhere; -webkit-hyphens: auto; hyphens: auto; }
+  .card h3 { font-size: .86rem; letter-spacing: .01em; }
   .card .meta { flex-direction: column; gap: 0; font-size: .78rem; }
 }
 .rar { font-weight: 600; }

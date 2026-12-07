@@ -91,6 +91,7 @@
         if ((state.el < 0 || f.el === state.el) && (state.rar < 0 || f.rar === state.rar)) { grid.appendChild(card(f)); n++; }
       });
       if (countEl) countEl.textContent = n + (n === 1 ? " Figur" : " Figuren");
+      grid.dispatchEvent(new Event("dk-render"));
     }
     document.querySelectorAll(".chip[data-el]").forEach(function (c) {
       c.addEventListener("click", function () {
@@ -102,6 +103,23 @@
     var sel = document.getElementById("seltenheit");
     if (sel) sel.addEventListener("change", function () { state.rar = +sel.value; render(); });
     render();
+  }
+
+  // Lange Namen („Sternenstaubmotte“) bleiben auf einer Zeile: nur auf Karten, deren Name breiter ist als die Karte,
+  // wird die Schrift kleiner, höchstens auf 70 %. Nach dem Laden der Schrift und bei jeder Größenänderung neu.
+  function fitNames() {
+    document.querySelectorAll(".card h3").forEach(function (h) {
+      h.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(h).fontSize), min = size * 0.7;
+      while (h.scrollWidth > h.clientWidth + 1 && size > min) { size -= 0.5; h.style.fontSize = size + "px"; }
+    });
+  }
+  if (prev || grid) {
+    fitNames();
+    if (grid) grid.addEventListener("dk-render", fitNames);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
+    var fitTimer;
+    window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitNames, 120); });
   }
 
   var y = document.getElementById("jahr");
