@@ -1,13 +1,13 @@
 {
- "version": 24,
+ "version": 25,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 23,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v24/DreamKeepers-Beta-Update-v23-auf-v24.zip",
- "updateBytes": 218085508,
- "updateSha256": "8c8cc8d0238cc4169efdc97ec7d6b9024d887f2c18b626813bb2867a52f1402e",
- "notesDe": "Neu: Freundes-Hilfe – nimm vor Kampagne und Turm einen Hüter aus dem Team eines Freundes mit (jeden alle 8 Stunden).",
- "notesEn": "New: friend help – before campaign and tower fights, bring a keeper from a friend's team (each one every 8 hours).",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v24/DreamKeepers-Beta.zip",
- "fullBytes": 616192453,
- "fullSha256": "a3bc3e249ddadd759beaef17cd29eca594d9660168e97cb79cd9bbd42ea79cdd"
+ "updateFrom": 24,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v25/DreamKeepers-Beta-Update-v24-auf-v25.zip",
+ "updateBytes": 26975593,
+ "updateSha256": "961de8a1f5524cf5d30173d082cebb168daed8f19fb77e5e5bea7a5cc430625a",
+ "notesDe": "Neu: Freunde einladen – dein Freundescode gilt als Promo-Code, ihr bekommt beide 1.000 Gold und 60 Edelsteine. Geliehene Hüter kämpfen so, wie dein Freund sie hat.",
+ "notesEn": "New: invite friends – your friend code works as a promo code, you both get 1,000 gold and 60 gems. Borrowed keepers fight just as your friend has them.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v25/DreamKeepers-Beta.zip",
+ "fullBytes": 616203189,
+ "fullSha256": "60e8b73407b22b8ffcbcbd547ae7cbb3f8c543a4e81a515f763952b07b9d6bc7"
 }
