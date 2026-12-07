@@ -1,13 +1,13 @@
 {
- "version": 27,
+ "version": 28,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 26,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v27/DreamKeepers-Beta-Update-v26-auf-v27.zip",
- "updateBytes": 26995600,
- "updateSha256": "406484c4f3add614ed3d6f79f3d389f0768b5ad4b4ace3cb2737185689f53811",
- "notesDe": "Neu: Geschenke, die eine neuere Spielversion brauchen, warten jetzt sicher auf dem Server, bis du aktualisiert hast.",
- "notesEn": "New: gifts that need a newer game version now wait safely on the server until you have updated.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v27/DreamKeepers-Beta.zip",
- "fullBytes": 616221871,
- "fullSha256": "f78bf642c72e6105fac78357b8551824295985a9295452b9d9a7dcd58c7cc384"
+ "updateFrom": 27,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v28/DreamKeepers-Beta-Update-v27-auf-v28.zip",
+ "updateBytes": 26996445,
+ "updateSha256": "d3c34c77801d42b9cf859dfdc567c3cb90aac6e40f656c48ba7d91222525b8ad",
+ "notesDe": "Neu: Geliehene Hüter kämpfen mit der vollen Bindung deines Freundes (bis Stufe 10). Bei „Dieses Gerät“ bleibt der Cloud-Spielstand als Sicherung auf dem PC.",
+ "notesEn": "New: borrowed keepers fight with your friend's full bond (up to level 10). Picking “This device” keeps the cloud save as a backup on your PC.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v28/DreamKeepers-Beta.zip",
+ "fullBytes": 616222668,
+ "fullSha256": "b1617e7fbef2ae33f42d08e3fdcb62902605942bb3f419c403662e14fdd0aced"
 }
