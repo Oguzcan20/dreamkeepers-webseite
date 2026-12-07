@@ -1,13 +1,13 @@
 {
- "version": 23,
+ "version": 24,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 0,
- "updateUrl": "",
- "updateBytes": 0,
- "updateSha256": "",
- "notesDe": "Neu: Beschwören, Schmiede, Laden und Energie-Kauf fragen jetzt den Server (Schutz gegen Cheats) – dafür braucht es Internet.",
- "notesEn": "New: summoning, forge, shop and energy refill now ask the server (cheat protection) – this needs the internet.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v23/DreamKeepers-Beta.zip",
- "fullBytes": 616162903,
- "fullSha256": "6cab653cd029ed8ee2a8736349ea78560a2f161d83e9fdd7c6cf17c8c6c57d08"
+ "updateFrom": 23,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v24/DreamKeepers-Beta-Update-v23-auf-v24.zip",
+ "updateBytes": 218085508,
+ "updateSha256": "8c8cc8d0238cc4169efdc97ec7d6b9024d887f2c18b626813bb2867a52f1402e",
+ "notesDe": "Neu: Freundes-Hilfe – nimm vor Kampagne und Turm einen Hüter aus dem Team eines Freundes mit (jeden alle 8 Stunden).",
+ "notesEn": "New: friend help – before campaign and tower fights, bring a keeper from a friend's team (each one every 8 hours).",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v24/DreamKeepers-Beta.zip",
+ "fullBytes": 616192453,
+ "fullSha256": "a3bc3e249ddadd759beaef17cd29eca594d9660168e97cb79cd9bbd42ea79cdd"
 }
