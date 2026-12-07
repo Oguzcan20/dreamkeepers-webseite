@@ -66,8 +66,10 @@
         <ul>
           <li>A keeper reaches level&nbsp;60 at most.</li>
           <li>Keeper XP comes from every win. It goes to every keeper of the team who is still standing at the end of the battle.</li>
+          <li>A finished <a href="spielmodi.html#expeditionen">expedition</a> also gives XP to every keeper who comes back.</li>
+          <li>If a keeper sits out for a <a href="konto.html#freund-mitnehmen">borrowed keeper</a>, it gets neither XP nor bond in this fight.</li>
           <li>XP for the next level = 20 + 15 × level + 2 × level². Up to level&nbsp;60, that adds up to 168,150&nbsp;XP.</li>
-          <li>With Gold, you can train a keeper up one level right away. Price = 100 + 50 × (level − 1) + 0.5 × (level − 1)². From level 1 to 60, that costs 124,800&nbsp;Gold in total.</li>
+          <li>With Gold, you can train a keeper up one level right away. Price = 100 + 50 × (level − 1) + 0.5 × (level − 1)², rounded down to whole Gold. From level 1 to 60, that costs 124,800&nbsp;Gold in total.</li>
           <li><strong>Level cap:</strong> A keeper can be at most 2 levels above your <a href="#konto">account level</a>.</li>
           <li>At the level cap, a keeper only collects XP up to 1&nbsp;XP short of the next level. Anything beyond that is lost. Once your account levels up, the next win is then enough for the next level.</li>
         </ul>
@@ -79,6 +81,7 @@
         <h2>Account level</h2>
         <ul>
           <li>Your account level rises with account XP from wins and from tries in the <a href="spielmodi.html#riss">Rift</a>, up to level&nbsp;60. How much each mode gives is listed under <a href="belohnungen.html#modi-konto-ep">Rewards</a>.</li>
+          <li>Repeated floors in the Dream Tower and practice wins in the Daily Challenge give no account XP.</li>
           <li>Account XP for the next level = 40 + 180 × level + 2 × level².</li>
           <li>Every level-up gives 10&nbsp;Gems and 30&nbsp;Energy on top, every tenth level 60&nbsp;Gems.</li>
           <li>After level&nbsp;60, master levels follow: one per 20,000&nbsp;account XP, each with 10&nbsp;Gems and 30&nbsp;Energy.</li>
@@ -92,6 +95,8 @@
         <ul>
           <li>Up to 120&nbsp;Energy refills by itself: 1 every 5&nbsp;minutes, from 0 to 120 in 10&nbsp;hours.</li>
           <li>A campaign stage costs 6&nbsp;Energy, a boss 10. A lost battle costs only 1.</li>
+          <li>The Energy is deducted when the fight starts. If you flee, you get nothing back.</li>
+          <li>You need Energy for the Campaign only. The other modes have limits of their own or cost nothing (see <a href="spielmodi.html">Game modes</a>).</li>
           <li>For 50&nbsp;Gems you get 120&nbsp;Energy right away – even beyond the maximum.</li>
           <li>Refilling with Gems asks the server first and needs an internet connection (see <a href="konto.html#server-konto">Server account</a>).</li>
           <li>Every new account level gives 30&nbsp;Energy.</li>
@@ -102,7 +107,7 @@
         <ul>
           <li>Every keeper can have up to 5 stars. Each star gives 8% of the stats of its level.</li>
           <li>For the next star you need duplicates of the same keeper: 1 for star&nbsp;1, 2 for star&nbsp;2, 3 for star&nbsp;3, 4 for star&nbsp;4 and 5 for star&nbsp;5.</li>
-          <li>Only duplicates that are not in the team and not on an expedition are fused – first those with the fewest stars, then those with the lowest level. The duplicates' stars and level do not pass to the keeper.</li>
+          <li>Only duplicates that are not in the team and not on an expedition are fused – first those with the fewest stars, then those with the lowest level. The duplicates' stars, level, skill level and bond are lost; only their number counts.</li>
           <li>If a duplicate still wears <a href="ausruestung.html">gear</a>, it goes back to the bag when fused (since version 18; up to version 17 it was lost).</li>
           <li>Without duplicates, Astral Shards do the job. The price depends on the rarity:</li>
         </ul>
@@ -112,7 +117,7 @@
       </div>
       <div class="frame box" id="faehigkeiten">
         <h2>Skill levels</h2>
-        <p>Every keeper's Active Skill and Ultimate can be improved up to level&nbsp;3. Each level raises the skill's factor by 15%.</p>
+        <p>Every keeper has one skill level up to level&nbsp;3. It counts for the Active Skill and the Ultimate at once: each level raises the factor of both skills by 15%.</p>
         <div class="table-wrap"><table class="data"><caption class="skip">Cost of skill levels</caption>
           <thead><tr><th scope="col">To level</th><th scope="col" class="num">Forest Essence</th><th scope="col" class="num">Gold</th><th scope="col" class="num">Factor</th></tr></thead>
           <tbody><tr><th scope="row">Stage&nbsp;2</th><td class="num">1</td><td class="num">2,000</td><td class="num">×&nbsp;1.15</td></tr><tr><th scope="row">Stage&nbsp;3</th><td class="num">2</td><td class="num">6,000</td><td class="num">×&nbsp;1.3</td></tr></tbody></table></div>
@@ -121,11 +126,11 @@
         <h2>Bond</h2>
         <ul>
           <li>Every keeper has a bond up to level&nbsp;10. Each level gives 1% more hit points and attack.</li>
-          <li>Every win gives each keeper in the team 2&nbsp;points, a win over a boss 4. This applies in every game mode and also to keepers who fell in battle.</li>
+          <li>Every win gives each keeper in the team 2&nbsp;points, a win over a boss 4. This applies in every game mode and also to keepers who fell in battle – but not to a keeper who sits out for a borrowed one.</li>
           <li>Counted as a boss here: the boss stages of the campaign, every 10 floors in the Dream Tower, every 5 depths in the Dream Depth, the last stage of the Element Week, the Daily Challenge with the rule “Giant” and every try in the Rift that runs until time is up. A win in a dungeon gives 2&nbsp;points.</li>
           <li>The first win of the day in the Daily Challenge gives 3&nbsp;extra points.</li>
           <li>After the campaign, the season keeper of the <a href="spielmodi.html#traumsaison">Dream Season</a> gets 2 times as many points for every win. It gets the extra points from the Daily Challenge and the points from expeditions at the normal rate.</li>
-          <li>Expeditions give every keeper who comes back 1 (after 2&nbsp;hours), 2 (after 4&nbsp;hours) and 4 (after 8&nbsp;hours)&nbsp;points.</li>
+          <li>A finished expedition gives every keeper who comes back 1 (after 2&nbsp;hours), 2 (after 4&nbsp;hours) and 4 (after 8&nbsp;hours)&nbsp;points; with stars it comes back sooner (see <a href="spielmodi.html#expeditionen">Expeditions</a>). If you call an expedition back early, you get nothing.</li>
         </ul>
         <div class="table-wrap"><table class="data"><caption class="skip">Bond levels</caption>
           <thead><tr><th scope="col">Bond level</th><th scope="col" class="num">Total points</th><th scope="col" class="num">Hit points and attack</th></tr></thead>

@@ -56,8 +56,9 @@
       <div class="frame box" id="staerke">
         <h2>Item power</h2>
         <ul>
-          <li>How strong an item is depends on four things: the campaign stage it was found on, its rarity, its level and its stars.</li>
-          <li>Every item can be upgraded up to level&nbsp;10. Each level makes the main stat 10% bigger; at level&nbsp;10 it is 2.36 times as big as at level 1.</li>
+          <li>How strong an item is depends on four things: the campaign stage it was found on (drop stage), its rarity, its level and its stars.</li>
+          <li><strong>Main stat = (0.15 + 0.05 × drop stage) × rarity × 1.1<sup>level − 1</sup> × (1 + 0.06 × stars) × slot × roll</strong>. Rarity factor: Common 1, Uncommon 1.4, Rare 1.9, Epic 2.6, Legendary 3.5 and Mythic 4.6. Slot factor: weapon 1.6&nbsp;attack, charm 8&nbsp;hit points, cloak 1&nbsp;defense and ring 0.25&nbsp;speed.</li>
+          <li>Every equipped item can be upgraded up to level&nbsp;10 (an item in the bag cannot). Each level makes the main stat 10% bigger; at level&nbsp;10 it is 2.36 times as big as at level 1.</li>
           <li>Up to 5 stars, each adding 6%.</li>
           <li>Every item turns out a little differently: the main stat lies between 85% and 115% of the normal value.</li>
         </ul>
@@ -68,13 +69,13 @@
         <div class="table-wrap"><table class="data"><caption class="skip">Bonus lines and set chance by rarity</caption>
           <thead><tr><th scope="col">Rarity</th><th scope="col" class="num">Bonus lines</th><th scope="col" class="num">Chance of a set</th></tr></thead>
           <tbody><tr><th scope="row"><span class="rar rar-0">Common</span></th><td class="num">0–1</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-1">Uncommon</span></th><td class="num">1–2</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-2">Rare</span></th><td class="num">1–3</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-3">Epic</span></th><td class="num">2–3</td><td class="num">30%</td></tr><tr><th scope="row"><span class="rar rar-4">Legendary</span></th><td class="num">2–4</td><td class="num">60%</td></tr><tr><th scope="row"><span class="rar rar-5">Mythic</span></th><td class="num">2–4</td><td class="num">100%</td></tr></tbody></table></div>
-        <p>A bonus line gives either a flat amount of hit points, attack, defense or speed – or one of these percent bonuses. The sum over all worn items has a cap for each:</p>
-        <dl class="facts"><dt>Crit chance</dt><dd>at most 50%</dd><dt>Crit damage</dt><dd>at most 100%</dd><dt>Lifesteal</dt><dd>at most 25%</dd><dt>Haste</dt><dd>at most 35%</dd><dt>Healing power</dt><dd>at most 60%</dd></dl>
+        <p>A bonus line gives either a flat amount of hit points, attack, defense or speed – or one of these percent bonuses. It is never the main stat of its slot (a weapon has no attack line), and each kind appears at most once on an item. Percent lines are rarer than flat ones; the rarest is healing power, then crit damage. The sum over all worn items has a cap for each:</p>
+        <dl class="facts"><dt>Crit chance</dt><dd>at most 50%</dd><dt>Crit damage</dt><dd>at most 100%</dd><dt>Lifesteal</dt><dd>at most 25%</dd><dt>Cooldown</dt><dd>at most 35%</dd><dt>Healing power</dt><dd>at most 60%</dd></dl>
         <ul>
-          <li>Crit chance: the chance of a critical hit. Crit damage: how much stronger it hits.</li>
-          <li>Lifesteal: the share of damage dealt that the attacker heals.</li>
-          <li>Haste: shortens the cooldown of the Active Skill.</li>
-          <li>Healing power: strengthens the wearer's heals and Regeneration.</li>
+          <li>Crit chance: the chance of a critical hit. Keepers have none of their own; it comes from gear, sets and the rule “Critical Day” of the <a href="spielmodi.html#tagespruefung">Daily Challenge</a>. Crit damage: how much stronger it hits. A critical hit deals 150% of the damage plus the crit damage (with 20% crit damage that is 170%). Damage over time never crits.</li>
+          <li>Lifesteal: the share of a direct hit's damage that the attacker heals. Damage over time does not heal, and Healing Reduction does not lower lifesteal.</li>
+          <li>Cooldown (in the game “−x% Cooldown”): shortens the cooldown of the Active Skill, not the charging of the Ultimate.</li>
+          <li>Healing power: strengthens the heals and Regeneration the wearer casts – on other keepers too. It does not change the healing the wearer receives, nor lifesteal.</li>
         </ul>
         <h3 id="bonus-hoehe">How big a bonus line is</h3>
         <ul>
@@ -83,7 +84,7 @@
           <li>A percent bonus is quality × the maximum for its rarity (table). Each level of the item raises it by 2% of its starting value, so by 18% at level&nbsp;10. Stars do not change it.</li>
         </ul>
         <div class="table-wrap"><table class="data"><caption>Maximum of a percent bonus line at level 1</caption>
-          <thead><tr><th scope="col">Rarity</th><th scope="col" class="num">Crit chance</th><th scope="col" class="num">Crit damage</th><th scope="col" class="num">Lifesteal</th><th scope="col" class="num">Haste</th><th scope="col" class="num">Healing power</th></tr></thead>
+          <thead><tr><th scope="col">Rarity</th><th scope="col" class="num">Crit chance</th><th scope="col" class="num">Crit damage</th><th scope="col" class="num">Lifesteal</th><th scope="col" class="num">Cooldown</th><th scope="col" class="num">Healing power</th></tr></thead>
           <tbody><tr><th scope="row"><span class="rar rar-0">Common</span></th><td class="num">2%</td><td class="num">8%</td><td class="num">1.4%</td><td class="num">2.4%</td><td class="num">4.8%</td></tr><tr><th scope="row"><span class="rar rar-1">Uncommon</span></th><td class="num">2.5%</td><td class="num">10%</td><td class="num">1.75%</td><td class="num">3%</td><td class="num">6%</td></tr><tr><th scope="row"><span class="rar rar-2">Rare</span></th><td class="num">3.1%</td><td class="num">12.4%</td><td class="num">2.17%</td><td class="num">3.72%</td><td class="num">7.44%</td></tr><tr><th scope="row"><span class="rar rar-3">Epic</span></th><td class="num">3.75%</td><td class="num">15%</td><td class="num">2.63%</td><td class="num">4.5%</td><td class="num">9%</td></tr><tr><th scope="row"><span class="rar rar-4">Legendary</span></th><td class="num">4.4%</td><td class="num">17.6%</td><td class="num">3.08%</td><td class="num">5.28%</td><td class="num">10.56%</td></tr><tr><th scope="row"><span class="rar rar-5">Mythic</span></th><td class="num">5%</td><td class="num">20%</td><td class="num">3.5%</td><td class="num">6%</td><td class="num">12%</td></tr></tbody></table></div>
         <p class="muted small">The smallest value of a line is 40% of the maximum. The caps above apply to all items and sets of a keeper together.</p>
       </div>
@@ -100,6 +101,9 @@
         <ul>
           <li>Two items can be fused if slot, look and rarity are the same. The target gets one more star, plus the stars of the sacrificed item.</li>
           <li>The target keeps the higher level and the higher drop stage of the two items.</li>
+          <li>The target is always an equipped item; the item given up comes from the bag: the one you picked or, without a pick, the matching one with the lowest level (at equal level, the one with the lowest drop stage).</li>
+          <li>The target keeps its roll, its bonus lines and its set; those of the item given up are lost.</li>
+          <li>An item with 5&nbsp;stars cannot be the target. Stars above 5 are lost.</li>
           <li>Locked items are never sold and never sacrificed.</li>
         </ul>
       </div>
@@ -131,11 +135,12 @@
       </div>
       <div class="frame box" id="sets">
         <h2>Sets</h2>
-        <p>If a keeper wears two or four items of the same set, there is a bonus. With four items, both apply.</p>
+        <p>If a keeper wears two or four items of the same set, there is a bonus. With four items, both apply. Two items of one set and two of another give both 2-piece bonuses.</p>
         <div class="table-wrap"><table class="data"><caption class="skip">Gear sets</caption>
           <thead><tr><th scope="col">Set</th><th scope="col">Element</th><th scope="col">2 pieces</th><th scope="col">4 pieces</th></tr></thead>
           <tbody><tr><th scope="row">Ember Wrath</th><td><img class="kr" src="../../assets/img/kristall-ember.png" alt="">Ember</td><td>+8% ATK</td><td>+25% Crit damage</td></tr><tr><th scope="row">Tide Watch</th><td><img class="kr" src="../../assets/img/kristall-tide.png" alt="">Tide</td><td>+10% HP</td><td>+20% Healing power</td></tr><tr><th scope="row">Bloom Oath</th><td><img class="kr" src="../../assets/img/kristall-bloom.png" alt="">Bloom</td><td>+10% DEF</td><td>+6% Lifesteal</td></tr><tr><th scope="row">Moon Veil</th><td><img class="kr" src="../../assets/img/kristall-lunar.png" alt="">Lunar</td><td>+6% SPD</td><td>−10% Cooldown</td></tr><tr><th scope="row">Star Crown</th><td><img class="kr" src="../../assets/img/kristall-astral.png" alt="">Astral</td><td>+5% Crit chance</td><td>+12% ATK</td></tr></tbody></table></div>
         <p class="muted small">The abbreviations: HP = hit points, ATK = attack, DEF = defense, SPD = speed. Set percentages apply to the keeper's stats.</p>
+        <p class="muted small">“Equip best” only compares the main stat and the bonus lines of the items; it does not look at sets.</p>
       </div>
       <p class="stand">State: beta version 28. All numbers come straight from the game and may change with an update.</p>
     </div>

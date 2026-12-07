@@ -56,8 +56,9 @@
       <div class="frame box" id="staerke">
         <h2>Stärke eines Teils</h2>
         <ul>
-          <li>Wie stark ein Teil ist, hängt von vier Dingen ab: der Stufe der Kampagne, auf der es gefunden wurde, seiner Seltenheit, seiner Stufe und seinen Sternen.</li>
-          <li>Jedes Teil lässt sich bis Stufe&nbsp;10 aufwerten. Jede Stufe macht den Hauptwert um 10&nbsp;% größer; auf Stufe&nbsp;10 ist er 2,36-mal so groß wie auf Stufe 1.</li>
+          <li>Wie stark ein Teil ist, hängt von vier Dingen ab: der Stufe der Kampagne, auf der es gefunden wurde (Fundstufe), seiner Seltenheit, seiner Stufe und seinen Sternen.</li>
+          <li><strong>Hauptwert = (0,15 + 0,05 × Fundstufe) × Seltenheit × 1,1<sup>Stufe − 1</sup> × (1 + 0,06 × Sterne) × Platz × Zufall</strong>. Faktor der Seltenheit: Gewöhnlich 1, Ungewöhnlich 1,4, Selten 1,9, Episch 2,6, Legendär 3,5 und Mythisch 4,6. Faktor des Platzes: Waffe 1,6&nbsp;Angriff, Amulett 8&nbsp;Lebenspunkte, Umhang 1&nbsp;Verteidigung und Ring 0,25&nbsp;Tempo.</li>
+          <li>Jedes angelegte Teil lässt sich bis Stufe&nbsp;10 aufwerten (ein Teil in der Tasche nicht). Jede Stufe macht den Hauptwert um 10&nbsp;% größer; auf Stufe&nbsp;10 ist er 2,36-mal so groß wie auf Stufe 1.</li>
           <li>Bis zu 5 Sterne, jeder gibt 6&nbsp;% dazu.</li>
           <li>Jedes Teil fällt etwas anders aus: Der Hauptwert liegt zwischen 85&nbsp;% und 115&nbsp;% des Normalwerts.</li>
         </ul>
@@ -68,13 +69,13 @@
         <div class="table-wrap"><table class="data"><caption class="skip">Bonuszeilen und Set-Chance je Seltenheit</caption>
           <thead><tr><th scope="col">Seltenheit</th><th scope="col" class="num">Bonuszeilen</th><th scope="col" class="num">Chance auf ein Set</th></tr></thead>
           <tbody><tr><th scope="row"><span class="rar rar-0">Gewöhnlich</span></th><td class="num">0–1</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-1">Ungewöhnlich</span></th><td class="num">1–2</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-2">Selten</span></th><td class="num">1–3</td><td class="num">–</td></tr><tr><th scope="row"><span class="rar rar-3">Episch</span></th><td class="num">2–3</td><td class="num">30&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-4">Legendär</span></th><td class="num">2–4</td><td class="num">60&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-5">Mythisch</span></th><td class="num">2–4</td><td class="num">100&nbsp;%</td></tr></tbody></table></div>
-        <p>Eine Bonuszeile gibt entweder einen festen Betrag auf Lebenspunkte, Angriff, Verteidigung oder Tempo – oder einen dieser Prozent-Boni. Für die Summe aller getragenen Teile gilt jeweils eine Obergrenze:</p>
-        <dl class="facts"><dt>Krit-Chance</dt><dd>höchstens 50&nbsp;%</dd><dt>Krit-Schaden</dt><dd>höchstens 100&nbsp;%</dd><dt>Lebensraub</dt><dd>höchstens 25&nbsp;%</dd><dt>Eile</dt><dd>höchstens 35&nbsp;%</dd><dt>Heilkraft</dt><dd>höchstens 60&nbsp;%</dd></dl>
+        <p>Eine Bonuszeile gibt entweder einen festen Betrag auf Lebenspunkte, Angriff, Verteidigung oder Tempo – oder einen dieser Prozent-Boni. Sie ist nie der Hauptwert ihres Platzes (eine Waffe hat keine Angriffszeile), und jede Art kommt auf einem Teil höchstens einmal vor. Prozent-Zeilen sind seltener als feste; am seltensten ist Heilkraft, dann Krit-Schaden. Für die Summe aller getragenen Teile gilt jeweils eine Obergrenze:</p>
+        <dl class="facts"><dt>Krit-Chance</dt><dd>höchstens 50&nbsp;%</dd><dt>Krit-Schaden</dt><dd>höchstens 100&nbsp;%</dd><dt>Lebensraub</dt><dd>höchstens 25&nbsp;%</dd><dt>Abklingzeit</dt><dd>höchstens 35&nbsp;%</dd><dt>Heilkraft</dt><dd>höchstens 60&nbsp;%</dd></dl>
         <ul>
-          <li>Krit-Chance: Chance auf einen kritischen Treffer. Krit-Schaden: wie viel stärker er ausfällt.</li>
-          <li>Lebensraub: Anteil des angerichteten Schadens, um den sich der Angreifer heilt.</li>
-          <li>Eile: verkürzt die Abklingzeit der aktiven Fähigkeit.</li>
-          <li>Heilkraft: verstärkt Heilungen und Regeneration des Trägers.</li>
+          <li>Krit-Chance: Chance auf einen kritischen Treffer. Keeper haben von sich aus keine; sie kommt aus Ausrüstung, Sets und der Regel „Kritischer Tag“ der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a>. Krit-Schaden: wie viel stärker er ausfällt. Ein kritischer Treffer richtet 150&nbsp;% des Schadens an plus den Krit-Schaden (mit 20&nbsp;% Krit-Schaden also 170&nbsp;%). Schaden über Zeit trifft nie kritisch.</li>
+          <li>Lebensraub: Anteil des Schadens eines direkten Treffers, um den sich der Angreifer heilt. Schaden über Zeit heilt nicht, und Heilungsreduktion senkt Lebensraub nicht.</li>
+          <li>Abklingzeit (im Spiel „−x % Abklingzeit“): verkürzt die Abklingzeit der aktiven Fähigkeit, nicht die Aufladung der ultimativen.</li>
+          <li>Heilkraft: verstärkt Heilungen und Regeneration, die der Träger wirkt – auch auf andere Keeper. Heilung, die er bekommt, und Lebensraub ändert sie nicht.</li>
         </ul>
         <h3 id="bonus-hoehe">Wie groß eine Bonuszeile ist</h3>
         <ul>
@@ -83,7 +84,7 @@
           <li>Ein Prozent-Bonus ist Güte × Höchstwert seiner Seltenheit (Tabelle). Jede Stufe des Teils macht ihn um 2&nbsp;% seines Anfangswerts größer, auf Stufe&nbsp;10 also um 18&nbsp;%. Sterne ändern ihn nicht.</li>
         </ul>
         <div class="table-wrap"><table class="data"><caption>Höchstwert einer Prozent-Bonuszeile auf Stufe 1</caption>
-          <thead><tr><th scope="col">Seltenheit</th><th scope="col" class="num">Krit-Chance</th><th scope="col" class="num">Krit-Schaden</th><th scope="col" class="num">Lebensraub</th><th scope="col" class="num">Eile</th><th scope="col" class="num">Heilkraft</th></tr></thead>
+          <thead><tr><th scope="col">Seltenheit</th><th scope="col" class="num">Krit-Chance</th><th scope="col" class="num">Krit-Schaden</th><th scope="col" class="num">Lebensraub</th><th scope="col" class="num">Abklingzeit</th><th scope="col" class="num">Heilkraft</th></tr></thead>
           <tbody><tr><th scope="row"><span class="rar rar-0">Gewöhnlich</span></th><td class="num">2&nbsp;%</td><td class="num">8&nbsp;%</td><td class="num">1,4&nbsp;%</td><td class="num">2,4&nbsp;%</td><td class="num">4,8&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-1">Ungewöhnlich</span></th><td class="num">2,5&nbsp;%</td><td class="num">10&nbsp;%</td><td class="num">1,75&nbsp;%</td><td class="num">3&nbsp;%</td><td class="num">6&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-2">Selten</span></th><td class="num">3,1&nbsp;%</td><td class="num">12,4&nbsp;%</td><td class="num">2,17&nbsp;%</td><td class="num">3,72&nbsp;%</td><td class="num">7,44&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-3">Episch</span></th><td class="num">3,75&nbsp;%</td><td class="num">15&nbsp;%</td><td class="num">2,63&nbsp;%</td><td class="num">4,5&nbsp;%</td><td class="num">9&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-4">Legendär</span></th><td class="num">4,4&nbsp;%</td><td class="num">17,6&nbsp;%</td><td class="num">3,08&nbsp;%</td><td class="num">5,28&nbsp;%</td><td class="num">10,56&nbsp;%</td></tr><tr><th scope="row"><span class="rar rar-5">Mythisch</span></th><td class="num">5&nbsp;%</td><td class="num">20&nbsp;%</td><td class="num">3,5&nbsp;%</td><td class="num">6&nbsp;%</td><td class="num">12&nbsp;%</td></tr></tbody></table></div>
         <p class="muted small">Der kleinste Wert einer Zeile ist 40&nbsp;% des Höchstwerts. Die Obergrenzen oben gelten für alle Teile und Sets eines Keepers zusammen.</p>
       </div>
@@ -100,6 +101,9 @@
         <ul>
           <li>Zwei Teile lassen sich verschmelzen, wenn Platz, Aussehen und Seltenheit gleich sind. Das Ziel bekommt einen Stern dazu, plus die Sterne des geopferten Teils.</li>
           <li>Das Ziel behält die höhere Stufe und die höhere Fundstufe der beiden Teile.</li>
+          <li>Ziel ist immer ein angelegtes Teil, geopfert wird ein Teil aus der Tasche: das ausgewählte oder, ohne Auswahl, das passende mit der niedrigsten Stufe (bei gleicher Stufe das mit der niedrigsten Fundstufe).</li>
+          <li>Das Ziel behält seinen Zufallswert, seine Bonuszeilen und sein Set; die des geopferten Teils gehen verloren.</li>
+          <li>Ein Teil mit 5&nbsp;Sternen kann nicht Ziel sein. Sterne über 5 verfallen.</li>
           <li>Gesperrte Teile werden nie verkauft und nie geopfert.</li>
         </ul>
       </div>
@@ -131,11 +135,12 @@
       </div>
       <div class="frame box" id="sets">
         <h2>Sets</h2>
-        <p>Trägt ein Keeper zwei oder vier Teile desselben Sets, gibt es einen Bonus. Bei vier Teilen gelten beide.</p>
+        <p>Trägt ein Keeper zwei oder vier Teile desselben Sets, gibt es einen Bonus. Bei vier Teilen gelten beide. Zwei Teile eines Sets und zwei eines anderen geben beide 2-Teile-Boni.</p>
         <div class="table-wrap"><table class="data"><caption class="skip">Ausrüstungs-Sets</caption>
           <thead><tr><th scope="col">Set</th><th scope="col">Element</th><th scope="col">2 Teile</th><th scope="col">4 Teile</th></tr></thead>
           <tbody><tr><th scope="row">Glutzorn</th><td><img class="kr" src="../assets/img/kristall-ember.png" alt="">Glut</td><td>+8 % ANG</td><td>+25 % Krit-Schaden</td></tr><tr><th scope="row">Flutwacht</th><td><img class="kr" src="../assets/img/kristall-tide.png" alt="">Flut</td><td>+10 % LP</td><td>+20 % Heilkraft</td></tr><tr><th scope="row">Blütenschwur</th><td><img class="kr" src="../assets/img/kristall-bloom.png" alt="">Blüte</td><td>+10 % VER</td><td>+6 % Lebensraub</td></tr><tr><th scope="row">Mondschleier</th><td><img class="kr" src="../assets/img/kristall-lunar.png" alt="">Mond</td><td>+6 % TEM</td><td>−10 % Abklingzeit</td></tr><tr><th scope="row">Sternenkrone</th><td><img class="kr" src="../assets/img/kristall-astral.png" alt="">Astral</td><td>+5 % Krit-Chance</td><td>+12 % ANG</td></tr></tbody></table></div>
         <p class="muted small">Die Kürzel: LP = Lebenspunkte, ANG = Angriff, VER = Verteidigung, TEM = Tempo. Prozente der Sets rechnen auf die Werte des Keepers.</p>
+        <p class="muted small">„Beste anlegen“ vergleicht nur Hauptwert und Bonuszeilen der Teile; Sets beachtet es nicht.</p>
       </div>
       <p class="stand">Stand: Beta-Version 28. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
     </div>
