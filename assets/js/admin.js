@@ -189,13 +189,17 @@
     accept(await http("POST", AUTH + "/v1/authentication/anonymous", {}, { project: true }), "");
   }
   // Das Skript nimmt die Aktion und alles andere als einen JSON-Text „a“ (Cloud Code erlaubt höchstens 10 Parameter).
-  async function admin(action, params, create) {
+  // Seit 2026-12-07 auch GuardAdmin (Reiter DreamGuard, Server der Sitzung Endspiel/Mauern, gleiche Anmeldung).
+  var SCRIPTS = ["HubAdmin", "GuardAdmin"];
+  function admin(action, params, create) { return call("HubAdmin", action, params, create); }
+  async function call(script, action, params, create) {
+    if (SCRIPTS.indexOf(script) < 0) throw new AError("script");
     var args = Object.assign({}, params || {});
     delete args.action;
     for (var i = 0; ; i++) {
       if (!token || Date.now() > tokenUntil) await signIn(!!create);
       try {
-        var r = await http("POST", CODE + "/v1/projects/" + encodeURIComponent(PROJECT) + "/scripts/HubAdmin",
+        var r = await http("POST", CODE + "/v1/projects/" + encodeURIComponent(PROJECT) + "/scripts/" + script,
           { params: { action: action, a: JSON.stringify(args) } }, { bearer: token });
         if (!r || !r.output || typeof r.output !== "object") throw new AError("shape");
         if (action !== "login" && action !== "setpw" && r.output.error === "not_admin") throw new AError("signin");
@@ -1119,6 +1123,24 @@
     tfaOn = !!r.tfa;
     await openApp();
   }
+  // ---------------------------------------------------------------- Schnittstelle für den Reiter DreamGuard
+  // Claude 2026-12-07 (Absprache mit der Sitzung Endspiel/Mauern): dreamguard.js (deren Datei) ruft den Server nur
+  // hierüber auf – dieselbe Anmeldung, kein eigener Zugriff auf Token oder Speicher. GuardAdmin ganz, von HubAdmin nur
+  // die Sperren; Anmelden, Passwort, 2FA und Geschenke gehen hier nicht. Abgelaufene Anmeldung: Anmeldebildschirm.
+  var API_HUB = ["ban", "unban", "bans"];
+  window.dkAdminApi = Object.freeze({
+    call: function (script, action, params) {
+      if (typeof action !== "string" || !(script === "GuardAdmin" || (script === "HubAdmin" && API_HUB.indexOf(action) >= 0)))
+        return Promise.reject(new AError("script"));
+      return call(script, action, params, false).catch(function (e) {
+        if (e && e.kind === "signin") showLogin("Die Anmeldung ist abgelaufen. Bitte melde dich neu an.");
+        throw e;
+      });
+    },
+    errText: function (o) { return errText(o && typeof o === "object" ? o : {}); },
+    reason: function (e) { return reason(e); }
+  });
+
   var tabs = root.querySelectorAll("[data-tab]");
   for (var i = 0; i < tabs.length; i++) (function (b) {
     b.addEventListener("click", function () {
@@ -1132,6 +1154,7 @@
         if (v === "forum") { fThread = ""; fBoard = ""; return drawForum(); }
         if (v === "log") return drawLog();
         if (v === "security") return drawSecurity();
+        if (v === "guard") return window.dkGuard && typeof window.dkGuard.open === "function" ? window.dkGuard.open() : undefined;
       });
     });
   })(tabs[i]);

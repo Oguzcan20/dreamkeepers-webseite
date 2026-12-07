@@ -11,6 +11,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="assets/css/hub.css">
 <link rel="stylesheet" href="assets/css/admin.css">
+<link rel="stylesheet" href="assets/css/dreamguard.css">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -82,6 +83,7 @@
           <button type="button" class="chip" data-tab="forum" aria-pressed="false">Forum</button>
           <button type="button" class="chip" data-tab="log" aria-pressed="false">Protokoll</button>
           <button type="button" class="chip" data-tab="security" aria-pressed="false">Sicherheit</button>
+          <button type="button" class="chip" data-tab="guard" aria-pressed="false">DreamGuard</button>
         </div>
         <p class="hub-msg" role="status" aria-live="polite" data-out="msg"></p>
         <div data-view="overview">
@@ -140,6 +142,7 @@
             <p class="muted hub-small">Mit einer Authenticator-App auf deinem Handy: Zum Anmelden brauchst du dann E-Mail, Passwort und den Code der App; jedes Geschenk an einen Spieler braucht einen frischen Code. Jeder Code gilt nur einmal; fünf falsche Codes sperren die Codes für 15 Minuten.</p>
           </div>
         </div>
+        <section data-view="guard" hidden><div id="dg-root"></div></section>
       </div>
     </div>
   </section>
@@ -151,6 +154,7 @@
 </div></footer>
 <script src="assets/js/hub-config.js"></script>
 <script src="assets/js/admin.js"></script>
+<script src="assets/js/dreamguard.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,53 @@
+/* DreamKeepers – DreamGuard im Verwaltungs-Panel, Claude 2026-12-07 (Sitzung Endspiel/Mauern). Ergänzt hub.css und admin.css.
+   Quelle: dreamguard-20261206/guardadmin/web/dreamguard.css */
+#dg-root { --dg-line: var(--line, rgba(255, 255, 255, .14)); --dg-muted: var(--muted, #a9a3b8); --dg-gold: var(--gold-hi, #f2d38a); }
+#dg-root .dg-head { margin: 0 0 12px; }
+#dg-root .dg-title { margin: 0 0 6px; }
+#dg-root .dg-state { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--dg-line); }
+#dg-root .dg-on { border-color: #7fd6a0; color: #c9f5d8; }
+#dg-root .dg-off { border-color: #f2c36b; color: #ffe2a8; }
+#dg-root .dg-nav, #dg-root .dg-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; margin: 0 0 12px; }
+#dg-root .dg-btn {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid var(--dg-line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; min-height: 40px;
+}
+#dg-root .dg-btn:hover, #dg-root .dg-btn:focus-visible { border-color: var(--dg-gold); }
+#dg-root .dg-btn[aria-pressed="true"] { border-color: var(--dg-gold); color: var(--dg-gold); }
+#dg-root .dg-small { padding: 4px 12px; min-height: 32px; font-size: .9rem; }
+#dg-root .dg-danger { border-color: #ff8fa6; color: #ffc2cf; }
+#dg-root .dg-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 180px; margin: 0 0 10px; }
+#dg-root .dg-label { color: var(--dg-muted); font-size: .9rem; }
+#dg-root .dg-hint { color: var(--dg-muted); font-size: .85rem; }
+#dg-root .dg-input {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, .05); border: 1px solid var(--dg-line); border-radius: 10px;
+  padding: 8px 12px; min-height: 40px; width: 100%; box-sizing: border-box;
+}
+#dg-root .dg-msg { min-height: 1.2em; margin: 6px 0 10px; }
+#dg-root .dg-good { color: #c9f5d8; }
+#dg-root .dg-bad { color: #ffb3c2; }
+#dg-root .dg-sub { margin: 18px 0 10px; font-size: 1.1rem; }
+#dg-root .dg-sub2 { margin: 14px 0 8px; font-size: 1rem; color: var(--dg-gold); }
+#dg-root .dg-list { display: grid; gap: 10px; }
+#dg-root .dg-card { border: 1px solid var(--dg-line); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; background: rgba(255, 255, 255, .03); }
+#dg-root .dg-card-bad { border-color: #ff8fa6; }
+#dg-root .dg-card-warn { border-color: #f2c36b; }
+#dg-root .dg-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+#dg-root .dg-name { overflow-wrap: anywhere; }
+#dg-root .dg-time { color: var(--dg-muted); font-size: .85rem; white-space: nowrap; margin-right: 10px; }
+#dg-root .dg-kinds { margin: 6px 0 4px; color: var(--dg-gold); }
+#dg-root .dg-nums, #dg-root .dg-meta { margin: 2px 0 8px; font-size: .9rem; overflow-wrap: anywhere; }
+#dg-root .dg-meta { color: var(--dg-muted); }
+#dg-root .dg-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; }
+#dg-root .dg-chip { border: 1px solid var(--dg-line); border-radius: 999px; padding: 2px 10px; font-size: .85rem; }
+#dg-root .dg-empty { color: var(--dg-muted); }
+#dg-root .dg-kvs { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 4px 14px; }
+#dg-root .dg-kv { display: contents; }
+#dg-root .dg-k { color: var(--dg-muted); }
+#dg-root .dg-v { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#dg-root .dg-log { display: grid; gap: 4px; font-size: .88rem; }
+#dg-root .dg-logline { display: flex; flex-wrap: wrap; gap: 2px 8px; padding: 4px 6px; border-bottom: 1px solid var(--dg-line); overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  #dg-root .dg-kvs { grid-template-columns: 1fr; }
+  #dg-root .dg-k { margin-top: 6px; }
+  #dg-root .dg-field { flex-basis: 100%; }
+}
