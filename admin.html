@@ -48,6 +48,10 @@
           <input type="email" id="admin-mail" maxlength="200" autocomplete="username" spellcheck="false">
           <label for="admin-pw">Passwort</label>
           <input type="password" id="admin-pw" maxlength="200" autocomplete="current-password">
+          <div class="admin-form" data-code hidden>
+            <label for="admin-code">Code aus der Authenticator-App</label>
+            <input type="text" id="admin-code" maxlength="7" inputmode="numeric" autocomplete="one-time-code" spellcheck="false" placeholder="123456">
+          </div>
           <p class="admin-acts"><button type="submit" class="btn btn-gold">Anmelden</button></p>
         </form>
         <p class="hub-msg" role="status" aria-live="polite" data-out="login-msg"></p>
@@ -77,6 +81,7 @@
           <button type="button" class="chip" data-tab="bans" aria-pressed="false">Sperren</button>
           <button type="button" class="chip" data-tab="forum" aria-pressed="false">Forum</button>
           <button type="button" class="chip" data-tab="log" aria-pressed="false">Protokoll</button>
+          <button type="button" class="chip" data-tab="security" aria-pressed="false">Sicherheit</button>
         </div>
         <p class="hub-msg" role="status" aria-live="polite" data-out="msg"></p>
         <div data-view="overview">
@@ -125,6 +130,15 @@
         <div data-view="log" hidden>
           <p class="hub-msg" role="status" aria-live="polite" data-out="log-msg"></p>
           <div data-out="log"></div>
+        </div>
+        <div data-view="security" hidden>
+          <div class="admin-block">
+            <h2>Zwei-Faktor-Anmeldung</h2>
+            <p data-out="tfa-state"></p>
+            <div data-out="tfa-setup"></div>
+            <p class="hub-msg" role="status" aria-live="polite" data-out="tfa-msg"></p>
+            <p class="muted hub-small">Mit einer Authenticator-App auf deinem Handy: Zum Anmelden brauchst du dann E-Mail, Passwort und den Code der App; jedes Geschenk an einen Spieler braucht einen frischen Code. Jeder Code gilt nur einmal; fünf falsche Codes sperren die Codes für 15 Minuten.</p>
+          </div>
         </div>
       </div>
     </div>

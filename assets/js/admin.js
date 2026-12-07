@@ -7,6 +7,10 @@
 // Seite ist nur die Anzeige. E-Mail und Passwort speichert die Seite nicht.
 // Downloads: die öffentlichen Zahlen der GitHub-Releases (api.github.com, ohne Anmeldung, ohne Daten von dir).
 // Alles, was vom Server kommt, landet nur als Text in der Seite (textContent), nie als HTML.
+// Seit 2026-12-07 (User: „spielern per name und 2fa auth app sachen zu geben wie char geld diamanten oder was auch
+// immer“): Zwei-Faktor-Anmeldung mit einer Authenticator-App (Reiter „Sicherheit“; den Schlüssel macht der Server, die
+// Seite zeigt ihn einmal als QR-Code – eigener kleiner QR-Kodierer unten, ohne fremde Bibliothek) und Geschenke an
+// Spieler (beim Spieler: Währungen, Energie, Hüter, Nachricht; jedes Geschenk braucht einen frischen Code).
 (function () {
   "use strict";
   var root = document.getElementById("admin");
@@ -40,11 +44,27 @@
     words: "Der Text enthält ein Wort, das im Forum nicht erlaubt ist.",
     repeat: "Der Text wiederholt dasselbe Zeichen zu oft.",
     bad_op: "Diese Aktion gibt es nicht.",
-    db: "Der Server hat einen Fehler gemeldet. Versuche es gleich noch einmal."
+    db: "Der Server hat einen Fehler gemeldet. Versuche es gleich noch einmal.",
+    need_code: "Bitte den 6-stelligen Code aus deiner Authenticator-App eingeben.",
+    wrong_code: "Der Code stimmt nicht oder wurde schon benutzt. Nimm den nächsten Code aus der App.",
+    need_tfa: "Geschenke gehen erst mit eingeschalteter Zwei-Faktor-Anmeldung (Reiter „Sicherheit“).",
+    expired: "Der neue Schlüssel ist abgelaufen (10 Minuten). Erzeuge einen neuen.",
+    empty: "Das Geschenk ist leer.",
+    bad_keeper: "Ein Hüter ist ungültig (unbekannt, oder Stufe, Sterne oder Fähigkeit außerhalb der Grenzen).",
+    too_many_keepers: "Höchstens 10 Hüter je Geschenk.",
+    full: "Dieser Spieler hat schon 20 nicht abgeholte Geschenke. Warte, bis das Spiel sie abholt, oder ziehe welche zurück.",
+    no_gift: "Dieses Geschenk gibt es nicht mehr.",
+    collected: "Das Spiel hat dieses Geschenk schon abgeholt. Zurücknehmen geht nur mit einem neuen Geschenk mit Minus-Betrag."
   };
+  var CUR = [["gold", "Gold"], ["gems", "Edelsteine"], ["shards", "Astralsplitter"], ["essence", "Waldessenz"], ["seals", "Siegel"], ["energy", "Energie"]];
+  function curName(k) { for (var i = 0; i < CUR.length; i++) if (CUR[i][0] === k) return CUR[i][1]; return k; }
   function errText(r, field) {
     if (!r) return T.server;
+    if (r.error === "locked" && !r.wait) return "Zu viele falsche Codes. Codes sind für 15 Minuten gesperrt.";
     if (r.error === "locked") return "Zu viele falsche Versuche. Die Anmeldung ist für " + Math.max(1, Math.ceil((Number(r.wait) || 60) / 60)) + " Minuten gesperrt.";
+    var m = /^(bad|too_much)_([a-z]+)$/.exec(r.error || "");
+    if (m && m[2] !== "keeper" && m[2] !== "scope" && m[2] !== "op" && m[2] !== "action")
+      return m[1] === "bad" ? "Bei „" + curName(m[2]) + "“ steht keine ganze Zahl." : "Bei „" + curName(m[2]) + "“ ist der Betrag zu groß.";
     if (r.error === "too_short") return field === "pw" ? "Das neue Passwort braucht mindestens " + PW_MIN + " Zeichen." : r.field === "title" ? "Der Titel ist zu kurz." : "Der Text ist zu kurz.";
     if (r.error === "too_long" && field !== "pw") return r.field === "title" ? "Der Titel ist zu lang." : "Der Text ist zu lang.";
     return T[r.error] || T.server;
@@ -218,13 +238,21 @@
   if (loginForm) loginForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var mail = loginForm.querySelector("#admin-mail"), pw = loginForm.querySelector("#admin-pw");
+    var codeBox = loginForm.querySelector("[data-code]"), code = loginForm.querySelector("#admin-code");
     if (!mail.value.trim() || !pw.value) { say(out("login-msg"), "Bitte E-Mail und Passwort eingeben.", true); return; }
+    var c = codeBox.hidden ? "" : code.value.replace(/\D/g, "");
+    if (!codeBox.hidden && c.length !== 6) { say(out("login-msg"), T.need_code, true); code.focus(); return; }
     guard(async function () {
       say(out("login-msg"), "Anmeldung wird geprüft …");
-      var r = await admin("login", { email: mail.value.trim(), pw: pw.value }, true);
-      if (!r.ok) { say(out("login-msg"), errText(r), true); pw.value = ""; return; }
+      var q = { email: mail.value.trim(), pw: pw.value };
+      if (c) q.c = c;
+      var r = await admin("login", q, true);
+      // Zwei-Faktor-Anmeldung an: das Passwort stimmt, jetzt der Code aus der App (das Passwort bleibt bis dahin im Feld)
+      if (!r.ok && r.error === "need_code") { codeBox.hidden = false; code.value = ""; say(out("login-msg"), "Passwort stimmt. Jetzt den Code aus deiner Authenticator-App eingeben."); code.focus(); return; }
+      if (!r.ok && r.error === "wrong_code") { code.value = ""; say(out("login-msg"), T.wrong_code, true); code.focus(); return; }
+      if (!r.ok) { say(out("login-msg"), errText(r), true); pw.value = ""; code.value = ""; codeBox.hidden = true; return; }
       var given = pw.value;
-      pw.value = "";
+      pw.value = ""; code.value = ""; codeBox.hidden = true;
       say(out("login-msg"), "");
       if (r.must) { keptPw = given; showSetPw(true, given); return; }
       await openApp();
@@ -451,6 +479,7 @@
     form.appendChild(acts);
     form.appendChild(el("p", "muted hub-small", "Forum-Sperre: kann nicht mehr schreiben (eigene Beiträge löschen geht). Riss-Sperre: fehlt in den Riss-Ranglisten, bekommt keine Riss-Belohnungen und keine Freundes-Hilfe. Der Spielstand bleibt in beiden Fällen erhalten; das Spiel selbst lässt sich ohne neue Spielversion nicht sperren."));
     holder.appendChild(form);
+    await giftPart(holder, p, msg);
     holder.scrollIntoView({ block: "start" });
   }
   function toPlayer(id) { show("players"); return openPlayer({ id: id }); }
@@ -678,6 +707,9 @@
       var text;
       if (e.act === "login") text = "Anmeldung" + (e.why ? " (" + e.why + ")" : "");
       else if (e.act === "pw") text = "Passwort geändert";
+      else if (e.act === "tfa") text = "Zwei-Faktor-Anmeldung: " + (e.why || "geändert");
+      else if (e.act === "gift") text = "Geschenk an „" + (e.who || "?") + "“" + (e.why ? " – " + e.why : "");
+      else if (e.act === "giftdel") text = "Geschenk an „" + (e.who || "?") + "“ zurückgezogen" + (e.why ? " – " + e.why : "");
       else if (e.act === "lock") text = "Anmeldung 15 Minuten gesperrt" + (e.why ? " (" + e.why + ")" : "");
       else if (e.act === "forum") text = "Forum: „" + (e.who || "?") + "“ " + (FORUM[e.scope] || e.scope) + (e.why ? " (" + e.why + ")" : "");
       else text = (e.who || "?") + " " + (NAMES[e.act] || e.act) +
@@ -688,13 +720,388 @@
     holder.appendChild(ul);
   }
 
+  // ---------------------------------------------------------------- QR-Code (Claude 2026-12-07, eigener Kodierer nach
+  // ISO/IEC 18004: Byte-Modus, Fehlerkorrektur M, Versionen 1 bis 10, die Maske mit der kleinsten Strafe; geprüft mit zwei
+  // fremden Lesern an 71 Texten, admin-geschenke-20261207/qr). dkQr(text) -> { size, dark(x, y) }; zu lang = Fehler.
+  function dkQr(text) {
+    var bytes = Array.from(new TextEncoder().encode(String(text)));
+    var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
+    var BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+    var ALIGN = [[], [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+    function rawModules(v) {
+      var r = (16 * v + 128) * v + 64;
+      if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; }
+      return r;
+    }
+    function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLOCKS[v]; }
+    var ver = 0, v, i, j, x, y;
+    for (v = 1; v <= 10; v++) if (4 + (v <= 9 ? 8 : 16) + 8 * bytes.length <= dataCodewords(v) * 8) { ver = v; break; }
+    if (!ver) throw new Error("text too long for the QR code");
+    var bits = [];
+    function put(val, len) { for (var k = len - 1; k >= 0; k--) bits.push((val >>> k) & 1); }
+    put(4, 4);
+    put(bytes.length, ver <= 9 ? 8 : 16);
+    bytes.forEach(function (b) { put(b, 8); });
+    var cap = dataCodewords(ver) * 8;
+    put(0, Math.min(4, cap - bits.length));
+    while (bits.length % 8) bits.push(0);
+    for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+    var data = [];
+    for (i = 0; i < bits.length; i += 8) { var b8 = 0; for (j = 0; j < 8; j++) b8 = (b8 << 1) | bits[i + j]; data.push(b8); }
+    function mul(a, c) { var z = 0; for (var k = 7; k >= 0; k--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((c >>> k) & 1) * a; } return z & 0xFF; }
+    var degree = ECC[ver], gen = new Array(degree).fill(0), root = 1;
+    gen[degree - 1] = 1;
+    for (i = 0; i < degree; i++) {
+      for (j = 0; j < degree; j++) { gen[j] = mul(gen[j], root); if (j + 1 < degree) gen[j] ^= gen[j + 1]; }
+      root = mul(root, 0x02);
+    }
+    function remainder(msg) {
+      var r = new Array(degree).fill(0);
+      msg.forEach(function (b) {
+        var f = b ^ r.shift(); r.push(0);
+        for (var k = 0; k < degree; k++) r[k] ^= mul(gen[k], f);
+      });
+      return r;
+    }
+    var nb = BLOCKS[ver], raw = Math.floor(rawModules(ver) / 8), shortLen = Math.floor(raw / nb), numShort = nb - raw % nb;
+    var blocks = [];
+    for (i = 0, j = 0; i < nb; i++) {
+      var len = shortLen - degree + (i < numShort ? 0 : 1);
+      var d = data.slice(j, j + len); j += len;
+      var e = remainder(d);
+      if (i < numShort) d.push(-1);
+      blocks.push(d.concat(e));
+    }
+    var all = [];
+    for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (bl) { if (bl[i] !== -1) all.push(bl[i]); });
+    var size = ver * 4 + 17, mod = [], fn = [];
+    for (y = 0; y < size; y++) { mod.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+    function set(px, py, dk) { mod[py][px] = dk; fn[py][px] = true; }
+    for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var fx = cx + dx, fy = cy + dy, dist = Math.max(Math.abs(dx), Math.abs(dy));
+        if (fx >= 0 && fx < size && fy >= 0 && fy < size) set(fx, fy, dist !== 2 && dist !== 4);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    var al = ALIGN[ver], na = al.length;
+    for (i = 0; i < na; i++) for (j = 0; j < na; j++) {
+      if ((i === 0 && j === 0) || (i === 0 && j === na - 1) || (i === na - 1 && j === 0)) continue;
+      for (var ay = -2; ay <= 2; ay++) for (var ax = -2; ax <= 2; ax++) set(al[i] + ax, al[j] + ay, Math.max(Math.abs(ax), Math.abs(ay)) !== 1);
+    }
+    function format(mask) {
+      var fd = mask, r = fd;
+      for (var k = 0; k < 10; k++) r = (r << 1) ^ ((r >>> 9) * 0x537);
+      var fb = ((fd << 10) | r) ^ 0x5412;
+      function bit(n) { return ((fb >>> n) & 1) !== 0; }
+      for (k = 0; k <= 5; k++) set(8, k, bit(k));
+      set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+      for (k = 9; k < 15; k++) set(14 - k, 8, bit(k));
+      for (k = 0; k < 8; k++) set(size - 1 - k, 8, bit(k));
+      for (k = 8; k < 15; k++) set(8, size - 15 + k, bit(k));
+      set(8, size - 8, true);
+    }
+    format(0);
+    if (ver >= 7) {
+      var vr = ver;
+      for (i = 0; i < 12; i++) vr = (vr << 1) ^ ((vr >>> 11) * 0x1F25);
+      var vb = (ver << 12) | vr;
+      for (i = 0; i < 18; i++) { var vd = ((vb >>> i) & 1) !== 0, va = size - 11 + i % 3, vc = Math.floor(i / 3); set(va, vc, vd); set(vc, va, vd); }
+    }
+    var bi = 0;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+        x = right - j;
+        y = ((right + 1) & 2) === 0 ? size - 1 - vert : vert;
+        if (!fn[y][x] && bi < all.length * 8) { mod[y][x] = ((all[bi >>> 3] >>> (7 - (bi & 7))) & 1) !== 0; bi++; }
+      }
+    }
+    var MASKS = [function (a, c) { return (a + c) % 2 === 0; }, function (a, c) { return c % 2 === 0; }, function (a) { return a % 3 === 0; },
+      function (a, c) { return (a + c) % 3 === 0; }, function (a, c) { return (Math.floor(a / 3) + Math.floor(c / 2)) % 2 === 0; },
+      function (a, c) { return (a * c) % 2 + (a * c) % 3 === 0; }, function (a, c) { return ((a * c) % 2 + (a * c) % 3) % 2 === 0; },
+      function (a, c) { return ((a + c) % 2 + (a * c) % 3) % 2 === 0; }];
+    function apply(m) { for (var py = 0; py < size; py++) for (var px = 0; px < size; px++) if (!fn[py][px] && MASKS[m](px, py)) mod[py][px] = !mod[py][px]; }
+    function penalty() {
+      var p = 0;
+      function line(get) {
+        for (var a = 0; a < size; a++) {
+          var run = 1;
+          for (var c = 1; c <= size; c++) {
+            if (c < size && get(a, c) === get(a, c - 1)) run++;
+            else { if (run >= 5) p += run - 2; run = 1; }
+          }
+          for (c = 0; c + 10 < size; c++) {
+            var s = "";
+            for (var k = 0; k < 11; k++) s += get(a, c + k) ? "1" : "0";
+            if (s === "10111010000" || s === "00001011101") p += 40;
+          }
+        }
+      }
+      line(function (a, c) { return mod[a][c]; }); line(function (a, c) { return mod[c][a]; });
+      for (var py = 0; py + 1 < size; py++) for (var px = 0; px + 1 < size; px++) {
+        var cc = mod[py][px];
+        if (cc === mod[py][px + 1] && cc === mod[py + 1][px] && cc === mod[py + 1][px + 1]) p += 3;
+      }
+      var dark = 0;
+      mod.forEach(function (row) { row.forEach(function (c) { if (c) dark++; }); });
+      p += Math.floor(Math.abs(dark * 20 - size * size * 10) / (size * size)) * 10;
+      return p;
+    }
+    var best = 0, bestP = Infinity;
+    for (var m = 0; m < 8; m++) {
+      apply(m); format(m);
+      var pm = penalty();
+      if (pm < bestP) { bestP = pm; best = m; }
+      apply(m);
+    }
+    apply(best); format(best);
+    return { size: size, version: ver, mask: best, dark: function (px, py) { return mod[py][px]; } };
+  }
+  function qrCanvas(text) {
+    var q = dkQr(text), s = 6, n = q.size + 8;
+    var c = el("canvas", "admin-qr");
+    c.width = n * s; c.height = n * s;
+    c.setAttribute("role", "img");
+    c.setAttribute("aria-label", "QR-Code für die Authenticator-App");
+    var g = c.getContext("2d");
+    g.fillStyle = "#ffffff"; g.fillRect(0, 0, n * s, n * s);
+    g.fillStyle = "#000000";
+    for (var y = 0; y < q.size; y++) for (var x = 0; x < q.size; x++) if (q.dark(x, y)) g.fillRect((x + 4) * s, (y + 4) * s, s, s);
+    return c;
+  }
+
+  // ---------------------------------------------------------------- Sicherheit: Zwei-Faktor-Anmeldung
+  var tfaOn = false;
+  // ein Feld für den 6-stelligen Code der App; get() = die 6 Ziffern oder ""
+  function codeField(label) {
+    var wrap = el("p", "admin-code");
+    var lab = el("label", "", label);
+    var inp = el("input");
+    inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 7; inp.autocomplete = "one-time-code"; inp.spellcheck = false;
+    inp.placeholder = "123456";
+    lab.appendChild(inp);
+    wrap.appendChild(lab);
+    return { wrap: wrap, input: inp, get: function () { var c = inp.value.replace(/\D/g, ""); return c.length === 6 ? c : ""; } };
+  }
+  async function drawSecurity(note) {
+    var r = await admin("me");
+    var holder = out("tfa-setup"), msg = out("tfa-msg");
+    clear(holder);
+    say(msg, note || "");
+    if (!r.ok) { say(msg, errText(r), true); return; }
+    tfaOn = !!r.tfa;
+    say(out("tfa-state"), tfaOn ? "Eingeschaltet. Anmelden und jedes Geschenk brauchen einen Code aus deiner Authenticator-App."
+      : "Ausgeschaltet. Geschenke an Spieler gehen erst, wenn sie eingeschaltet ist.");
+    var cf = tfaOn ? codeField("Aktueller Code aus der App") : null;
+    if (cf) holder.appendChild(cf.wrap);
+    var acts = el("p", "hub-actions");
+    acts.appendChild(button(tfaOn ? "Neuen Schlüssel einrichten (z. B. neues Handy)" : "Zwei-Faktor-Anmeldung einrichten", "btn btn-gold btn-small", async function () {
+      var q;
+      if (cf) { if (!cf.get()) { say(msg, T.need_code, true); cf.input.focus(); return; } q = { c: cf.get() }; }
+      var n = await admin("tfanew", q);
+      if (!n.ok) { say(msg, errText(n), true); if (cf) cf.input.value = ""; return; }
+      newKey(n);
+    }));
+    holder.appendChild(acts);
+  }
+  function newKey(n) {
+    var holder = out("tfa-setup"), msg = out("tfa-msg");
+    clear(holder);
+    say(msg, "");
+    holder.appendChild(el("p", "", "1. Öffne deine Authenticator-App (zum Beispiel Google Authenticator, Microsoft Authenticator, Aegis oder 2FAS) und scanne diesen QR-Code:"));
+    try { holder.appendChild(qrCanvas(n.uri)); }
+    catch (e) { holder.appendChild(el("p", "admin-bad", "Der QR-Code ließ sich nicht zeichnen. Gib den Schlüssel unten von Hand ein.")); }
+    holder.appendChild(el("p", "", "Oder gib den Schlüssel von Hand ein (Konto „DreamKeepers: Verwaltung“, zeitbasiert, 6 Ziffern, 30 Sekunden):"));
+    holder.appendChild(el("p", "admin-key", String(n.key || "").replace(/(.{4})/g, "$1 ").trim()));
+    holder.appendChild(el("p", "", "2. Gib den Code ein, den die App jetzt zeigt:"));
+    var cf = codeField("Code aus der App");
+    holder.appendChild(cf.wrap);
+    var acts = el("p", "hub-actions");
+    acts.appendChild(button("Bestätigen und einschalten", "btn btn-gold btn-small", async function () {
+      if (!cf.get()) { say(msg, T.need_code, true); cf.input.focus(); return; }
+      var r = await admin("tfaon", { c: cf.get() });
+      if (!r.ok) { cf.input.value = ""; say(msg, errText(r), true); if (r.error === "expired") await drawSecurity(T.expired); return; }
+      await drawSecurity("Die Zwei-Faktor-Anmeldung ist eingeschaltet. Andere Browser, in denen du angemeldet warst, müssen sich neu anmelden.");
+    }));
+    acts.appendChild(button("Abbrechen", "btn btn-ghost btn-small", function () { return drawSecurity(); }));
+    holder.appendChild(acts);
+    holder.appendChild(el("p", "muted hub-small", "Der Schlüssel wird nur jetzt gezeigt (bis " + timeText(n.until) + " gültig) und erst mit dem Code eingeschaltet."
+      + (tfaOn ? " Bis dahin gilt der bisherige Schlüssel weiter." : "") + " Handy verloren: ein neues Einmal-Passwort am eigenen Rechner setzt Passwort und Zwei-Faktor-Anmeldung zurück."));
+    cf.input.focus();
+  }
+
+  // ---------------------------------------------------------------- Geschenke an Spieler
+  var catalog = null;
+  var RARITY = ["gewöhnlich", "ungewöhnlich", "selten", "episch", "legendär", "mythisch", "exklusiv"];
+  async function loadCatalog() {
+    if (catalog) return catalog;
+    var r = await admin("catalog");
+    if (!r.ok) return null;
+    r.keepers.sort(function (a, b) { return b.r - a.r || a.de.localeCompare(b.de, "de") || a.id.localeCompare(b.id); });
+    catalog = r;
+    return r;
+  }
+  function keeperName(id) {
+    var k = catalog && catalog.keepers.filter(function (x) { return x.id === id; })[0];
+    if (!k) return id;
+    // mehrere Hüter mit demselben Namen (Formen derselben Figur): die Kennung dazu
+    var same = catalog.keepers.filter(function (x) { return x.de === k.de; }).length;
+    return same > 1 ? k.de + " (" + id + ")" : k.de;
+  }
+  function giftLine(g) {
+    var parts = [];
+    CUR.forEach(function (c) { var v = Number(g[c[0]]) || 0; if (v) parts.push((v > 0 ? "+" : "−") + num(Math.abs(v)) + " " + c[1]); });
+    (g.k || []).forEach(function (k) { parts.push(keeperName(k.id) + " St. " + k.lv + ", " + k.st + "★, Fähigkeit " + k.sk); });
+    return parts.join(", ") || "leer";
+  }
+  async function drawGifts(list, p, gmsg) {
+    clear(list);
+    var r = await admin("gifts", { id: p.id });
+    if (!r.ok) { say(gmsg, errText(r), true); return; }
+    list.appendChild(el("h4", "", "Geschenke an diesen Spieler (" + r.gifts.length + ")"));
+    if (r.collected) list.appendChild(el("p", "muted hub-small", "Zuletzt vom Spiel abgeholt: " + timeText(r.collected)));
+    if (!r.gifts.length) { list.appendChild(el("p", "muted", "Noch keine.")); return; }
+    var ul = el("ul", "admin-list");
+    r.gifts.forEach(function (g) {
+      var li = el("li");
+      li.appendChild(el("span", "", "Nr. " + g.n + " · " + timeText(g.at) + " · " + giftLine(g)));
+      if (g.note) li.appendChild(el("span", "muted", "„" + g.note + "“"));
+      li.appendChild(el("span", "admin-tag", g.open ? "wartet" : "abgeholt"));
+      if (g.open) {
+        var right = el("span", "admin-right");
+        right.appendChild(sureButton("Zurückziehen", "hub-linkbtn", async function () {
+          var d = await admin("giftdel", { id: p.id, n: String(g.n) });
+          if (!d.ok) { say(gmsg, errText(d), true); return; }
+          say(gmsg, "Geschenk Nr. " + g.n + " zurückgezogen.");
+          await drawGifts(list, p, gmsg);
+        }));
+        li.appendChild(right);
+      }
+      ul.appendChild(li);
+    });
+    list.appendChild(ul);
+  }
+  async function giftPart(holder, p, msg) {
+    var gbox = el("div", "admin-ban admin-gift");
+    gbox.appendChild(el("h4", "", "Geschenk senden"));
+    var gmsg = el("p", "hub-msg");
+    gmsg.setAttribute("role", "status"); gmsg.setAttribute("aria-live", "polite");
+    var list = el("div", "admin-gifts");
+    holder.appendChild(gbox);
+    var cat = await loadCatalog();
+    if (!tfaOn) {
+      gbox.appendChild(el("p", "muted", "Geschenke gehen erst mit eingeschalteter Zwei-Faktor-Anmeldung."));
+      var a0 = el("p", "hub-actions");
+      a0.appendChild(button("Zur Sicherheit", "btn btn-ghost btn-small", function () { show("security"); return drawSecurity(); }));
+      gbox.appendChild(a0);
+    } else {
+      // Währungen und Energie
+      var grid = el("div", "admin-gift-cur"), cur = {};
+      CUR.forEach(function (c) {
+        var lab = el("label", "", c[1]);
+        var inp = el("input");
+        inp.type = "text"; inp.inputMode = "numeric"; inp.maxLength = 12; inp.placeholder = "0"; inp.autocomplete = "off";
+        inp.addEventListener("input", preview);
+        lab.appendChild(inp); grid.appendChild(lab); cur[c[0]] = inp;
+      });
+      gbox.appendChild(grid);
+      gbox.appendChild(el("p", "muted hub-small", "Ganze Zahlen, mit Minus ziehst du etwas ab (das Spiel geht nie unter 0). Energie darf über 120 gehen."));
+      // Hüter
+      var chosen = [], chosenList = el("ul", "admin-list admin-chosen");
+      var kRow = el("p", "admin-row");
+      var sel = el("select"); sel.setAttribute("aria-label", "Hüter");
+      (cat ? cat.keepers : []).forEach(function (k) {
+        var op = el("option", "", keeperName(k.id) + " – " + (RARITY[k.r] || k.r)); op.value = k.id; sel.appendChild(op);
+      });
+      var hero = cat ? cat.hero : { level: 60, stars: 5, skill: 3 };
+      var lv = el("input"); lv.type = "text"; lv.inputMode = "numeric"; lv.maxLength = 2; lv.value = "1"; lv.setAttribute("aria-label", "Stufe 1 bis " + hero.level); lv.className = "admin-short";
+      var st = el("select"); st.setAttribute("aria-label", "Sterne");
+      for (var s = 0; s <= hero.stars; s++) { var so = el("option", "", s + "★"); so.value = String(s); st.appendChild(so); }
+      var sk = el("select"); sk.setAttribute("aria-label", "Fähigkeit");
+      for (var f = 1; f <= hero.skill; f++) { var fo = el("option", "", "Fähigkeit " + f); fo.value = String(f); sk.appendChild(fo); }
+      kRow.appendChild(sel); kRow.appendChild(el("span", "muted", "Stufe")); kRow.appendChild(lv); kRow.appendChild(st); kRow.appendChild(sk);
+      kRow.appendChild(button("Höchstwerte", "hub-linkbtn", function () { lv.value = String(hero.level); st.value = String(hero.stars); sk.value = String(hero.skill); }));
+      kRow.appendChild(button("Hüter dazu", "btn btn-ghost btn-small", function () {
+        var l = Number(lv.value);
+        if (!cat) { say(gmsg, "Die Hüter-Liste ist nicht geladen. Öffne den Spieler neu.", true); return; }
+        if (!(l >= 1 && l <= hero.level && Math.floor(l) === l)) { say(gmsg, "Stufe 1 bis " + hero.level + ".", true); lv.focus(); return; }
+        if (chosen.length >= ((cat.max && cat.max.keepers) || 10)) { say(gmsg, T.too_many_keepers, true); return; }
+        chosen.push({ id: sel.value, lv: l, st: Number(st.value), sk: Number(sk.value) });
+        say(gmsg, "");
+        drawChosen(); preview();
+      }));
+      function drawChosen() {
+        clear(chosenList);
+        chosen.forEach(function (k, i) {
+          var li = el("li", "", keeperName(k.id) + " · Stufe " + k.lv + " · " + k.st + "★ · Fähigkeit " + k.sk);
+          var right = el("span", "admin-right");
+          right.appendChild(button("entfernen", "hub-linkbtn", function () { chosen.splice(i, 1); drawChosen(); preview(); }));
+          li.appendChild(right);
+          chosenList.appendChild(li);
+        });
+      }
+      gbox.appendChild(el("p", "admin-sub", "Hüter (höchstens 10)"));
+      gbox.appendChild(kRow);
+      gbox.appendChild(chosenList);
+      // Nachricht, Code, Vorschau, Senden
+      var note = el("input"); note.type = "text"; note.maxLength = 300; note.placeholder = "Nachricht an den Spieler (er sieht sie im Spiel)"; note.setAttribute("aria-label", "Nachricht an den Spieler");
+      note.className = "admin-note";
+      gbox.appendChild(note);
+      var cf = codeField("Code aus der App");
+      gbox.appendChild(cf.wrap);
+      var pv = el("p", "admin-preview");
+      gbox.appendChild(pv);
+      function values() {
+        var g = {}, bad = "";
+        CUR.forEach(function (c) {
+          var raw = cur[c[0]].value.replace(/[.\s]/g, "");
+          if (!raw) return;
+          if (!/^[-+−]?\d{1,9}$/.test(raw)) { bad = bad || c[1]; return; }
+          g[c[0]] = Number(raw.replace("−", "-"));
+        });
+        g.k = chosen.slice();
+        return { g: g, bad: bad };
+      }
+      function preview() {
+        var v = values();
+        pv.textContent = v.bad ? "Bei „" + v.bad + "“ steht keine ganze Zahl." : "Geht an „" + (p.name || p.id) + "“: " + giftLine(v.g);
+        pv.classList.toggle("hub-bad", !!v.bad);
+      }
+      preview();
+      var acts = el("p", "hub-actions");
+      acts.appendChild(sureButton("Geschenk senden", "btn btn-gold btn-small", async function () {
+        var v = values();
+        if (v.bad) { say(gmsg, "Bei „" + v.bad + "“ steht keine ganze Zahl.", true); return; }
+        if (giftLine(v.g) === "leer") { say(gmsg, T.empty, true); return; }
+        if (!cf.get()) { say(gmsg, T.need_code, true); cf.input.focus(); return; }
+        var q = { id: p.id, c: cf.get(), note: note.value.trim() };
+        CUR.forEach(function (c) { if (v.g[c[0]]) q[c[0]] = String(v.g[c[0]]); });
+        if (chosen.length) q.keepers = chosen.map(function (k) { return k.id + ":" + k.lv + ":" + k.st + ":" + k.sk; }).join(",");
+        var r = await admin("gift", q);
+        cf.input.value = "";
+        if (!r.ok) { say(gmsg, errText(r), true); return; }
+        CUR.forEach(function (c) { cur[c[0]].value = ""; });
+        chosen.length = 0; drawChosen(); note.value = ""; preview();
+        say(gmsg, "Geschenk Nr. " + r.n + " an „" + (r.name || p.name || p.id) + "“ gesendet. Das Spiel holt es ab, sobald der Spieler online im Hafen ist (ab Spielversion 26; bis dahin wartet es).");
+        await drawGifts(list, p, gmsg);
+      }));
+      gbox.appendChild(acts);
+    }
+    gbox.appendChild(gmsg);
+    gbox.appendChild(list);
+    await drawGifts(list, p, gmsg);
+  }
+
   // ---------------------------------------------------------------- Start
   async function openApp(note) {
     only("app");
     say(out("gate"), "");
     say(out("msg"), note || "");
     show("overview");
-    await Promise.all([drawStats(), drawDownloads().catch(function () { say(out("dl-msg"), "Die Download-Zahlen von GitHub sind gerade nicht abrufbar.", true); })]);
+    await Promise.all([drawStats(), drawDownloads().catch(function () { say(out("dl-msg"), "Die Download-Zahlen von GitHub sind gerade nicht abrufbar.", true); }),
+      admin("me").then(function (m) { tfaOn = !!(m && m.ok && m.tfa); })]);
   }
   async function start() {
     var gate = out("gate");
@@ -709,6 +1116,7 @@
     }
     if (!r.ok) { showLogin(""); return; }
     if (r.must) { showSetPw(true, keptPw); return; }
+    tfaOn = !!r.tfa;
     await openApp();
   }
   var tabs = root.querySelectorAll("[data-tab]");
@@ -723,6 +1131,7 @@
         if (v === "bans") return drawBans();
         if (v === "forum") { fThread = ""; fBoard = ""; return drawForum(); }
         if (v === "log") return drawLog();
+        if (v === "security") return drawSecurity();
       });
     });
   })(tabs[i]);

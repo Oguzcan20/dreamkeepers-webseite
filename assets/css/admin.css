@@ -56,3 +56,23 @@
   .admin-dl { grid-template-columns: 1fr; gap: 2px; }
   .admin-dl dd { margin-bottom: 8px; }
 }
+/* Zwei-Faktor-Anmeldung und Geschenke an Spieler (Claude 2026-12-07) */
+.admin-qr { display: block; width: 228px; height: 228px; image-rendering: pixelated; border-radius: 10px; margin: 10px 0 14px; }
+.admin-key { font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; letter-spacing: .08em; color: var(--gold-hi); overflow-wrap: anywhere; margin: 6px 0 14px; }
+.admin-code label { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--head); letter-spacing: .06em; color: var(--gold-hi); font-size: .92rem; }
+.admin-code input, .admin-gift-cur input, .admin-note, .admin-short {
+  font: inherit; color: var(--text); background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.admin-code input { width: 9em; letter-spacing: .2em; font-variant-numeric: tabular-nums; }
+.admin-gift { margin-top: 18px; }
+.admin-gift-cur { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px 14px; margin: 0 0 8px; }
+.admin-gift-cur label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: .9rem; }
+.admin-gift-cur input { width: 100%; text-align: right; font-variant-numeric: tabular-nums; }
+.admin-sub { margin: 14px 0 8px; font-family: var(--head); letter-spacing: .06em; color: var(--gold-hi); }
+.admin-row .admin-short { flex: 0 0 4.5em; text-align: right; }
+.admin-row span.muted { align-self: center; }
+.admin-chosen li { padding: 6px 0; }
+.admin-note { width: 100%; margin: 10px 0 0; }
+.admin-preview { margin: 10px 0 0; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.admin-gifts { margin-top: 16px; }
+.admin-gifts h4 { margin: 0 0 8px; }
