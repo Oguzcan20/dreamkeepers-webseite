@@ -1,13 +1,13 @@
 {
- "version": 25,
+ "version": 26,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 24,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v25/DreamKeepers-Beta-Update-v24-auf-v25.zip",
- "updateBytes": 26975593,
- "updateSha256": "961de8a1f5524cf5d30173d082cebb168daed8f19fb77e5e5bea7a5cc430625a",
- "notesDe": "Neu: Freunde einladen – dein Freundescode gilt als Promo-Code, ihr bekommt beide 1.000 Gold und 60 Edelsteine. Geliehene Hüter kämpfen so, wie dein Freund sie hat.",
- "notesEn": "New: invite friends – your friend code works as a promo code, you both get 1,000 gold and 60 gems. Borrowed keepers fight just as your friend has them.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v25/DreamKeepers-Beta.zip",
- "fullBytes": 616203189,
- "fullSha256": "60e8b73407b22b8ffcbcbd547ae7cbb3f8c543a4e81a515f763952b07b9d6bc7"
+ "updateFrom": 25,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v26/DreamKeepers-Beta-Update-v25-auf-v26.zip",
+ "updateBytes": 218113927,
+ "updateSha256": "3b1743539c7a6bce5e3481df7a19bfabe9d106125c764cad8be8484aa07b9072",
+ "notesDe": "Neu: Geschenke vom DreamKeepers-Team – was dir das Team schickt, kommt beim nächsten Besuch im Hub an und landet sofort in deinem Spielstand.",
+ "notesEn": "New: gifts from the DreamKeepers team – whatever the team sends you arrives the next time you visit the hub and goes straight into your save.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v26/DreamKeepers-Beta.zip",
+ "fullBytes": 616221885,
+ "fullSha256": "592b7596351aa6667635c8ab6036ddabb5a9a5e5e49f95660179c120d1b6d1a5"
 }
