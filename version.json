@@ -1,13 +1,13 @@
 {
- "version": 26,
+ "version": 27,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 25,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v26/DreamKeepers-Beta-Update-v25-auf-v26.zip",
- "updateBytes": 218113927,
- "updateSha256": "3b1743539c7a6bce5e3481df7a19bfabe9d106125c764cad8be8484aa07b9072",
- "notesDe": "Neu: Geschenke vom DreamKeepers-Team – was dir das Team schickt, kommt beim nächsten Besuch im Hub an und landet sofort in deinem Spielstand.",
- "notesEn": "New: gifts from the DreamKeepers team – whatever the team sends you arrives the next time you visit the hub and goes straight into your save.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v26/DreamKeepers-Beta.zip",
- "fullBytes": 616221885,
- "fullSha256": "592b7596351aa6667635c8ab6036ddabb5a9a5e5e49f95660179c120d1b6d1a5"
+ "updateFrom": 26,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v27/DreamKeepers-Beta-Update-v26-auf-v27.zip",
+ "updateBytes": 26995600,
+ "updateSha256": "406484c4f3add614ed3d6f79f3d389f0768b5ad4b4ace3cb2737185689f53811",
+ "notesDe": "Neu: Geschenke, die eine neuere Spielversion brauchen, warten jetzt sicher auf dem Server, bis du aktualisiert hast.",
+ "notesEn": "New: gifts that need a newer game version now wait safely on the server until you have updated.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v27/DreamKeepers-Beta.zip",
+ "fullBytes": 616221871,
+ "fullSha256": "f78bf642c72e6105fac78357b8551824295985a9295452b9d9a7dcd58c7cc384"
 }
