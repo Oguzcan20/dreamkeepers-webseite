@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T00:40:23+01:00</updated>
+  <updated>2026-12-07T03:30:45+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 22: Freunde und Traumfunken</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v22</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v22"/>
+    <published>2026-12-07T03:30:45+01:00</published>
+    <updated>2026-12-07T03:30:45+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v22-freunde.jpg" alt="Die neue Freundesliste im Spiel mit drei Freunden, links im Traumhafen der Knopf „Freunde“" width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Neu: Freunde. Im Hauptbildschirm steht der Knopf „Freunde“. Andere Spieler findest du über ihren Spielernamen oder ihren Freundescode und schickst ihnen eine Anfrage. Bis zu 50 Freunde passen in deine Liste.&lt;/li&gt;&lt;li&gt;Traumfunken: Jedem Freund kannst du einmal am Tag einen Traumfunken schicken, er bekommt dafür 50 Gold. Abholen kannst du bis zu 20 Traumfunken am Tag.&lt;/li&gt;&lt;li&gt;Im Profil eines Freundes siehst du Stufe, Titel, Team, beste Traumtiefe und besten Riss-Schaden. In der Wochen-Rangliste des Riss und in der Rangliste der Traumtiefe zeigt „Nur Freunde“ nur dich und deine Freunde. Einen Chat gibt es nicht.&lt;/li&gt;&lt;li&gt;Die Freundesliste braucht ein angemeldetes Konto. Ob Freunde sehen, wann du zuletzt aktiv warst, stellst du unter „Hinzufügen“ ein.&lt;/li&gt;&lt;li&gt;Mehr Schutz gegen Programme, die Zahlen des Spiels im Speicher verändern.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 21: Kampf, Zahlen, Belohnungen und Spielstände ändern sich nicht.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 21 hat, lädt im Spiel nur die geänderten Dateien (203 MB statt 581 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt die Freunde unter „Konto &amp;amp; Online“, die Traumfunken stehen bei den Währungen. Die Datenschutzerklärung nennt, was dafür gespeichert wird.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 21: Neuer Knopf „Spiel beenden“</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v21</id>
