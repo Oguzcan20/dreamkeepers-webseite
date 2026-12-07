@@ -47,7 +47,7 @@
     db: "Der Server hat einen Fehler gemeldet. Versuche es gleich noch einmal.",
     need_code: "Bitte den 6-stelligen Code aus deiner Authenticator-App eingeben.",
     wrong_code: "Der Code stimmt nicht oder wurde schon benutzt. Nimm den nächsten Code aus der App.",
-    need_tfa: "Geschenke gehen erst mit eingeschalteter Zwei-Faktor-Anmeldung (Reiter „Sicherheit“).",
+    need_tfa: "Geschenke und Sperren gehen erst mit eingeschalteter Zwei-Faktor-Anmeldung (Reiter „Sicherheit“).",
     expired: "Der neue Schlüssel ist abgelaufen (10 Minuten). Erzeuge einen neuen.",
     empty: "Das Geschenk ist leer.",
     bad_keeper: "Ein Hüter ist ungültig (unbekannt, oder Stufe, Sterne oder Fähigkeit außerhalb der Grenzen).",
@@ -467,21 +467,28 @@
     var line = el("p", "admin-row");
     line.appendChild(scope); line.appendChild(days); line.appendChild(why);
     form.appendChild(line);
+    // 2026-12-07 (User „a“): Sperren und Aufheben nur mit dem Code der Authenticator-App
+    var bcf = codeField("Code aus der App");
+    form.appendChild(bcf.wrap);
     var acts = el("p", "hub-actions");
     acts.appendChild(button("Sperren", "btn btn-gold btn-small", async function () {
-      var b = await admin("ban", { id: p.id, scope: scope.value, days: days.value, why: why.value });
+      if (!bcf.get()) { say(msg, T.need_code, true); bcf.input.focus(); return; }
+      var b = await admin("ban", { id: p.id, scope: scope.value, days: days.value, why: why.value, c: bcf.get() });
+      bcf.input.value = "";
       if (!b.ok) { say(msg, errText(b), true); return; }
       say(msg, "Gesperrt " + untilText(b.until) + ".");
       await openPlayer({ id: p.id });
     }));
     acts.appendChild(button("Sperre aufheben", "btn btn-ghost btn-small", async function () {
-      var b = await admin("unban", { id: p.id, scope: scope.value });
+      if (!bcf.get()) { say(msg, T.need_code, true); bcf.input.focus(); return; }
+      var b = await admin("unban", { id: p.id, scope: scope.value, c: bcf.get() });
+      bcf.input.value = "";
       if (!b.ok) { say(msg, errText(b), true); return; }
       say(msg, "Sperre aufgehoben.");
       await openPlayer({ id: p.id });
     }));
     form.appendChild(acts);
-    form.appendChild(el("p", "muted hub-small", "Forum-Sperre: kann nicht mehr schreiben (eigene Beiträge löschen geht). Riss-Sperre: fehlt in den Riss-Ranglisten, bekommt keine Riss-Belohnungen und keine Freundes-Hilfe. Der Spielstand bleibt in beiden Fällen erhalten; das Spiel selbst lässt sich ohne neue Spielversion nicht sperren."));
+    form.appendChild(el("p", "muted hub-small", "Sperren und Aufheben brauchen jedes Mal einen neuen Code aus deiner Authenticator-App. Forum-Sperre: kann nicht mehr schreiben (eigene Beiträge löschen geht). Riss-Sperre: fehlt in den Riss-Ranglisten, bekommt keine Riss-Belohnungen und keine Freundes-Hilfe. Der Spielstand bleibt in beiden Fällen erhalten; das Spiel selbst lässt sich ohne neue Spielversion nicht sperren."));
     holder.appendChild(form);
     await giftPart(holder, p, msg);
     holder.scrollIntoView({ block: "start" });
@@ -492,6 +499,9 @@
     var r = await admin("bans");
     var holder = out("ban-list"); clear(holder);
     if (!r.ok) { say(out("ban-msg"), errText(r), true); return; }
+    // 2026-12-07 (User „a“): Aufheben nur mit dem Code der Authenticator-App
+    var lcf = codeField("Code aus der App (zum Aufheben)");
+    if (r.forum.length || r.rift.length) holder.appendChild(lcf.wrap);
     [["forum", "Forum", r.forum], ["rift", "Riss-Ranglisten", r.rift]].forEach(function (part) {
       holder.appendChild(el("h3", "", part[1] + " (" + part[2].length + ")"));
       if (!part[2].length) { holder.appendChild(el("p", "muted", "Niemand gesperrt.")); return; }
@@ -501,8 +511,11 @@
         li.appendChild(button(b.name || b.id.slice(0, 8) + "…", "hub-linkbtn", function () { return toPlayer(b.id); }));
         li.appendChild(el("span", "muted", " " + untilText(b.until) + (b.why ? " – " + b.why : "")));
         li.appendChild(button("aufheben", "hub-linkbtn admin-right", async function () {
-          var u = await admin("unban", { id: b.id, scope: part[0] });
+          if (!lcf.get()) { say(out("ban-msg"), T.need_code, true); lcf.input.focus(); return; }
+          var u = await admin("unban", { id: b.id, scope: part[0], c: lcf.get() });
+          lcf.input.value = "";
           if (!u.ok) { say(out("ban-msg"), errText(u), true); return; }
+          say(out("ban-msg"), "Sperre aufgehoben.");
           await drawBans();
         }));
         ul.appendChild(li);
