@@ -6,7 +6,8 @@
 // Alles vom Server landet nur als Text in der Seite (textContent), nie als HTML.
 (function () {
   "use strict";
-  var api = window.dkAdminApi;
+  // window.dkAdminApi = { call(script, action, params), errText(out), reason(e) } kommt aus admin.js (Sitzung Webseite)
+  function apiHas(fn) { return !!(window.dkAdminApi && typeof window.dkAdminApi[fn] === "function"); }
   var rootEl = null, started = false, busy = false;
 
   var KIND = {
@@ -72,7 +73,7 @@
     if (code.indexOf("bad_") === 0 && TUNE[code.slice(4)]) return TUNE[code.slice(4)][0] + ": Wert außerhalb der Grenzen.";
     if (code === "bad_gemsDay") return "Edelsteine pro Tag: drei Zahlen von 0 bis 1.000.000.";
     if (code === "bad_enforce" || code === "bad_checkPulls") return "Schalter: nur an oder aus.";
-    if (api && typeof api.errText === "function") return api.errText(r);
+    if (apiHas("errText")) return window.dkAdminApi.errText(r);
     return "Fehler: " + code;
   }
   function btn(text, cls, fn) {
@@ -108,15 +109,22 @@
     box.className = "dg-msg" + (bad ? " dg-bad" : text ? " dg-good" : "");
   }
   async function call(action, params) {
-    if (!api || typeof api.call !== "function") throw new Error("Das Panel stellt die Verbindung nicht bereit (dkAdminApi fehlt).");
-    return await api.call("GuardAdmin", action, params || {});
+    if (!apiHas("call")) throw new Error("Das Panel stellt die Verbindung nicht bereit (dkAdminApi fehlt).");
+    return await window.dkAdminApi.call("GuardAdmin", action, params || {});
   }
-  // eine Aktion nach der anderen; Fehler der Verbindung als Text
+  // eine Aktion nach der anderen; Fehler der Verbindung als Text. Bei e.kind "signin" zeigt admin.js selbst die Anmeldung.
   async function run(box, fn) {
     if (busy) return;
     busy = true;
     try { await fn(); }
-    catch (e) { if (!(e && e.kind === "quiet")) say(box, e && e.message && !e.kind ? e.message : "Keine Verbindung oder der Server antwortet nicht. Versuche es gleich noch einmal.", true); }
+    catch (e) {
+      if (e && e.kind === "signin") { say(box, ""); return; }
+      if (e && e.kind === "quiet") return;
+      var text = "";
+      if (e && e.kind && apiHas("reason")) { try { text = String(window.dkAdminApi.reason(e) || ""); } catch (x) { text = ""; } }
+      if (!text && e && e.message && !e.kind) text = e.message;
+      say(box, text || "Keine Verbindung oder der Server antwortet nicht. Versuche es gleich noch einmal.", true);
+    }
     finally { busy = false; }
   }
 
@@ -320,23 +328,33 @@
     var why = input("text", "", { maxlength: "200", placeholder: "Grund (kommt ins Protokoll)" });
     box.appendChild(field("Grund", why));
     var row = el("div", "dg-row");
+    var actCode = codeInput();
+    row.appendChild(field("Code", actCode, p.free ? "nicht nötig zum Aufheben" : "für „Nur beobachten“ und „Übernehmen“"));
     row.appendChild(btn(p.free ? "Ausnahme aufheben" : "Nur beobachten (nie kürzen)", "", function () {
+      var c = cleanCode(actCode.value);
+      if (!p.free && c.length !== 6) { say(msg, ERR.need_code, true); return; }
       run(msg, async function () {
-        var r = await call("gfree", { id: p.id, on: p.free ? "0" : "1", why: why.value });
+        var args = { id: p.id, on: p.free ? "0" : "1", why: why.value };
+        if (!p.free) args.c = c;
+        var r = await call("gfree", args);
+        actCode.value = "";
         if (!r.ok) { say(msg, errText(r), true); return; }
         await loadPlayer(p.id);
       });
     }));
     row.appendChild(btn("Spielstand übernehmen", "", function () {
+      var c = cleanCode(actCode.value);
+      if (c.length !== 6) { say(msg, ERR.need_code, true); return; }
       if (!window.confirm("Beim nächsten Abgleich übernimmt der Server die Edelsteine und das Gold, die das Spiel dann zeigt – einmal ohne Kürzung. Weiter?")) return;
       run(msg, async function () {
-        var r = await call("gtake", { id: p.id, why: why.value });
+        var r = await call("gtake", { id: p.id, why: why.value, c: c });
+        actCode.value = "";
         if (!r.ok) { say(msg, errText(r), true); return; }
         await loadPlayer(p.id);
       });
     }));
     box.appendChild(row);
-    box.appendChild(el("p", "dg-hint", "„Nur beobachten“: dieser Spieler wird nie gekürzt, Befunde werden weiter notiert. „Spielstand übernehmen“: der nächste Abgleich nimmt den Stand des Spiels als neuen Server-Stand. Fehlende Edelsteine zurückgeben geht über ein Geschenk (Reiter Spieler im Panel)."));
+    box.appendChild(el("p", "dg-hint", "„Nur beobachten“: dieser Spieler wird nie gekürzt, Befunde werden weiter notiert. „Spielstand übernehmen“: der nächste Abgleich nimmt den Stand des Spiels als neuen Server-Stand. Beides braucht einen Code aus der Authenticator-App. Fehlende Edelsteine zurückgeben geht über ein Geschenk (Reiter Spieler im Panel)."));
 
     box.appendChild(el("h4", "dg-sub2", "Guthaben geben (erklärt künftiges Einkommen, braucht Code)"));
     var gems = input("number", "0", { min: "0", max: "1000000", step: "1" }), gold = input("number", "0", { min: "0", max: "100000000", step: "1" }), code = codeInput();
@@ -552,7 +570,6 @@
   // ------------------------------------------------------------ Einstieg (admin.js ruft open() beim Zeigen des Reiters)
   window.dkGuard = {
     open: function () {
-      api = window.dkAdminApi;
       rootEl = document.getElementById("dg-root");
       if (!rootEl) return;
       if (!started) { started = true; build(); }
