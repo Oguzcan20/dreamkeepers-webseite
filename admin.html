@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verwaltung – DreamKeepers</title>
+<meta name="description" content="Verwaltung von DreamKeepers.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#07060d">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://player-auth.services.api.unity.com https://cloud-code.services.api.unity.com https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="assets/css/hub.css">
+<link rel="stylesheet" href="assets/css/admin.css">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="index.html"><img src="assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menü</button>
+  <nav class="nav" id="nav">
+    <a href="index.html">Spiel</a>
+    <a href="figuren.html">Figuren</a>
+    <a href="wiki/index.html">Wiki</a>
+    <a href="neuigkeiten.html">Neues</a>
+    <a href="forum.html">Forum</a>
+    <a href="rangliste.html">Rangliste</a>
+    <a href="beta.html">Beta</a>
+    <a href="portal.html">Portal</a>
+  </nav>
+  <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="English version">EN</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1><span class="gold">Verwaltung</span></h1>
+    <p>Nur für den Betreiber von DreamKeepers.</p>
+  </div>
+  <section class="hub-section">
+    <div class="wrap" id="admin">
+      <p class="hub-msg" role="status" aria-live="polite" data-out="gate"></p>
+      <div class="frame admin-login" data-box="login" hidden>
+        <h2>Anmelden</h2>
+        <form class="admin-form" data-form="login" novalidate>
+          <label for="admin-mail">E-Mail</label>
+          <input type="email" id="admin-mail" maxlength="200" autocomplete="username" spellcheck="false">
+          <label for="admin-pw">Passwort</label>
+          <input type="password" id="admin-pw" maxlength="200" autocomplete="current-password">
+          <p class="admin-acts"><button type="submit" class="btn btn-gold">Anmelden</button></p>
+        </form>
+        <p class="hub-msg" role="status" aria-live="polite" data-out="login-msg"></p>
+        <p class="muted hub-small">Fünf falsche Versuche sperren die Anmeldung für 15 Minuten. Passwort vergessen: Ein neues Einmal-Passwort erzeugt nur der Betreiber am eigenen Rechner.</p>
+      </div>
+      <div class="frame admin-login" data-box="setpw" hidden>
+        <h2>Eigenes Passwort</h2>
+        <p data-out="pw-intro"></p>
+        <form class="admin-form" data-form="setpw" novalidate>
+          <div class="admin-form" data-old>
+            <label for="admin-pw-old">Bisheriges Passwort</label>
+            <input type="password" id="admin-pw-old" maxlength="200" autocomplete="current-password">
+          </div>
+          <label for="admin-pw-new">Neues Passwort</label>
+          <input type="password" id="admin-pw-new" maxlength="200" autocomplete="new-password">
+          <label for="admin-pw-rep">Neues Passwort wiederholen</label>
+          <input type="password" id="admin-pw-rep" maxlength="200" autocomplete="new-password">
+          <p class="admin-acts"><button type="submit" class="btn btn-gold">Passwort speichern</button> <button type="button" class="btn btn-ghost" data-act="pw-cancel" hidden>Abbrechen</button></p>
+        </form>
+        <p class="hub-msg" role="status" aria-live="polite" data-out="pw-msg"></p>
+      </div>
+      <div data-box="app" hidden>
+        <p class="admin-who"><span class="muted">Angemeldet als Verwaltung.</span> <button type="button" class="hub-linkbtn" data-act="pw-change">Passwort ändern</button> <button type="button" class="hub-linkbtn" data-act="logout">Abmelden</button></p>
+        <div class="admin-tabs" role="group" aria-label="Bereiche">
+          <button type="button" class="chip" data-tab="overview" aria-pressed="true">Übersicht</button>
+          <button type="button" class="chip" data-tab="players" aria-pressed="false">Spieler</button>
+          <button type="button" class="chip" data-tab="bans" aria-pressed="false">Sperren</button>
+          <button type="button" class="chip" data-tab="forum" aria-pressed="false">Forum</button>
+          <button type="button" class="chip" data-tab="log" aria-pressed="false">Protokoll</button>
+        </div>
+        <p class="hub-msg" role="status" aria-live="polite" data-out="msg"></p>
+        <div data-view="overview">
+          <div class="admin-block">
+            <h2>Spieler</h2>
+            <ul class="hub-stats" data-out="players"></ul>
+            <p class="muted hub-small" data-out="stats-at"></p>
+          </div>
+          <div class="admin-block">
+            <h2>Downloads</h2>
+            <div data-out="downloads"></div>
+            <p class="muted hub-small" data-out="dl-msg"></p>
+          </div>
+          <div class="admin-block">
+            <h2>Forum und Sperren</h2>
+            <ul class="hub-stats" data-out="forum"></ul>
+          </div>
+        </div>
+        <div data-view="players" hidden>
+          <form class="admin-find" data-form="find" novalidate>
+            <label for="admin-find">Spieler suchen</label>
+            <input type="text" id="admin-find" maxlength="40" placeholder="Spielername" autocomplete="off" spellcheck="false">
+            <button type="submit" class="btn btn-gold btn-small">Suchen</button>
+          </form>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="pd-msg"></p>
+          <div class="frame admin-player" data-out="player" hidden></div>
+          <div class="admin-filter" role="group" aria-label="Zeitraum">
+            <button type="button" class="chip" data-from="today" aria-pressed="false">Heute</button>
+            <button type="button" class="chip" data-from="7" aria-pressed="true">7 Tage</button>
+            <button type="button" class="chip" data-from="30" aria-pressed="false">30 Tage</button>
+            <button type="button" class="chip" data-from="all" aria-pressed="false">Alle seit 7.12.</button>
+          </div>
+          <p class="muted" data-out="pl-msg"></p>
+          <div data-out="player-list"></div>
+          <div class="admin-pager" data-out="pl-pager"></div>
+        </div>
+        <div data-view="bans" hidden>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="ban-msg"></p>
+          <div data-out="ban-list"></div>
+        </div>
+        <div data-view="forum" hidden>
+          <p class="muted hub-small">Hier bearbeitest, löschst, blendest aus und ein, schließt, heftest an und entfernst du – mit denselben Regeln wie im <a href="forum.html">Forum</a>, als „Verwaltung“. Ein Klick auf den Namen öffnet den Spieler.</p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="f-msg"></p>
+          <div data-out="f-main"></div>
+        </div>
+        <div data-view="log" hidden>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="log-msg"></p>
+          <div data-out="log"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="wiki/index.html">Wiki</a><a href="neuigkeiten.html">Neuigkeiten</a><a href="forum.html">Forum</a><a href="rangliste.html">Rangliste</a><a href="beta.html">Beta</a><a href="portal.html">Spieler-Portal</a><a href="konto-loeschen.html">Konto löschen</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="assets/js/hub-config.js"></script>
+<script src="assets/js/admin.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

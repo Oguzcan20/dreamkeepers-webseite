@@ -1,0 +1,58 @@
+/* DreamKeepers – Verwaltung (Admin-Panel), Claude 2026-12-07. Ergänzt hub.css. */
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.admin-tabs .chip[aria-pressed="true"], .admin-filter .chip[aria-pressed="true"] { border-color: var(--gold-hi); color: var(--gold-hi); }
+.admin-filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.admin-block { margin: 0 0 26px; }
+.admin-block h2 { margin: 0 0 12px; }
+.admin-scroll { overflow-x: auto; margin-top: 14px; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.admin-table th, .admin-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.admin-table th { font-family: var(--head); letter-spacing: .06em; color: var(--gold-hi); font-weight: 600; white-space: nowrap; }
+.admin-num { text-align: right; font-variant-numeric: tabular-nums; }
+.admin-id { color: var(--muted); font-size: .8rem; white-space: nowrap; }
+.admin-bad { color: #ffb3c2; }
+.admin-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: .75rem; color: var(--gold-hi); }
+.admin-dl { display: grid; grid-template-columns: minmax(140px, max-content) 1fr; gap: 6px 16px; margin: 12px 0 18px; }
+.admin-dl dt { color: var(--muted); }
+.admin-dl dd { margin: 0; overflow-wrap: anywhere; }
+.admin-ban { border-top: 1px solid var(--line); padding-top: 14px; }
+.admin-ban h4 { margin: 0 0 10px; }
+.admin-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.admin-row select, .admin-row input, .admin-find input {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px;
+}
+.admin-row input { flex: 1 1 220px; }
+.admin-find { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 14px; }
+.admin-find input { flex: 0 1 260px; }
+.admin-list { list-style: none; margin: 0 0 16px; padding: 0; }
+.admin-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.admin-right { margin-left: auto; }
+.admin-pager { display: flex; gap: 12px; align-items: center; margin-top: 12px; }
+.admin-player { padding: 18px 20px; margin-bottom: 18px; }
+/* Anmeldung, Passwort, Forum (seit 2026-12-07 mit E-Mail und Passwort, Forum im Panel) */
+.admin-login { max-width: 520px; padding: 20px 22px; margin: 0 0 24px; }
+.admin-login h2 { margin: 0 0 10px; }
+.admin-login > .hub-small { margin: 14px 0 0; }
+.admin-form { display: flex; flex-direction: column; gap: 8px; }
+.admin-form label { font-family: var(--head); letter-spacing: .06em; color: var(--gold-hi); font-size: .92rem; }
+.admin-form input, .admin-form textarea {
+  width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--surface); color: var(--text); font: 400 1rem/1.5 var(--body);
+}
+.admin-form textarea { resize: vertical; min-height: 8em; }
+.admin-form input:focus, .admin-form textarea:focus { outline: 2px solid rgba(246, 220, 159, .5); outline-offset: 1px; }
+#admin [hidden] { display: none !important; }
+.admin-who { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 0 0 14px; }
+.admin-acts { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 10px 0 0; }
+.admin-back { margin: 0 0 10px; }
+.admin-posts { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.admin-post { padding: 14px 16px; }
+.admin-post-hidden { opacity: .75; border-style: dashed; }
+.admin-post-head { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; margin: 0 0 6px; }
+.admin-post-text { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.admin-reports li { display: block; }
+.admin-edit { margin-top: 12px; }
+@media (max-width: 640px) {
+  .admin-dl { grid-template-columns: 1fr; gap: 2px; }
+  .admin-dl dd { margin-bottom: 8px; }
+}

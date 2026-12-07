@@ -372,6 +372,20 @@ blockquote.flavor { font-style: italic; color: #d9d0ea; border-left: 2px solid v
 .news-more { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
 .news-feed { margin-top: 34px; scroll-margin-top: 88px; }
 .news-feed p:last-child { margin-bottom: 0; }
+/* Claude 2026-12-07 (version 25): the newest news on top of the start page, until the next one (web_news.py, web_en.py) */
+.start-news { padding: 22px 0 0; }
+.start-news + .hero { padding-top: 34px; }
+.start-news-card { display: grid; grid-template-columns: minmax(0, 320px) 1fr; gap: 24px; align-items: center; padding: 14px 22px 14px 14px; color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+.start-news-card.no-pic { grid-template-columns: 1fr; padding: 18px 24px; }
+.start-news-card:hover, .start-news-card:focus-visible { border-color: var(--gold); transform: translateY(-2px); }
+.start-news-card img { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); background: #05040a; }
+.start-news-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.start-news-text .news-date { margin: 0; }
+.start-news-title { font-family: var(--head); font-size: clamp(1.1rem, 2.2vw, 1.45rem); line-height: 1.3; color: var(--text); }
+.start-news-teaser { color: var(--muted); }
+.start-news-more { color: var(--gold); font-weight: 600; }
+@media (max-width: 640px) { .start-news-card { grid-template-columns: 1fr; padding: 12px; } }
+@media (prefers-reduced-motion: reduce) { .start-news-card { transition: none; } .start-news-card:hover { transform: none; } }
 @media (max-width: 640px) { .news { padding: 22px 18px 24px; } }
 
 /* Wiki als Doku: Formeln, Stufen-Tabellen, Suche */

@@ -450,7 +450,8 @@
     var msg = el("p", "hub-msg");
     msg.setAttribute("role", "status");
     if (!p.del && !p.gone) {
-      if (p.mine && p.edit && !h.lk) acts.appendChild(button("Bearbeiten", "hub-linkbtn", function () { editForm(li, p, h, msg); }));
+      // Claude 2026-12-07 (admin panel): the moderation may edit every post, also after the edit time and in closed threads
+      if ((p.mine && p.edit && !h.lk) || (me.mod && p.x !== undefined)) acts.appendChild(button("Bearbeiten", "hub-linkbtn", function () { editForm(li, p, h, msg); }));
       if (p.mine || me.mod) acts.appendChild(button("Löschen", "hub-linkbtn", function () { confirmBox(li, p.mine ? "Deinen Beitrag wirklich löschen? Das geht nicht rückgängig." : "Diesen Beitrag als Moderation entfernen? Der Text wird gelöscht.", "Ja, löschen", async function () {
         var r = await post("delete", { t: h.t, n: String(p.n) });
         if (!r.ok) { say2(msg, errText(r), true); return; }

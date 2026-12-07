@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T10:50:39+01:00</updated>
+  <updated>2026-12-07T13:23:23+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 25: Freunde einladen: ihr bekommt beide 1.000 Gold und 60 Edelsteine</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v25</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v25"/>
+    <published>2026-12-07T13:23:23+01:00</published>
+    <updated>2026-12-07T13:23:23+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v25-freunde-einladen.jpg" alt="Der Reiter „Einladen“ im Freunde-Fenster: dein Einladungs-Code, wie viele ihn eingegeben haben, die wartende Belohnung und der Knopf „Code eines Freundes eingeben“" width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Neu: Freunde einladen. Dein Freundescode ist zugleich dein Einladungs-Code. Du findest ihn in der Freundesliste unter dem neuen Reiter „Einladen“.&lt;/li&gt;&lt;li&gt;Gibt ein Freund deinen Code im Spiel unter „Promo-Code“ ein, bekommt ihr beide 1.000 Gold und 60 Edelsteine: er sofort, du über „Belohnung abholen“ unter „Einladen“. Je mehr Freunde deinen Code eingeben, desto mehr Belohnungen bekommst du.&lt;/li&gt;&lt;li&gt;Danach seid ihr Freunde, wenn in beiden Freundeslisten Platz ist. Sonst kommt die Belohnung trotzdem, nur ohne Freundschaft.&lt;/li&gt;&lt;li&gt;Jedes Konto kann einen Freundescode eingeben – auch später noch, über „Code eines Freundes eingeben“. Den eigenen Code kannst du nicht eingeben.&lt;/li&gt;&lt;li&gt;Außerdem: Geliehene Hüter kämpfen jetzt so, wie dein Freund sie hat – mit Stufe, Sternen und Ausrüstung. Neu sind auch die Wochenmission „5 Siege mit dem Hüter eines Freundes“ (1.500 Gold und 50 Edelsteine) und der Erfolg „Mit Freunden kämpfen“.&lt;/li&gt;&lt;li&gt;Einladen und Ausleihen brauchen ein angemeldetes Konto und eine Internetverbindung. Ihr braucht beide Version 25.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 24.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 24 hat, lädt im Spiel nur die geänderten Dateien (27 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt das Einladen unter „Konto &amp;amp; Online“. Die Datenschutzerklärung nennt, was dafür gespeichert wird. Die neueste Neuigkeit steht jetzt auch oben auf der Startseite.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 24: Freundes-Hilfe: Hüter von Freunden mitnehmen</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v24</id>
