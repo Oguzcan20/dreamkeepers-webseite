@@ -1,13 +1,13 @@
 {
- "version": 21,
+ "version": 22,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 20,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v21/DreamKeepers-Beta-Update-v20-auf-v21.zip",
- "updateBytes": 213071107,
- "updateSha256": "ab9f04075cd2f85f3a5ead0c23662f6af65e33816bc7fc5f8b882a86a4c98774",
- "notesDe": "Neu: Knopf „Spiel beenden“ in den Einstellungen (Zahnrad).",
- "notesEn": "New: “Quit game” key in the settings (gear).",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v21/DreamKeepers-Beta.zip",
- "fullBytes": 609399620,
- "fullSha256": "981832dade7d09d282019582a056a95220722844f45cfcb6e1bdbd4f8aafcbf3"
+ "updateFrom": 21,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v22/DreamKeepers-Beta-Update-v21-auf-v22.zip",
+ "updateBytes": 213366588,
+ "updateSha256": "472096ec011046809048b33a3df0fa8a63edea241853e9edad9715204d39773c",
+ "notesDe": "Neu: Freunde (mit Online-Konto) – Traumfunken schenken, Ranglisten nur mit Freunden.",
+ "notesEn": "New: friends (with an online account) – send dream sparks, boards with friends only.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v22/DreamKeepers-Beta.zip",
+ "fullBytes": 609469558,
+ "fullSha256": "1741db005a716ee59534be07aa04c08007eeb3a3dcc67f37ee022aafb9b2adf5"
 }
