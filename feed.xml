@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T17:42:55+01:00</updated>
+  <updated>2026-12-07T19:33:50+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 28: Geliehene Keeper mit voller Bindung</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v28</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v28"/>
+    <published>2026-12-07T19:33:50+01:00</published>
+    <updated>2026-12-07T19:33:50+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v28-spielstand-auswahl.jpg" alt="Das Fenster „Welchen Spielstand behalten?“ mit dem Satz „Wähle einen – der andere wird als Sicherung auf diesem Gerät aufgehoben.“ Links die Karte „Dieses Gerät“, rechts „Dein Konto (Cloud)“, je mit Kontostufe, Etappe, Edelsteinen, Speicherzeit und dem Knopf „Diesen behalten“." width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Leihst du dir einen Keeper von einem Freund, zählt seine Bindung jetzt so, wie sie bei deinem Freund ist – bis Bindungsstufe 10 (je Stufe 1 % mehr Lebenspunkte und Angriff). Vorher zählte höchstens Stufe 1.&lt;/li&gt;&lt;li&gt;Spielstand-Abgleich: Wählst du „Dieses Gerät“, bleibt der Stand aus deinem Konto jetzt als Sicherungsdatei auf deinem PC – so wie es das Fenster sagt. Vorher wurde er ohne Kopie ersetzt.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 27.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 27 hat, lädt im Spiel nur die geänderten Dateien (27 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt beides unter „Konto &amp;amp; Online“.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 27: Geschenke gehen nicht mehr verloren</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v27</id>
