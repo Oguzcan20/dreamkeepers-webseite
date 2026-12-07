@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T19:33:50+01:00</updated>
+  <updated>2026-12-07T21:13:34+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 29: Gold fürs Verleihen</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v29</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v29"/>
+    <published>2026-12-07T21:13:34+01:00</published>
+    <updated>2026-12-07T21:13:34+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v29-leihgold.jpg" alt="Die Freundesliste mit den Zeilen „Traumfunken: 3 bereit · heute noch 3 abholbar · je 50 Gold“ und „Leih-Gold: deine Hüter wurden 3× ausgeliehen · je 100 Gold“, darunter vier Freunde und unten die Taste „Abholen (+450 Gold)“." width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Leiht ein Freund einen deiner Keeper für einen Kampf aus, bekommst du 100 Gold – für bis zu 5 Ausleihen am Tag, egal welcher Keeper und welcher Freund.&lt;/li&gt;&lt;li&gt;Du holst das Leih-Gold in der Freundesliste mit „Abholen“ ab, zusammen mit dem Gold deiner Traumfunken. Nicht abgeholtes Leih-Gold wartet 14 Tage.&lt;/li&gt;&lt;li&gt;Du siehst nur, wie oft deine Keeper ausgeliehen wurden, nicht von wem. Wer ausleiht, bekommt nichts extra.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 28.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 28 hat, lädt im Spiel nur die geänderten Dateien (27 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt das Leih-Gold unter „Konto &amp;amp; Online“, die Seite „Währungen“ nennt es als Gold-Quelle.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 28: Geliehene Keeper mit voller Bindung</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v28</id>
