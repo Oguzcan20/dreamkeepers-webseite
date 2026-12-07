@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Keepers – DreamKeepers</title>
+<meta name="description" content="All keepers of the dream world: elements, roles and rarities.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="The Keepers – DreamKeepers">
+<meta property="og:description" content="All keepers of the dream world: elements, roles and rarities.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/en/figuren.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<link rel="canonical" href="https://dreamkeepers.de/en/figuren.html">
+<link rel="alternate" hreflang="de" href="https://dreamkeepers.de/figuren.html">
+<link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/figuren.html">
+<link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/figuren.html">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../en/index.html"><img src="../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="../en/index.html">Game</a>
+    <a href="../en/figuren.html" aria-current="page">Keepers</a>
+    <a href="../en/wiki/index.html">Wiki</a>
+    <a href="../en/neuigkeiten.html">News</a>
+    <a href="../forum.html" hreflang="de">Forum</a>
+    <a href="../rangliste.html" hreflang="de">Leaderboard</a>
+    <a href="../en/beta.html">Beta</a>
+    <a href="../portal.html" hreflang="de">Portal</a>
+  </nav>
+  <a class="lang-switch" href="../figuren.html" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>The <span class="gold">Keepers</span></h1>
+    <p>All known keepers of the dream world. Tap a card to learn more. Stats and skills are in the <a href="wiki/keeper/index.html">wiki</a>.</p>
+  </div>
+  <section style="padding-top:20px">
+    <div class="wrap">
+      <div class="filters" role="group" aria-label="Filter by element">
+        <button class="chip" data-el="-1" aria-pressed="true">All</button>
+        <button class="chip" data-el="0" aria-pressed="false"><img src="../assets/img/kristall-ember.png" alt="">Ember</button>
+        <button class="chip" data-el="1" aria-pressed="false"><img src="../assets/img/kristall-tide.png" alt="">Tide</button>
+        <button class="chip" data-el="2" aria-pressed="false"><img src="../assets/img/kristall-bloom.png" alt="">Bloom</button>
+        <button class="chip" data-el="3" aria-pressed="false"><img src="../assets/img/kristall-lunar.png" alt="">Lunar</button>
+        <button class="chip" data-el="4" aria-pressed="false"><img src="../assets/img/kristall-astral.png" alt="">Astral</button>
+        <label class="skip" for="seltenheit">Rarity</label>
+        <select id="seltenheit">
+          <option value="-1">All rarities</option>
+          <option value="6">Exclusive</option><option value="5">Mythic</option><option value="4">Legendary</option><option value="3">Epic</option><option value="2">Rare</option><option value="1">Uncommon</option><option value="0">Common</option>
+        </select>
+      </div>
+      <p class="count" aria-live="polite"></p>
+      <div class="cards" data-cards="alle"></div>
+      <noscript><p class="muted" style="text-align:center">Please turn on JavaScript for the gallery.</p></noscript>
+    </div>
+  </section>
+  <dialog id="figur" class="figure">
+    <div class="in">
+      <img alt="">
+      <div class="txt">
+        <h2></h2>
+        <p class="flavor"></p>
+        <dl><dt>Element</dt><dd data-el></dd><dt>Role</dt><dd data-role></dd><dt>Rarity</dt><dd><span data-rar></span></dd></dl>
+        <p class="muted" data-soon style="margin-top:14px">The picture of this keeper follows soon.</p>
+        <p style="margin:18px 0 0"><a class="btn btn-ghost btn-small" data-wiki href="wiki/keeper/index.html">Stats and skills in the wiki</a></p>
+      </div>
+    </div>
+    <button class="close" aria-label="Close">✕</button>
+  </dialog>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../en/wiki/index.html">Wiki</a><a href="../en/neuigkeiten.html">News</a><a href="../forum.html" hreflang="de">Forum</a><a href="../rangliste.html" hreflang="de">Leaderboard</a><a href="../en/beta.html">Beta</a><a href="../portal.html" hreflang="de">Player portal</a><a href="../konto-loeschen.html" hreflang="de">Delete account</a><a href="../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../impressum.html" hreflang="de">Legal notice (German)</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../assets/js/figuren-en.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

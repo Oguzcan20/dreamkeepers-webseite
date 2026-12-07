@@ -75,15 +75,27 @@ p { margin: 0 0 1em; }
 .nav a { color: var(--text); text-decoration: none; padding: 8px 14px; border-radius: 999px; font-size: .95rem; }
 .nav a:hover, .nav a[aria-current="page"] { background: rgba(216, 180, 106, .14); color: var(--gold-hi); }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--text); border-radius: 10px; padding: 8px 12px; font: inherit; cursor: pointer; }
+/* Sprachumschalter DE/EN (2026-12-07): rechts neben dem Menü, auf dem Handy neben dem Menü-Knopf */
+.nav { margin-left: auto; }
+.lang-switch { flex-shrink: 0; color: var(--muted); text-decoration: none; font-size: .78rem; letter-spacing: .12em; line-height: 1; border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; }
+.lang-switch:hover, .lang-switch:focus-visible { color: var(--gold-hi); border-color: var(--gold); }
 @media (min-width: 901px) and (max-width: 1080px) {   /* eight menu entries: tighter so they stay on one line */
+  .site-head .wrap { gap: 10px; }
   .nav { gap: 2px; }
-  .nav a { padding: 8px 10px; }
+  .nav a { padding: 8px 9px; }
 }
 @media (max-width: 900px) {   /* eight menu entries need more room than the old 760 px: the menu button takes over earlier */
-  .menu-btn { display: block; }
+  .menu-btn { display: block; margin-left: auto; }
   .nav { position: absolute; top: 68px; left: 0; right: 0; flex-direction: column; padding: 10px 20px 18px; background: rgba(7, 6, 13, .97); border-bottom: 1px solid var(--line); display: none; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 14px; }
+}
+@media (max-width: 520px) {   /* Handy: Marke, Menü-Knopf und Sprachumschalter passen nebeneinander (ab 320 px) */
+  .site-head .wrap { gap: 8px; }
+  .brand { font-size: 1rem; letter-spacing: .1em; gap: 8px; }
+  .brand img { width: 18px; }
+  .menu-btn { padding: 7px 10px; }
+  .lang-switch { padding: 7px 8px; letter-spacing: .08em; }
 }
 
 /* Knöpfe */

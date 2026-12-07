@@ -8,6 +8,10 @@
   <url><loc>https://dreamkeepers.de/neuigkeiten.html</loc></url>
   <url><loc>https://dreamkeepers.de/portal.html</loc></url>
   <url><loc>https://dreamkeepers.de/rangliste.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/beta.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/figuren.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/index.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/neuigkeiten.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/ausruestung.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/belohnungen.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/beschwoerung.html</loc></url>
@@ -23,6 +27,9 @@
   <url><loc>https://dreamkeepers.de/wiki/spielmodi.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/waehrungen.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/welten.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/elemente.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/index.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/rollen.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/keeper/abyssal_kraken.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/keeper/ames.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/keeper/astral_sentinel.html</loc></url>
@@ -57,4 +64,38 @@
   <url><loc>https://dreamkeepers.de/wiki/keeper/tide_serpent.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/keeper/verdant_stag.html</loc></url>
   <url><loc>https://dreamkeepers.de/wiki/keeper/world_tree_warden.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/abyssal_kraken.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/ames.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/astral_sentinel.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/bramble_lynx.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/celestial_dragon.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/cinder_badger.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/cinder_sprite.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/comet_fox.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/coral_warden.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/crystal_golem.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/eclipse_empress.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/ember_fox.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/ember_phoenix.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/flicker_pup.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/forest_spirit.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/igo.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/index.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/leviathan_queen.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/lunar_owl.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/magma_titan.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/moon_hare.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/nightling.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/nova_falcon.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/pearl_otter.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/ripple_minnow.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/shade_panther.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/sprout_cub.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/star_carapace.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/star_wolf.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/stardust_moth.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/thorn_viper.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/tide_serpent.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/verdant_stag.html</loc></url>
+  <url><loc>https://dreamkeepers.de/en/wiki/keeper/world_tree_warden.html</loc></url>
 </urlset>

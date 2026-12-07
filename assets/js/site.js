@@ -29,9 +29,14 @@
     else a.addEventListener("click", function (ev) { ev.preventDefault(); });
   });
 
-  // Figuren
+  // Figuren. Englische Seiten (en/, <html lang="en">, seit 2026-12-07): englische Wörter, Bilder eine Ebene höher.
+  var EN = document.documentElement.lang === "en", ROOT = EN ? "../" : "";
   var EL = ["Glut", "Flut", "Blüte", "Mond", "Astral"], ELF = ["ember", "tide", "bloom", "lunar", "astral"];
   var RAR = ["Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mythisch", "Exklusiv"];
+  if (EN) {
+    EL = ["Ember", "Tide", "Bloom", "Lunar", "Astral"];
+    RAR = ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Exclusive"];
+  }
   var data = window.DK_FIGUREN || [];
   var dlg = document.getElementById("figur");
 
@@ -41,9 +46,9 @@
     b.className = "card frame el-" + f.el;
     b.setAttribute("aria-label", f.name + ", " + EL[f.el] + ", " + RAR[f.rar]);
     b.innerHTML =
-      '<div class="pic"><img loading="lazy" width="320" height="320" alt="" src="assets/img/figuren/' + f.id + '.jpg">' +
-      '<img class="crystal" alt="" src="assets/img/kristall-' + ELF[f.el] + '.png">' +
-      (f.bild ? "" : '<span class="soon">Bild folgt</span>') + "</div>" +
+      '<div class="pic"><img loading="lazy" width="320" height="320" alt="" src="' + ROOT + 'assets/img/figuren/' + f.id + '.jpg">' +
+      '<img class="crystal" alt="" src="' + ROOT + 'assets/img/kristall-' + ELF[f.el] + '.png">' +
+      (f.bild ? "" : '<span class="soon">' + (EN ? "Picture soon" : "Bild folgt") + "</span>") + "</div>" +
       "<h3></h3>" +
       '<div class="meta"><span></span><span class="rar rar-' + f.rar + '">' + RAR[f.rar] + "</span></div>";
     b.querySelector("h3").textContent = f.name;
@@ -55,9 +60,9 @@
   function show(f) {
     if (!dlg || !dlg.showModal) return;
     dlg.className = "figure el-" + f.el;
-    dlg.querySelector("img").src = "assets/img/figuren/" + f.id + ".jpg";
+    dlg.querySelector("img").src = ROOT + "assets/img/figuren/" + f.id + ".jpg";
     dlg.querySelector("h2").textContent = f.name;
-    dlg.querySelector(".flavor").textContent = "„" + f.flavor + "“";
+    dlg.querySelector(".flavor").textContent = EN ? "“" + f.flavor + "”" : "„" + f.flavor + "“";
     dlg.querySelector("[data-el]").textContent = EL[f.el];
     dlg.querySelector("[data-role]").textContent = f.role;
     var r = dlg.querySelector("[data-rar]"); r.textContent = RAR[f.rar]; r.className = "rar rar-" + f.rar;
@@ -83,14 +88,14 @@
   if (grid) {
     var state = { el: -1, rar: -1 };
     var countEl = document.querySelector(".count");
-    var order = data.slice().sort(function (a, b) { return b.rar - a.rar || a.el - b.el || a.name.localeCompare(b.name, "de"); });
+    var order = data.slice().sort(function (a, b) { return b.rar - a.rar || a.el - b.el || a.name.localeCompare(b.name, EN ? "en" : "de"); });
     function render() {
       grid.innerHTML = "";
       var n = 0;
       order.forEach(function (f) {
         if ((state.el < 0 || f.el === state.el) && (state.rar < 0 || f.rar === state.rar)) { grid.appendChild(card(f)); n++; }
       });
-      if (countEl) countEl.textContent = n + (n === 1 ? " Figur" : " Figuren");
+      if (countEl) countEl.textContent = n + (EN ? (n === 1 ? " keeper" : " keepers") : (n === 1 ? " Figur" : " Figuren"));
       grid.dispatchEvent(new Event("dk-render"));
     }
     document.querySelectorAll(".chip[data-el]").forEach(function (c) {

@@ -9,6 +9,7 @@
   var search = document.getElementById("suche");
   var selects = { el: document.getElementById("f-el"), role: document.getElementById("f-rolle"), rar: document.getElementById("f-rar") };
   var count = document.querySelector(".count");
+  var EN = document.documentElement.lang === "en";   // englische Keeper-Tabelle unter en/wiki/keeper/ (2026-12-07)
 
   function filter() {
     var text = search ? search.value.trim().toLowerCase() : "";
@@ -22,7 +23,8 @@
       r.hidden = !ok;
       if (ok) shown++;
     });
-    if (count) count.textContent = shown === 0 ? "Kein Keeper passt zu dieser Auswahl." : shown + " Keeper";
+    if (count) count.textContent = EN ? (shown === 0 ? "No keeper matches this selection." : shown + (shown === 1 ? " keeper" : " keepers"))
+      : (shown === 0 ? "Kein Keeper passt zu dieser Auswahl." : shown + " Keeper");
   }
   if (search) search.addEventListener("input", filter);
   Object.keys(selects).forEach(function (key) { if (selects[key]) selects[key].addEventListener("change", filter); });
