@@ -1,13 +1,13 @@
 {
- "version": 28,
+ "version": 29,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 27,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v28/DreamKeepers-Beta-Update-v27-auf-v28.zip",
- "updateBytes": 26996445,
- "updateSha256": "d3c34c77801d42b9cf859dfdc567c3cb90aac6e40f656c48ba7d91222525b8ad",
- "notesDe": "Neu: Geliehene Hüter kämpfen mit der vollen Bindung deines Freundes (bis Stufe 10). Bei „Dieses Gerät“ bleibt der Cloud-Spielstand als Sicherung auf dem PC.",
- "notesEn": "New: borrowed keepers fight with your friend's full bond (up to level 10). Picking “This device” keeps the cloud save as a backup on your PC.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v28/DreamKeepers-Beta.zip",
- "fullBytes": 616222668,
- "fullSha256": "b1617e7fbef2ae33f42d08e3fdcb62902605942bb3f419c403662e14fdd0aced"
+ "updateFrom": 28,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v29/DreamKeepers-Beta-Update-v28-auf-v29.zip",
+ "updateBytes": 27000229,
+ "updateSha256": "8456441bc0bdf791867223321db747622fcbf7de8fff7d86aa220c7337e42819",
+ "notesDe": "Neu: Leiht ein Freund einen deiner Hüter aus, bekommst du 100 Gold (bis zu 5× am Tag) – abholen im Freunde-Fenster.",
+ "notesEn": "New: when a friend borrows one of your keepers, you get 100 gold (up to 5× a day) – collect it in the friends window.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261207-v29/DreamKeepers-Beta.zip",
+ "fullBytes": 616224257,
+ "fullSha256": "bd19ce0520dd14af03040cb8fabe7e18eed659b08bfaa4c996132d7b7155027c"
 }
