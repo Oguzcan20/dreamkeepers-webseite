@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T04:32:22+01:00</updated>
+  <updated>2026-12-07T10:50:39+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 24: Freundes-Hilfe: Hüter von Freunden mitnehmen</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v24</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v24"/>
+    <published>2026-12-07T10:50:39+01:00</published>
+    <updated>2026-12-07T10:50:39+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v24-freund-mitnehmen.jpg" alt="Freund mitnehmen: das Team einer Freundin mit Ames, Sternenwolf, Igo und Dornenviper, die Stufe auf die eigene Hüter-Grenze gesenkt" width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Neu: Freundes-Hilfe. In der Teamwahl vor einem Kampf der Kampagne und des Traumturms steht der Knopf „Freund mitnehmen“. Du wählst einen Freund, dann einen Hüter aus seinem Team, und ob er einen deiner Hüter vertritt oder auf den freien Platz kommt.&lt;/li&gt;&lt;li&gt;Jeder Hüter aus dem Team eines Freundes kann mitkommen, auch Igo und Ames. Pro Kampf kommt ein Hüter mit, und jeden Hüter eines Freundes kannst du alle 8 Stunden einmal mitnehmen. Das zählt beim Kampfstart, auch wenn du verlierst oder abbrichst.&lt;/li&gt;&lt;li&gt;Der Hüter kämpft mit den Werten deines Freundes, aber höchstens auf deiner Hüter-Grenze (Kontostufe + 2) und mit Ausrüstung höchstens so stark wie die Beute deiner Kampagnen-Stufe. Er bekommt keine Erfahrung und kommt nicht in deine Sammlung; dein Freund behält ihn.&lt;/li&gt;&lt;li&gt;Die Freundes-Hilfe braucht ein angemeldetes Konto und eine Internetverbindung. Auch dein Freund braucht Version 24, sonst hat er noch kein Team zum Mitnehmen.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 23: Kampf, Zahlen, Belohnungen und Spielstände ändern sich nicht.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 23 hat, lädt im Spiel nur die geänderten Dateien (218 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt die Freundes-Hilfe unter „Konto &amp;amp; Online“. Die Datenschutzerklärung nennt, was dafür gespeichert wird.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 23: Server-Konto gegen Cheats und eine neue Dornenviper</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v23</id>
