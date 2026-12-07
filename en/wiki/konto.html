@@ -61,7 +61,8 @@
           <li>3 to 16 characters, only letters and numbers, no spaces. At least one letter is required.</li>
           <li>At most 3 identical characters in a row.</li>
           <li>Every name exists only once. Insulting, racist and offensive names are rejected.</li>
-          <li>The number 88 is not allowed, not even with letters between the digits. Also blocked are names like Admin, Moderator, Support or DreamKeepers and the names of characters of the game such as Igo and Ames.</li>
+          <li>The number 88 is not allowed, not even with letters between the digits. Also blocked are names like Admin, Moderator, Support or DreamKeepers and the character names Igo and Ames – as the whole name, also with digits at the end: “Admin7” is not allowed, “IgoFan” is.</li>
+          <li>When names are compared, upper and lower case do not count, and the German umlauts count as their spellings with two letters (ae, oe, ue, ss). After a change your old name is free for others again.</li>
           <li>The first name and the first change are free. Every further change costs 500&nbsp;Gems.</li>
           <li>Your name appears on the leaderboards of the Rift and the <a href="spielmodi.html#traumtiefe">Dream Depth</a>, where other players can see it.</li>
         </ul>
@@ -71,7 +72,10 @@
         <ul>
           <li>Your progress is saved to your account. If you sign in on another device, you carry on playing there.</li>
           <li>The game uploads your progress about 15&nbsp;seconds after saving, and once more when you quit.</li>
-          <li>If the device and the account hold different progress, the game asks at the next start which one you want to keep. The other one stays on the device as a backup.</li>
+          <li>If both the device and your account have moved on since the last sync, the game asks at the next start which progress you want to keep. If only one side has moved on, it takes the newer progress without asking.</li>
+          <li>If the game takes the progress from your account, the device's previous progress stays on the device as a backup file. If you choose “This device”, it replaces the progress in your account. No copy of the account's progress is kept then – even though the window in the game says otherwise in version 27.</li>
+          <li>If you play on two devices at the same time, the server only takes the progress of the device that uploads first. The other one uploads nothing more until its next start; then the game asks. Without a connection the game tries the upload again later.</li>
+          <li>If you sign in on a device with a different account, the game replaces the progress on the device with that account's progress or, if it has none yet, with a new game. The old progress stays on the device as a file.</li>
         </ul>
       </div>
       <div class="frame box" id="server-konto">
@@ -86,6 +90,7 @@
         </ul>
         <ul>
           <li>If the answer takes a moment, the game shows “Asking the server …”. A second press during that time does not count.</li>
+          <li>If you leave the screen while the game waits for the answer, the summon, forge, exchange or refill still happens as soon as the server agrees. The result is then in your progress; only the display is skipped.</li>
           <li>Without an internet connection this does not work. The game then shows “Only possible online – please check your connection.” and takes nothing.</li>
           <li>These still work without the server: a summon with a Summon Seal and every exchange that costs only Forest Essence.</li>
           <li>While you are online, the game also sends your save to the server in the background every 10&nbsp;minutes.</li>
@@ -99,6 +104,8 @@
           <li>Every code works exactly once per account.</li>
           <li>In the same field you also enter a friend's friend code, see <a href="#einladen">Inviting friends</a>.</li>
           <li>A code can have a time window: before it starts it is not valid yet, after it ends it has expired.</li>
+          <li>Upper and lower case, spaces and dashes do not count when you type it.</li>
+          <li>After too many wrong codes you have to wait a while. The game tells you how many minutes.</li>
           <li>The wiki lists no codes.</li>
         </ul>
       </div>
@@ -117,8 +124,11 @@
           <tbody><tr><th scope="row">1</th><td>600&nbsp;Gems + 10,000&nbsp;Gold + 80&nbsp;Astral Shards + 2&nbsp;Forest Essence</td></tr><tr><th scope="row">2</th><td>480&nbsp;Gems + 8,000&nbsp;Gold + 65&nbsp;Astral Shards + 1&nbsp;Forest Essence</td></tr><tr><th scope="row">3</th><td>400&nbsp;Gems + 6,500&nbsp;Gold + 55&nbsp;Astral Shards + 1&nbsp;Forest Essence</td></tr><tr><th scope="row">4–9</th><td>300&nbsp;Gems + 5,000&nbsp;Gold + 45&nbsp;Astral Shards + 1&nbsp;Forest Essence</td></tr><tr><th scope="row">10–19</th><td>200&nbsp;Gems + 3,500&nbsp;Gold + 35&nbsp;Astral Shards</td></tr><tr><th scope="row">20–29</th><td>140&nbsp;Gems + 2,500&nbsp;Gold + 25&nbsp;Astral Shards</td></tr><tr><th scope="row">30–39</th><td>100&nbsp;Gems + 1,800&nbsp;Gold + 18&nbsp;Astral Shards</td></tr><tr><th scope="row">40–50</th><td>60&nbsp;Gems + 1,200&nbsp;Gold + 12&nbsp;Astral Shards</td></tr></tbody></table></div>
         <ul>
           <li>The reward arrives by itself after the weekly reset: the game checks as soon as you open the main screen or the Rift leaderboard while signed in, and pays once per week.</li>
+          <li>Only the last finished week is paid: if you open neither of the two while signed in during the following week, the prize is lost.</li>
+          <li>In the game the leaderboard shows the best 10 and your own place. The game keeps tries made without a connection (at most 30) and sends them later; they count for the week in which they arrive.</li>
           <li>The top three of a season may each name a new keeper of the next season: place&nbsp;1 a Legendary one, place&nbsp;2 an Epic one, place&nbsp;3 a Rare one.</li>
           <li>A keeper name has 3 to 14 letters. Every suggestion is checked by hand before it goes into the game.</li>
+          <li>In the Rift leaderboard your suggestion shows “waiting for review”, “approved” or “rejected – you may suggest another”. After a rejection you suggest a new name there.</li>
         </ul>
         <p class="muted small">How the Rift works is described under <a href="spielmodi.html#riss">Game modes</a>, its weekly tiers under <a href="belohnungen.html#modi-riss">Rewards</a>.</p>
       </div>
@@ -126,12 +136,16 @@
         <h2>Friends</h2>
         <ul>
           <li>“Friends” on the main screen opens your friend list. It only exists when you are signed in. The window has four tabs: “Friends”, “Requests”, “Add” and “Invite”.</li>
-          <li>Under “Add” you find other players by their player name or their friend code. Your own code is shown there too: 8 characters, displayed as XXXX-XXXX.</li>
+          <li>Under “Add” you find other players by their exact player name (upper or lower case does not matter) or their friend code. Your own code is shown there too: 8 characters, displayed as XXXX-XXXX.</li>
           <li>You can have up to 50 friends. The other player has to accept a request. If you both sent each other a request, you are friends right away.</li>
+          <li>You can have at most 50 requests of your own open, and every player receives at most 50 open requests. You can block up to 100 players.</li>
+          <li>Under “Requests” you accept a request with “Accept” or turn it down with “Decline”. You take back your own requests there with “Withdraw”.</li>
           <li>You can send each friend one Dream Spark a day. They get 50&nbsp;Gold for it.</li>
           <li>You collect the Dream Sparks you were given with “Claim”: at most 20 a day, so up to 1,000&nbsp;Gold. Whatever is left waits for up to 7&nbsp;days, at most 50 Dream Sparks.</li>
           <li>A day counts by world time (UTC). In Germany it starts at 1:00, or 2:00 in summer time.</li>
-          <li>A friend's profile shows name, level, title, team, best Dream Depth and best Rift damage. Your friends see the same about you. There is no chat and there are no messages.</li>
+          <li>A friend's profile shows name, level, title, team, best Dream Depth and best Rift damage, and since when you have been friends. Your friends see the same about you. There is no chat and there are no messages.</li>
+          <li>“Remove” in the profile ends the friendship, for both of you. “Remove” and “Block” ask once more there (“Really remove?”): tap a second time within 3&nbsp;seconds.</li>
+          <li>The number on the “Friends” button adds up new requests, Dream Sparks you can still collect today and waiting invite rewards. From 10 on it shows “9+”.</li>
           <li>For every friend the list shows “active today”, “active this week” (in the last 7&nbsp;days) or “away for a while”. With the tick “Show friends when I was last active” under “Add” you decide whether your friends see this about you.</li>
           <li>If you block a player, they are no longer your friend; open requests and waiting Dream Sparks from them disappear. New requests from them no longer reach you. Under “Requests” you lift the block again with “Unblock”.</li>
           <li>On the weekly leaderboard of the Rift and the leaderboard of the <a href="spielmodi.html#traumtiefe">Dream Depth</a>, “Friends only” shows only you and your friends.</li>
@@ -156,17 +170,21 @@
       <div class="frame box" id="freund-mitnehmen">
         <h2>Bring a friend</h2>
         <ul>
-          <li>In the team choice before a battle of the <a href="spielmodi.html#kampagne">campaign</a> and the <a href="spielmodi.html#traumturm">Dream Tower</a> there is the button “Bring a friend” when you are signed in and online. No other mode has it.</li>
+          <li>In the team choice before a battle of the <a href="spielmodi.html#kampagne">campaign</a> and the <a href="spielmodi.html#traumturm">Dream Tower</a> there is the button “Bring a friend”. No other mode has it.</li>
+          <li>When the battle starts, the game asks the server. Without a connection the battle with a loan does not start (“No connection – no loan right now.”); give the loan back to fight without it.</li>
           <li>You pick a friend and see their team, each keeper on its own with level, stars and power. You can bring any keeper from that team, Igo and Ames too. This only works between friends: you must both have each other as a friend.</li>
-          <li>Then you choose whom it replaces – or the free place. Your keeper sits out this battle only.</li>
+          <li>Then you choose whom it replaces – or the free place. Your keeper sits out this battle only and gets no experience and no bond points for it.</li>
+          <li>Where a battle requires at least 2 keepers (a boss of the campaign, the Dream Tower), only your own team counts. The game does not count the borrowed keeper for this.</li>
           <li>Once a loan is chosen, the button reads “Change loan”. Tap the loan to give it back.</li>
           <li>At most one borrowed keeper per battle. You can bring each keeper of a friend once every 8&nbsp;hours. It counts at the start of the battle, so also when you lose or flee. Until then its button shows the wait, for example “again in 2 h 5 min”.</li>
           <li>The wait applies to you only. Other players can bring the same keeper during that time.</li>
-          <li>The keeper fights just as your friend has it: with level, stars, skill level, bond and the gear it wears – even if it is stronger than your own keepers.</li>
+          <li>Your friend gets nothing for lending and is not told about it. Keepers your game version does not know yet are not shown.</li>
+          <li>The keeper fights just as your friend has it: with level, stars, skill level and the gear it wears – even if it is stronger than your own keepers.</li>
+          <li>In version 27, however, its <a href="fortschritt.html#bindung">bond</a> counts as bond level 1 at most (1&nbsp;% more health and attack), even if it is higher with your friend.</li>
           <li>Wins with a borrowed keeper count for the weekly mission “Win 5 fights with a friend's keeper” and the achievement “Fight with friends”, see <a href="belohnungen.html#missionen">Rewards</a>.</li>
           <li>The Twin Bond of Igo and Ames also applies when one of the two is borrowed.</li>
           <li>The borrowed keeper gets no experience, never joins your collection and is not saved. Your friend keeps it.</li>
-          <li>So your friends can bring your keepers, the game sends a copy of your team when you open the friend list or “Bring a friend”.</li>
+          <li>So your friends can bring your keepers, the game sends a copy of your team whenever it loads your friend list: when you open the main screen (at most every 5&nbsp;minutes), when you open the friend list or “Bring a friend” and the list is not loaded yet, and after you sent a request, a Dream Spark or a change to a friendship in the friend list. Your friends borrow your keepers as they were at that last load.</li>
           <li>A friend with an older game version has no team to bring yet.</li>
         </ul>
       </div>
@@ -176,7 +194,8 @@
           <li>Sometimes the DreamKeepers team sends you a gift, for example to make up for a bug. It can hold gold, gems, astral shards, forest essence, summon seals and energy, and keepers too, each with level, stars and skill level.</li>
           <li>The game collects gifts when you open the main screen while signed in and online, at most every 2&nbsp;minutes. Until then they wait on the server.</li>
           <li>Then the window “Gift received” shows what came and the team's message. By then everything is already in your save; “Thanks!” closes the window.</li>
-          <li>A new keeper joins your team if there is room.</li>
+          <li>A keeper you did not have yet joins your team if there is room. Otherwise it only joins your collection.</li>
+          <li>Energy from a gift is added even beyond the maximum.</li>
           <li>When the team corrects a mistake, it can also take something off, down to 0 at most. The window then shows it under “Taken off”.</li>
           <li>Every gift arrives exactly once, even if the connection drops while it is being collected.</li>
           <li>If a gift holds a keeper your game version does not know yet, that gift waits on the server, and the gifts after it wait too. They come as soon as you have a game version that knows this keeper.</li>
