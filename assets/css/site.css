@@ -184,7 +184,7 @@ dialog.figure::backdrop { background: rgba(4, 3, 10, .72); backdrop-filter: blur
 @media (max-width: 640px) { .figure .in { grid-template-columns: 1fr; } .figure .in img { max-height: 46vh; } }
 
 /* Band mit Wolken */
-.band { position: relative; overflow: hidden; border-radius: 20px; padding: 56px 40px; text-align: center; border: 1px solid var(--line); background: url("../img/wolken.jpg") center/cover; }
+.band { position: relative; overflow: hidden; border-radius: 20px; padding: 56px 40px; text-align: center; border: 1px solid var(--line); background: url("../img/spiel/band.jpg") center/cover; }
 .band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 40, .55), rgba(7, 6, 13, .82)); }
 .band > * { position: relative; }
 .band p { max-width: 640px; margin-inline: auto; color: #e6ddf5; }
@@ -347,6 +347,16 @@ blockquote.flavor { font-style: italic; color: #d9d0ea; border-left: 2px solid v
 .news li { margin: .45em 0; }
 .news-pic { margin: 0 0 1.1em; }
 .news-pic img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #05040a; border-radius: 12px; border: 1px solid var(--line); }
+/* Claude 2026-12-07 (User: "alle bilder ... mit ingame bilder"): pictures from the game on the home page */
+.mode .shot { position: relative; z-index: 1; display: block; width: calc(100% + 48px); max-width: none; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin: -26px -24px 18px; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; border-bottom: 1px solid var(--line); background: #05040a; }
+.shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.shots figure { margin: 0; }
+.shots a { display: block; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #05040a; }
+.shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .35s; }
+.shots a:hover img, .shots a:focus-visible img { transform: scale(1.04); }
+.shots figcaption { color: var(--muted); font-size: .92rem; margin-top: 9px; text-align: center; }
+@media (max-width: 900px) { .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .shots { grid-template-columns: 1fr; } }
 .news-more { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 0; }
 .news-feed { margin-top: 34px; scroll-margin-top: 88px; }
 .news-feed p:last-child { margin-bottom: 0; }

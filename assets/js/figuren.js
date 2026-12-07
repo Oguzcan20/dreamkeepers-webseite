@@ -16,7 +16,7 @@ window.DK_FIGUREN = [
 "role": "Heiler",
 "rar": 2,
 "flavor": "Folgt Reisenden, die unter freiem Himmel einschlafen.",
-"bild": false
+"bild": true
 },
 {
 "id": "forest_spirit",
@@ -25,7 +25,7 @@ window.DK_FIGUREN = [
 "role": "Unterstützer",
 "rar": 1,
 "flavor": "Gewachsen aus dem Traum eines vergessenen Gartens.",
-"bild": false
+"bild": true
 },
 {
 "id": "crystal_golem",
@@ -115,7 +115,7 @@ window.DK_FIGUREN = [
 "role": "Schaden",
 "rar": 0,
 "flavor": "Geschlüpft aus dem letzten Funken eines Traums, der fast erloschen wäre.",
-"bild": false
+"bild": true
 },
 {
 "id": "ripple_minnow",
@@ -142,7 +142,7 @@ window.DK_FIGUREN = [
 "role": "Kontrolle",
 "rar": 0,
 "flavor": "Ein Fetzen Nacht, der abbrach, bevor der Traum fertig war.",
-"bild": false
+"bild": true
 },
 {
 "id": "stardust_moth",
@@ -205,7 +205,7 @@ window.DK_FIGUREN = [
 "role": "Kontrolle",
 "rar": 2,
 "flavor": "Nistet auf der Spitze eines Bergs, der nur an der Spitze eines Traums existiert.",
-"bild": false
+"bild": true
 },
 {
 "id": "magma_titan",
@@ -214,7 +214,7 @@ window.DK_FIGUREN = [
 "role": "Tank",
 "rar": 3,
 "flavor": "Steht dort, wo ein berggroßer Traum langsam fertig schmolz.",
-"bild": false
+"bild": true
 },
 {
 "id": "verdant_stag",
@@ -241,7 +241,7 @@ window.DK_FIGUREN = [
 "role": "Tank",
 "rar": 4,
 "flavor": "Beherrscht jede Strömung im Traumozean, und jede Strömung weiß es.",
-"bild": false
+"bild": true
 },
 {
 "id": "world_tree_warden",
