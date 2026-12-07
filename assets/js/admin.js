@@ -979,13 +979,23 @@
     if (!r.ok) { say(gmsg, errText(r), true); return; }
     list.appendChild(el("h4", "", "Geschenke an diesen Spieler (" + r.gifts.length + ")"));
     if (r.collected) list.appendChild(el("p", "muted hub-small", "Zuletzt vom Spiel abgeholt: " + timeText(r.collected)));
+    // Claude 2026-12-07 (User „A: ja, einbauen“): ein Geschenk mit einem Hüter, den das Spiel des Spielers nicht kennt,
+    // wartet (ClaimGift merkt es sich beim Abholen) – und alle danach mit.
+    if (r.wait && r.wait.n) {
+      var wk = (r.wait.k || []).map(keeperName);
+      list.appendChild(el("p", "admin-waitnote", "Nr. " + r.wait.n + " wartet auf eine neuere Spielversion: Das Spiel des Spielers kennt "
+        + (wk.length ? wk.join(", ") : "einen Hüter darin") + " noch nicht" + (r.wait.at ? " (bemerkt " + timeText(r.wait.at) + ")" : "")
+        + ". Es kommt, sobald sein Spiel " + (wk.length > 1 ? "diese Hüter" : "diesen Hüter") + " kennt. Spätere Geschenke warten mit. "
+        + "Ziehst du Nr. " + r.wait.n + " zurück, kommen die späteren beim nächsten Abholen."));
+    }
     if (!r.gifts.length) { list.appendChild(el("p", "muted", "Noch keine.")); return; }
     var ul = el("ul", "admin-list");
     r.gifts.forEach(function (g) {
       var li = el("li");
       li.appendChild(el("span", "", "Nr. " + g.n + " · " + timeText(g.at) + " · " + giftLine(g)));
       if (g.note) li.appendChild(el("span", "muted", "„" + g.note + "“"));
-      li.appendChild(el("span", "admin-tag", g.open ? "wartet" : "abgeholt"));
+      var waitText = g.wait === 1 ? "wartet auf neue Spielversion" : g.wait === 2 && r.wait ? "wartet hinter Nr. " + r.wait.n : "";
+      li.appendChild(el("span", waitText ? "admin-tag admin-tag-wait" : "admin-tag", g.open ? (waitText || "wartet") : "abgeholt"));
       if (g.open) {
         var right = el("span", "admin-right");
         right.appendChild(sureButton("Zurückziehen", "hub-linkbtn", async function () {

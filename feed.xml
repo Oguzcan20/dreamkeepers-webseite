@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-07T16:23:05+01:00</updated>
+  <updated>2026-12-07T17:42:55+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 27: Geschenke gehen nicht mehr verloren</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v27</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v27"/>
+    <published>2026-12-07T17:42:55+01:00</published>
+    <updated>2026-12-07T17:42:55+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v27-geschenke-warten.jpg" alt="Das Fenster „Geschenk erhalten“ vom DreamKeepers-Team: 2.000 Gold, 100 Edelsteine, ein Beschwörungssiegel und 30 Energie, darunter die Zeile „2 weitere Geschenke warten auf die neueste Spielversion.“ und der Knopf „Danke!“" width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ist in einem Geschenk ein Keeper, den deine Spielversion noch nicht kennt, wartet das Geschenk auf dem Server, bis du eine Spielversion hast, die ihn kennt. Vorher konnte so ein Keeper verloren gehen.&lt;/li&gt;&lt;li&gt;Die Geschenke danach warten mit, so kommt alles in der richtigen Reihenfolge an.&lt;/li&gt;&lt;li&gt;Kommt ein Geschenk an, während andere noch warten, zeigt das Fenster „Geschenk erhalten“, wie viele es sind.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 26.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 26 hat, lädt im Spiel nur die geänderten Dateien (27 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt das unter „Konto &amp;amp; Online“.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 26: Geschenke vom DreamKeepers-Team</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v26</id>
