@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat rules – Dream Wiki</title>
+<meta name="description" content="How DreamKeepers calculates a battle: attack bar, damage formula, targets, shields, stuns, skills by role and the rules of the bosses.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Combat rules – Dream Wiki">
+<meta property="og:description" content="How DreamKeepers calculates a battle: attack bar, damage formula, targets, shields, stuns, skills by role and the rules of the bosses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/en/wiki/kampf.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<link rel="canonical" href="https://dreamkeepers.de/en/wiki/kampf.html">
+<link rel="alternate" hreflang="de" href="https://dreamkeepers.de/wiki/kampf.html">
+<link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/wiki/kampf.html">
+<link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/wiki/kampf.html">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../../en/index.html"><img src="../../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="../../en/index.html">Game</a>
+    <a href="../../en/figuren.html">Keepers</a>
+    <a href="../../en/wiki/index.html" aria-current="page">Wiki</a>
+    <a href="../../en/neuigkeiten.html">News</a>
+    <a href="../../forum.html" hreflang="de">Forum</a>
+    <a href="../../rangliste.html" hreflang="de">Leaderboard</a>
+    <a href="../../en/beta.html">Beta</a>
+    <a href="../../portal.html" hreflang="de">Portal</a>
+  </nav>
+  <a class="lang-switch" href="../../wiki/kampf.html" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>How <span class="gold">combat</span> works</h1>
+    <p>All the rules and formulas that decide how a battle runs – with the numbers from the game.</p>
+  </div>
+  <nav class="wiki-nav wrap" aria-label="Wiki sections"><a href="index.html">Overview</a><a href="keeper/index.html">Keepers</a><a href="elemente.html">Elements</a><a href="rollen.html">Roles &amp; rarities</a><a href="kampf.html" aria-current="page">Combat</a><a href="effekte.html">Effects</a><a href="gegner.html">Foes</a><a href="modus-gegner.html">Mode foes</a><a href="welten.html">Worlds</a><a href="spielmodi.html">Game modes</a><a href="fortschritt.html">Progress</a><a href="ausruestung.html">Gear</a><a href="beschwoerung.html">Summoning</a><a href="belohnungen.html">Rewards</a><a href="waehrungen.html">Currencies</a><a href="konto.html">Account</a></nav>
+  <section style="padding-top:10px">
+    <div class="wrap wiki-col">
+      <p class="tags" style="justify-content:center"><a class="tag" href="#ablauf">Battle flow</a><a class="tag" href="#schaden">Damage of a hit</a><a class="tag" href="#ziele">Who attacks whom</a><a class="tag" href="#faehigkeiten">What skills do</a><a class="tag" href="#schilde">Shields and stuns</a><a class="tag" href="#passiv">Passive skills</a><a class="tag" href="#bosse">Campaign bosses</a><a class="tag" href="#phasen">Bosses with phases</a><a class="tag" href="#bedienung">Speed, auto battle and fleeing</a></p>
+      <div class="frame box" id="ablauf">
+        <h2>Battle flow</h2>
+        <ul>
+          <li>A team has up to 4 keepers. In the Campaign it faces one foe on every stage; on boss stages 2 foes come first as a vanguard, then the boss. All foes are listed under <a href="gegner.html">Foes</a>.</li>
+          <li>Every fighter fills an attack bar. Each second, speed&nbsp;÷&nbsp;100 is added: with speed&nbsp;100 a fighter attacks once per second, with speed&nbsp;50 every two seconds.</li>
+          <li>The game calculates in steps of 0.1&nbsp;seconds. In each step at most one fighter attacks: the one with the fullest bar, or on a tie the faster one. The others keep their full bar and get their turn in the next steps.</li>
+          <li>Each of a fighter's own basic attacks charges its ultimate by 1. How many hits it needs is shown on each keeper's page.</li>
+          <li>The active skill is ready again after its cooldown. Haste shortens the cooldown, by at most 50% in total. <a href="ausruestung.html#bonus">Gear</a> gives at most 35% haste. More is only possible in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> with the rule “Quick Blades”: it adds 15%.</li>
+          <li>Once a wave is defeated, the next one comes. HP is not restored in between.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="schaden">
+        <h2>Damage of a hit</h2>
+        <p class="formel"><strong>Damage = (Attack × Element × Factor − Defense × 0.5) × Variance</strong></p>
+        <dl class="facts"><dt>Attack</dt><dd>The attacker's attack value, including every boost gained during the battle.</dd><dt>Element</dt><dd>×&nbsp;1.25 with an advantage, ×&nbsp;0.8 with a disadvantage, otherwise ×&nbsp;1. Who beats whom is shown under <a href="elemente.html">Elements</a>.</dd><dt>Factor</dt><dd>1 for the basic attack, otherwise the factor of the skill. It is shown on every keeper page under “In battle”.</dd><dt>Defense</dt><dd>50% of the target's defense is subtracted.</dd><dt>Variance</dt><dd>Every hit varies randomly between ×&nbsp;0.9 and ×&nbsp;1.1.</dd><dt>Minimum</dt><dd>A hit always deals at least 1 damage.</dd><dt>Critical</dt><dd>Critical hits only happen with crit chance from <a href="ausruestung.html">Gear</a>. A critical hit deals ×&nbsp;(1.5 + crit damage).</dd></dl>
+        <p>Example: <a href="keeper/ember_fox.html">Ember Fox</a> at level&nbsp;60 with 5&nbsp;stars has 140&nbsp;attack. Its ultimate (×&nbsp;2.2) hits Flarefang (30&nbsp;defense, element factor ×&nbsp;1): 140 × 1 × 2.2 − 30 × 0.5 = 293. With variance, that becomes 264 to 322&nbsp;damage.</p>
+        <p class="muted small">After that, these apply in this order: Armor Break, Shatter, Damage Reduction and shield. The first three are explained under <a href="effekte.html">Effects</a>.</p>
+      </div>
+      <div class="frame box" id="ziele">
+        <h2>Who attacks whom</h2>
+        <ul>
+          <li>Your keepers always attack the foremost living foe.</li>
+          <li>Foes attack tanks and guardians first. If the team has several, the one with the lowest share of HP is hit.</li>
+          <li>Once no tank and no guardian is left alive, the keeper with the lowest share of HP is hit.</li>
+          <li>The healing of an active skill goes to the ally with the lowest share of HP.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="faehigkeiten">
+        <h2>What skills do</h2>
+        <p>A skill's description tells how it looks. What it does is decided by the keeper's <a href="rollen.html">role</a>:</p>
+        <div class="table-wrap"><table class="data"><caption class="skip">Effect of the active skill and the ultimate by role</caption>
+          <thead><tr><th scope="col">Role</th><th scope="col">Active Skill</th><th scope="col">Ultimate</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="rollen.html#tank">Tank</a></th><td>Hit with Attack × Factor</td><td>Hit with Attack × Factor</td></tr><tr><th scope="row"><a href="rollen.html#damage">Damage</a></th><td>Hit with Attack × Factor</td><td>Hit with Attack × Factor</td></tr><tr><th scope="row"><a href="rollen.html#support">Support</a></th><td>Own attack × (1 + (Factor − 1) × 0.5), until the end of the battle</td><td>Attack of all living allies × (1 + (Factor − 1) × 0.5), until the end of the battle</td></tr><tr><th scope="row"><a href="rollen.html#healer">Healer</a></th><td>Heals the ally with the lowest share of HP by Attack × Factor × (1 + healing power)</td><td>Heals all living allies by Attack × Factor × (1 + healing power)</td></tr><tr><th scope="row"><a href="rollen.html#control">Control</a></th><td>Hit with Attack × Factor</td><td>Hit with Attack × Factor, plus a stun for 2&nbsp;seconds</td></tr><tr><th scope="row"><a href="rollen.html#guardian">Guardian</a></th><td>Hit with Attack × Factor, plus a stun for 1&nbsp;second</td><td>Shield charges for all living allies: 3 × Factor, rounded, at least 1</td></tr></tbody></table></div>
+        <ul>
+          <li>You find each keeper's factor on its page under “In battle”.</li>
+          <li>Skills can be upgraded: at level&nbsp;2 the factor counts ×&nbsp;1.15, and at level&nbsp;3 it counts ×&nbsp;1.3. The costs are listed under <a href="fortschritt.html#faehigkeiten">Progress</a>.</li>
+          <li>Boosts from Supports multiply. Two boosts of 25% each make +56% together.</li>
+          <li>Healing power comes from <a href="ausruestung.html">Gear</a>. Without it, only Attack × Factor counts.</li>
+          <li>On top of that, many skills apply <a href="effekte.html">effects</a> such as Burn or Armor Break.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="schilde">
+        <h2>Shields and stuns</h2>
+        <ul>
+          <li>A shield is made of charges. When a direct hit strikes a target with a shield, it deals only 40% of its damage and uses up one charge.</li>
+          <li>Damage from <a href="effekte.html">effects</a> (Burn, Poison) bypasses the shield and uses up no charge.</li>
+          <li>Shield charges do not add up: a new shield only counts if it has more charges than the old one.</li>
+          <li>A stunned fighter does not fill its attack bar. So a stun of 2&nbsp;seconds costs a foe with speed&nbsp;100 two attacks.</li>
+          <li>Stuns do not add up: a new one only counts if it lasts longer than what is left of the old one.</li>
+          <li>When a boss announces a big attack, a stun cancels it (see <a href="#phasen">Bosses with phases</a>).</li>
+        </ul>
+      </div>
+      <div class="frame box" id="passiv">
+        <h2>Passive skills</h2>
+        <ul>
+          <li>Most passive skills give a fixed bonus to single stats. It is already included in all values of the wiki; its size is shown on the keeper's page under “In battle”.</li>
+          <li><a href="keeper/ames.html">Ames</a>: attack rises the less HP is left – by up to 60%. At half HP it is 30%.</li>
+          <li><a href="keeper/igo.html">Igo</a> comes back once per battle with 30% HP instead of falling. Debuffs end when this happens.</li>
+          <li><strong>Twin Bond:</strong> When <a href="keeper/igo.html">Igo</a> and <a href="keeper/ames.html">Ames</a> are in the same team, both have ×&nbsp;1.75 attack and defense.</li>
+          <li>Lifesteal from <a href="ausruestung.html">Gear</a> heals the attacker by a share of the damage its hit deals.</li>
+        </ul>
+      </div>
+      <div class="frame box" id="bosse">
+        <h2>Campaign bosses</h2>
+        <p>The last stage of every world is a boss battle with three waves: 2 foes as a vanguard, then the boss. The vanguard are the foes of the third and fourth stage of the same world, with 30% of their HP and 40% of their attack.</p>
+        <p>Like a keeper, every boss charges an ultimate. When it is full, the boss uses it in place of its next basic attack. In beta version 22 it deals the same damage as a basic attack. It applies no effect of the boss's <a href="#effekt-regeln">effect rule</a>, and for rules like “every 3 attacks” only its basic attacks count.</p>
+        <p>On top of that, every boss has a rule of its own. It triggers once per battle:</p>
+        <div class="table-wrap"><table class="data"><caption class="skip">Rules of the bosses in the Campaign</caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Effect</th><th scope="col">Bosses of the worlds</th></tr></thead>
+          <tbody><tr><th scope="row">Self-heal</th><td>When the boss drops to 50% of its HP, it heals itself for 25% of its full HP.</td><td><a href="gegner.html#welt-1">1</a>, <a href="gegner.html#welt-7">7</a>, <a href="gegner.html#welt-11">11</a>, <a href="gegner.html#welt-17">17</a>, <a href="gegner.html#welt-21">21</a>, <a href="gegner.html#welt-27">27</a></td></tr><tr><th scope="row">Enrage</th><td>When the boss drops to 30% of its HP, its attack rises to ×&nbsp;1.5.</td><td><a href="gegner.html#welt-2">2</a>, <a href="gegner.html#welt-6">6</a>, <a href="gegner.html#welt-12">12</a>, <a href="gegner.html#welt-16">16</a>, <a href="gegner.html#welt-22">22</a>, <a href="gegner.html#welt-26">26</a></td></tr><tr><th scope="row">Shield</th><td>The boss starts the battle with 3&nbsp;shield charges.</td><td><a href="gegner.html#welt-3">3</a>, <a href="gegner.html#welt-4">4</a>, <a href="gegner.html#welt-13">13</a>, <a href="gegner.html#welt-14">14</a>, <a href="gegner.html#welt-23">23</a>, <a href="gegner.html#welt-24">24</a></td></tr><tr><th scope="row">Energy drain</th><td>When the boss drops to 50% of its HP, it sets the ultimate charge of all keepers to 0.</td><td><a href="gegner.html#welt-5">5</a>, <a href="gegner.html#welt-15">15</a>, <a href="gegner.html#welt-25">25</a></td></tr><tr><th scope="row">New shield</th><td>When the boss drops to 50% of its HP, it gains 3&nbsp;shield charges.</td><td><a href="gegner.html#welt-8">8</a>, <a href="gegner.html#welt-18">18</a>, <a href="gegner.html#welt-28">28</a></td></tr><tr><th scope="row">Phase shift</th><td>When the boss drops to 50% of its HP, its attack rises to ×&nbsp;1.35 and it gains 3&nbsp;shield charges.</td><td><a href="gegner.html#welt-9">9</a>, <a href="gegner.html#welt-19">19</a>, <a href="gegner.html#welt-29">29</a></td></tr><tr><th scope="row">Sovereign</th><td>When the boss drops to 40% of its HP, it heals itself for 20% of its full HP, its attack rises to ×&nbsp;1.5 and it gains 3&nbsp;shield charges.</td><td><a href="gegner.html#welt-10">10</a>, <a href="gegner.html#welt-20">20</a>, <a href="gegner.html#welt-30">30</a></td></tr></tbody></table></div>
+        <h3 id="effekt-regeln">Effect rules of the bosses</h3>
+        <p>From world 3 on, every boss of the Campaign also has an effect rule on its basic attack. It applies <a href="effekte.html">debuffs</a> to the keeper it hits, or buffs to the boss itself. A cleanse removes the debuffs again, a dispel takes the buffs away from the boss. Every form of a boss has its own rule.</p>
+        <p>In exchange for its rule, the boss has slightly less HP or attack. The values under <a href="gegner.html">Foes</a> are already adjusted. The rule only applies in the Campaign battle: in the other modes the same figure fights without it and with its full values.</p>
+        <div class="table-wrap"><table class="data wide"><caption class="skip">Effect rules of the bosses in the Campaign</caption>
+          <thead><tr><th scope="col">Boss</th><th scope="col">In-game rule</th><th scope="col">Trade-off</th></tr></thead>
+          <tbody><tr><th scope="row"><a href="gegner.html#welt-3">Crystal Sentinel</a><span class="sub">World&nbsp;3</span></th><td>Gives itself Damage Reduction every 3 attacks. (25% less damage from direct hits, for 5&nbsp;seconds)</td><td>14.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-4">Aetherion, the Fallen Star</a><span class="sub">World&nbsp;4</span></th><td>Sets Armor Break (double strength) every 2 attacks. (60% of defense does not count, for 5&nbsp;seconds)</td><td>3.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-5">Morvane, Dream Eater</a><span class="sub">World&nbsp;5</span></th><td>Sets Healing Reduction (double strength) every 3 attacks. (80% less healing received, for 4&nbsp;seconds)</td><td>2.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-6">Ignivar, Lord of Ash</a><span class="sub">World&nbsp;6</span></th><td>Every attack sets 1 Burn (a quarter of the strength). For this boss that is 5.4&nbsp;damage per second and stack, before the element factor.</td><td>4.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-7">Thalassor, Abyssal King</a><span class="sub">World&nbsp;7</span></th><td>Gives itself Regeneration (half strength) every 3 attacks. (6% of attack as healing, per second, for 4&nbsp;seconds)</td><td>6% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-8">Verdantor, Ancient Root</a><span class="sub">World&nbsp;8</span></th><td>Sets 1 Poison every 2 attacks. For this boss that is 14.1&nbsp;damage per second and stack, before the element factor.</td><td>3.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-9">Noctyra, Queen of Night</a><span class="sub">World&nbsp;9</span></th><td>Sets 1 Poison (half strength) and Healing Reduction every 2 attacks. For this boss that is 7.5&nbsp;damage per second and stack, before the element factor. (40% less healing received, for 4&nbsp;seconds)</td><td>4% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-10">Elyndor, The Dream Sovereign</a><span class="sub">World&nbsp;10</span></th><td>Gives itself Regeneration and Damage Reduction (a quarter of the strength each) every 5 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds) (6.25% less damage from direct hits, for 5&nbsp;seconds)</td><td>6% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-11">The Unraveling, Awakened</a><span class="sub">World&nbsp;11</span></th><td>Sets Armor Break and 1 Poison (half strength) every 3 attacks. (30% of defense does not count, for 5&nbsp;seconds) For this boss that is 10.4&nbsp;damage per second and stack, before the element factor.</td><td>2% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-12">Nightmare Warden, Reborn</a><span class="sub">World&nbsp;12</span></th><td>Gives itself Regeneration (a quarter of the strength) every 5 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds)</td><td>1.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-13">Crystal Sentinel, Unbroken</a><span class="sub">World&nbsp;13</span></th><td>Gives itself Damage Reduction (half strength) every 3 attacks. (12.5% less damage from direct hits, for 5&nbsp;seconds)</td><td>8.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-14">Aetherion, the Star Undying</a><span class="sub">World&nbsp;14</span></th><td>Sets Armor Break and 1 Burn (a quarter of the strength) every 2 attacks. (30% of defense does not count, for 5&nbsp;seconds) For this boss that is 13.8&nbsp;damage per second and stack, before the element factor.</td><td>2.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-15">Morvane, the Endless Hunger</a><span class="sub">World&nbsp;15</span></th><td>Sets Healing Reduction (half strength) every 2 attacks. (20% less healing received, for 4&nbsp;seconds)</td><td>2% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-16">Ignivar, Lord of the Deep Ash</a><span class="sub">World&nbsp;16</span></th><td>Sets 1 Burn (half strength) every 2 attacks. For this boss that is 32.6&nbsp;damage per second and stack, before the element factor.</td><td>3% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-17">Thalassor, the Endless Tide</a><span class="sub">World&nbsp;17</span></th><td>Gives itself Regeneration (a quarter of the strength) every 2 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds)</td><td>3% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-18">Verdantor, the Root Eternal</a><span class="sub">World&nbsp;18</span></th><td>Every attack sets 1 Poison (half strength). For this boss that is 16.3&nbsp;damage per second and stack, before the element factor.</td><td>2% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-19">Noctyra, the Endless Night</a><span class="sub">World&nbsp;19</span></th><td>Sets 1 Poison (half strength) and Healing Reduction (a quarter of the strength) every 2 attacks. For this boss that is 16.3&nbsp;damage per second and stack, before the element factor. (10% less healing received, for 4&nbsp;seconds)</td><td>1.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-20">Elyndor, the Last Sovereign</a><span class="sub">World&nbsp;20</span></th><td>Gives itself Regeneration (a quarter of the strength) every 4 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds)</td><td>2.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-21">The Unraveling, Eternal</a><span class="sub">World&nbsp;21</span></th><td>Sets Armor Break and 1 Poison every 3 attacks. (30% of defense does not count, for 5&nbsp;seconds) For this boss that is 36&nbsp;damage per second and stack, before the element factor.</td><td>3% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-22">Nightmare Warden, Undying</a><span class="sub">World&nbsp;22</span></th><td>Gives itself Damage Reduction (a quarter of the strength) every 3 attacks. (6.25% less damage from direct hits, for 5&nbsp;seconds)</td><td>4% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-23">Crystal Sentinel, Absolute</a><span class="sub">World&nbsp;23</span></th><td>Gives itself Damage Reduction (half strength) every 2 attacks. (12.5% less damage from direct hits, for 5&nbsp;seconds)</td><td>10.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-24">Aetherion, the Fallen Sun</a><span class="sub">World&nbsp;24</span></th><td>Sets Armor Break (double strength) and 1 Burn (half strength) every 2 attacks. (60% of defense does not count, for 5&nbsp;seconds) For this boss that is 39&nbsp;damage per second and stack, before the element factor.</td><td>2% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-25">Morvane, the Final Hunger</a><span class="sub">World&nbsp;25</span></th><td>Sets Healing Reduction and Armor Break every 2 attacks. (40% less healing received, for 4&nbsp;seconds) (30% of defense does not count, for 5&nbsp;seconds)</td><td>2.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-26">Ignivar, the Last Ember</a><span class="sub">World&nbsp;26</span></th><td>Every attack sets 1 Burn (half strength). For this boss that is 38&nbsp;damage per second and stack, before the element factor.</td><td>5.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-27">Thalassor, Sovereign of the Deep</a><span class="sub">World&nbsp;27</span></th><td>Gives itself Regeneration and Damage Reduction (a quarter of the strength each) every 2 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds) (6.25% less damage from direct hits, for 5&nbsp;seconds)</td><td>7.5% less HP</td></tr><tr><th scope="row"><a href="gegner.html#welt-28">Verdantor, the World Tree&#x27;s Heart</a><span class="sub">World&nbsp;28</span></th><td>Every attack sets 1 Poison and Armor Break (half strength each). For this boss that is 20.1&nbsp;damage per second and stack, before the element factor. (15% of defense does not count, for 5&nbsp;seconds)</td><td>3.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-29">Noctyra, Empress of Shadow</a><span class="sub">World&nbsp;29</span></th><td>Sets 1 Poison and Healing Reduction (a quarter of the strength) every 3 attacks. For this boss that is 39.2&nbsp;damage per second and stack, before the element factor. (10% less healing received, for 4&nbsp;seconds)</td><td>1.5% less attack</td></tr><tr><th scope="row"><a href="gegner.html#welt-30">Elyndor, the Dreaming God</a><span class="sub">World&nbsp;30</span></th><td>Gives itself Regeneration (a quarter of the strength) every 3 attacks. (3% of attack as healing, per second, for 4&nbsp;seconds)</td><td>3% less HP</td></tr></tbody></table></div>
+      </div>
+      <div class="frame box" id="phasen">
+        <h2>Bosses with phases</h2>
+        <p>The bosses in the <a href="spielmodi.html#traumturm">Dream Tower</a>, in the <a href="spielmodi.html#traumtiefe">Dream Depth</a> and in the <a href="spielmodi.html#riss">Rift</a>, the giant of the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> and the Warden at the end of the <a href="spielmodi.html#element-woche">Element Week</a> fight in phases and announce big attacks.</p>
+        <ul>
+          <li>A big attack is announced 3&nbsp;seconds in advance. In that time you can react: a stun cancels it, shields and Damage Reduction weaken it.</li>
+          <li>A new phase begins as soon as the boss's HP has fallen to the given share. The changes stay and multiply.</li>
+          <li>The first big attack of a phase comes after only half the waiting time.</li>
+          <li>In the Rift, the phases do not begin by HP but by time: after 20 and after 40&nbsp;seconds.</li>
+          <li>In the Dream Depth, the boss fights in two phases up to Depth&nbsp;45 and in three from Depth&nbsp;50 on – with the base values of the tables.</li>
+        </ul>
+        <div class="table-wrap"><table class="data"><caption>Bosses with three phases</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Starts</th><th scope="col">Change</th><th scope="col">Big attack</th></tr></thead>
+          <tbody><tr><th scope="row">1</th><td>From the start</td><td>–</td><td>Every 9&nbsp;seconds on the two keepers with the highest attack, ×&nbsp;2 attack</td></tr><tr><th scope="row">2</th><td>At 70% HP</td><td>Attack ×&nbsp;1.2, 3&nbsp;shield charges</td><td>Every 7.65&nbsp;seconds on the two keepers with the highest attack, ×&nbsp;2.4 attack</td></tr><tr><th scope="row">3</th><td>At 35% HP</td><td>Attack ×&nbsp;1.15, speed ×&nbsp;1.15</td><td>Every 7.2&nbsp;seconds on all keepers, ×&nbsp;1.6 attack</td></tr></tbody></table></div>
+        <div class="table-wrap"><table class="data"><caption>Bosses with two phases</caption>
+          <thead><tr><th scope="col">Phase</th><th scope="col">Starts</th><th scope="col">Change</th><th scope="col">Big attack</th></tr></thead>
+          <tbody><tr><th scope="row">1</th><td>From the start</td><td>–</td><td>Every 10&nbsp;seconds on the two keepers with the highest attack, ×&nbsp;1.9 attack</td></tr><tr><th scope="row">2</th><td>At 50% HP</td><td>Attack ×&nbsp;1.2, 2&nbsp;shield charges</td><td>Every 8.5&nbsp;seconds on all keepers, ×&nbsp;1.5 attack</td></tr></tbody></table></div>
+        <p class="muted small">These are the base values. Some modes change the interval and the strength of the big attacks.</p>
+      </div>
+      <div class="frame box" id="bedienung">
+        <h2>Speed, auto battle and fleeing</h2>
+        <ul>
+          <li><strong>Speed:</strong> 1× and 2× are open to everyone. 3× is part of the VIP Pass.</li>
+          <li><strong>Auto battle:</strong> is part of the VIP Pass as well.</li>
+          <li>The VIP Pass is an item in the Shop. In the beta it is locked and cannot be obtained.</li>
+          <li><strong>Flee:</strong> ends the battle at once and without a result. Whatever the battle cost stays spent – see <a href="spielmodi.html#allgemein">Game modes</a>.</li>
+          <li><strong>Power:</strong> A team's “Power” number is the sum over its keepers: HP × 0.2 + Attack + Defense + Speed × 0.3, calculated with each keeper's current values. It is only a guide and changes nothing in battle.</li>
+        </ul>
+      </div>
+      <p class="stand">State: beta version 22. All numbers come straight from the game and may change with an update.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../../en/wiki/index.html">Wiki</a><a href="../../en/neuigkeiten.html">News</a><a href="../../forum.html" hreflang="de">Forum</a><a href="../../rangliste.html" hreflang="de">Leaderboard</a><a href="../../en/beta.html">Beta</a><a href="../../portal.html" hreflang="de">Player portal</a><a href="../../konto-loeschen.html" hreflang="de">Delete account</a><a href="../../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../../impressum.html" hreflang="de">Legal notice (German)</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../../assets/js/site.js"></script>
+</body>
+</html>

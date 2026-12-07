@@ -16,6 +16,7 @@
     return { e: e, i: i, t: fold(e.t), h: fold(e.h), x: fold(e.x) };
   });
   var MAX = 40;
+  var EN = document.documentElement.lang === "en";   // Claude 2026-12-07: the English wiki uses this search too
 
   function search(q) {
     var words = fold(q).split(/\s+/).filter(function (w) { return w.length > 1; });
@@ -57,8 +58,11 @@
     var res = search(q);
     if (!res) { count.textContent = ""; return; }
     var n = res.hits.length;
-    count.textContent = n === 0 ? "Kein Treffer. Versuche ein kürzeres Wort." :
-      n === 1 ? "1 Treffer" : (n > MAX ? "Die ersten " + MAX + " von " + n + " Treffern" : n + " Treffer");
+    count.textContent = EN ?
+      (n === 0 ? "No results. Try a shorter word." :
+        n === 1 ? "1 result" : (n > MAX ? "The first " + MAX + " of " + n + " results" : n + " results")) :
+      (n === 0 ? "Kein Treffer. Versuche ein kürzeres Wort." :
+        n === 1 ? "1 Treffer" : (n > MAX ? "Die ersten " + MAX + " von " + n + " Treffern" : n + " Treffer"));
     res.hits.slice(0, MAX).forEach(function (hit) {
       var e = hit.r.e;
       var li = document.createElement("li");
