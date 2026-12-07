@@ -377,28 +377,35 @@
     var scope = el("select", "dg-input");
     [["rift", "Riss (Ranglisten und Wochenpreise)"], ["forum", "Forum"], ["all", "Riss und Forum"]].forEach(function (o) { var op = el("option", "", o[1]); op.value = o[0]; scope.appendChild(op); });
     var days = input("number", "0", { min: "0", max: "3650", step: "1" });
+    var banCode = codeInput();
     var br = el("div", "dg-row");
-    br.appendChild(field("Was", scope)); br.appendChild(field("Tage (0 = bis aufgehoben)", days));
+    br.appendChild(field("Was", scope)); br.appendChild(field("Tage (0 = bis aufgehoben)", days)); br.appendChild(field("Code", banCode));
     br.appendChild(btn("Sperren", "dg-danger", function () {
       if (!why.value.trim()) { say(msg, "Bitte einen Grund eingeben.", true); return; }
+      var c = cleanCode(banCode.value);
+      if (c.length !== 6) { say(msg, ERR.need_code, true); return; }
       if (!window.confirm("Spieler " + (p.name || short(p.id)) + " sperren: " + scope.options[scope.selectedIndex].text + "?")) return;
       run(msg, async function () {
-        var r = await call("gban", { id: p.id, scope: scope.value, days: days.value || "0", why: why.value });
+        var r = await call("gban", { id: p.id, scope: scope.value, days: days.value || "0", why: why.value, c: c });
+        banCode.value = "";
         if (!r.ok) { say(msg, errText(r), true); return; }
         await loadPlayer(p.id);
         say(parts.msg, "Gesperrt.");
       });
     }));
     br.appendChild(btn("Entsperren", "", function () {
+      var c = cleanCode(banCode.value);
+      if (c.length !== 6) { say(msg, ERR.need_code, true); return; }
       run(msg, async function () {
-        var r = await call("gunban", { id: p.id, scope: scope.value });
+        var r = await call("gunban", { id: p.id, scope: scope.value, c: c });
+        banCode.value = "";
         if (!r.ok) { say(msg, errText(r), true); return; }
         await loadPlayer(p.id);
         say(parts.msg, "Entsperrt.");
       });
     }));
     box.appendChild(br);
-    box.appendChild(el("p", "dg-hint", "Eine Riss-Sperre schließt Ranglisten und Wochenpreise des Risses; das Spiel und der Cloud-Spielstand laufen weiter."));
+    box.appendChild(el("p", "dg-hint", "Eine Riss-Sperre schließt Ranglisten und Wochenpreise des Risses; das Spiel und der Cloud-Spielstand laufen weiter. Sperren und Entsperren brauchen einen Code aus der Authenticator-App."));
     box.appendChild(msg);
     return box;
   }
@@ -534,6 +541,8 @@
       say(parts.msg, "");
       stateLine(r.settings);
       clear(s);
+      var listCode = codeInput();
+      if (r.bans.rift.length || r.bans.forum.length) s.appendChild(field("Code", listCode, "zum Entsperren: Code aus deiner Authenticator-App"));
       var part = function (title, rows, text, act) {
         s.appendChild(el("h3", "dg-sub", title + " (" + rows.length + ")"));
         if (!rows.length) { s.appendChild(el("p", "dg-empty", "keine")); return; }
@@ -548,9 +557,16 @@
           var row = el("div", "dg-row");
           row.appendChild(btn("Öffnen", "dg-small", function () { openPlayer(x.id); }));
           row.appendChild(btn(act[0], "dg-small", function () {
+            var args = act[2](x);
+            if (act[1] === "gunban") {
+              var c = cleanCode(listCode.value);
+              if (c.length !== 6) { say(parts.msg, ERR.need_code, true); return; }
+              args.c = c;
+            }
             if (!window.confirm(act[0] + ": " + (x.name || short(x.id)) + "?")) return;
             run(parts.msg, async function () {
-              var q = await call(act[1], act[2](x));
+              var q = await call(act[1], args);
+              listCode.value = "";
               if (!q.ok) { say(parts.msg, errText(q), true); return; }
               await drawLists();
             });
