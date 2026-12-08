@@ -121,9 +121,17 @@
   document.getElementById("tp-link").addEventListener("click", function () {
     if (!team().length) { status.textContent = L.pickFirst; return; }
     var url = location.href;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { status.textContent = L.copied; }, function () { status.textContent = L.copyFail; });
-    } else status.textContent = L.copyFail;
+    function done() { status.textContent = L.copied; }
+    function old() {   // browsers that refuse the clipboard API (no focus, old browser): the classic copy command
+      try {
+        var ta = document.createElement("textarea"); ta.value = url; ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); var ok = document.execCommand("copy"); document.body.removeChild(ta);
+        status.textContent = ok ? L.copied : L.copyFail;
+      } catch (e) { status.textContent = L.copyFail; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done, old);
+    else old();
   });
   render();
 })();
