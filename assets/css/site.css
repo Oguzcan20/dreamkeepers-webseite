@@ -56,6 +56,9 @@ h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); }
 h2 { font-size: clamp(1.6rem, 3.4vw, 2.4rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0 0 1em; }
+/* Handy (2026-12-08): lange Wörter, E-Mail-Adressen und Links brechen um, statt über den Rand zu laufen */
+body { overflow-wrap: break-word; }
+a[href^="mailto:"] { overflow-wrap: anywhere; }
 .gold { background: linear-gradient(180deg, #fff3cf 0%, var(--gold-hi) 35%, var(--gold) 70%, #9c7a3c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .muted { color: var(--muted); }
 .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
@@ -96,6 +99,12 @@ p { margin: 0 0 1em; }
   .brand img { width: 18px; }
   .menu-btn { padding: 7px 10px; }
   .lang-switch { padding: 7px 8px; letter-spacing: .08em; }
+}
+@media (max-width: 374px) {   /* sehr schmale Handys (320 px, 2026-12-08): Sprachknopf nicht mehr am Rand, Überschriften etwas kleiner */
+  .site-head .wrap { gap: 6px; }
+  .brand { font-size: .86rem; letter-spacing: .06em; gap: 6px; }
+  .brand img { width: 16px; }
+  h1 { font-size: 1.85rem; }
 }
 
 /* Knöpfe */
