@@ -11,11 +11,63 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dreamkeepers.de/">
 <meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dreamkeepers.de/">
 <link rel="alternate" hreflang="de" href="https://dreamkeepers.de/">
 <link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/index.html">
 <link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/">
 <link rel="alternate" type="application/atom+xml" title="DreamKeepers – Neuigkeiten" href="feed.xml">
+<!-- strukturdaten (web_extra.py) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://dreamkeepers.de/#website",
+   "name": "DreamKeepers",
+   "url": "https://dreamkeepers.de/",
+   "inLanguage": [
+    "de",
+    "en"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "@id": "https://dreamkeepers.de/#spiel",
+   "name": "DreamKeepers",
+   "url": "https://dreamkeepers.de/",
+   "description": "DreamKeepers: Sammle Traumwesen aus fünf Elementen, stelle dein Team zusammen und kämpfe dich durch Kampagne, Traumturm und den Riss.",
+   "image": "https://dreamkeepers.de/assets/img/titel.jpg",
+   "screenshot": [
+    "https://dreamkeepers.de/assets/img/spiel/g-hafen-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-ankunft-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-kampf-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-boss-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-sieg-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-riss-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-team-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-schrein-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-turm-gross.jpg"
+   ],
+   "genre": "Sammel-Rollenspiel mit Team-Kämpfen",
+   "gamePlatform": "PC",
+   "operatingSystem": "Windows 10 oder 11 (64-Bit)",
+   "applicationCategory": "Game",
+   "playMode": "SinglePlayer",
+   "inLanguage": "de",
+   "softwareVersion": "29",
+   "publisher": {
+    "@type": "Organization",
+    "name": "DreamKeepers",
+    "url": "https://dreamkeepers.de/",
+    "email": "dreamkeeperssupport@gmail.com"
+   }
+  }
+ ]
+}
+</script>
+<!-- /strukturdaten -->
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -54,6 +106,20 @@
     </div>
   </section>
   <!-- /neueste-neuigkeit -->
+  <!-- diese-woche (web_extra.py) -->
+  <section class="week-box" aria-labelledby="woche-titel">
+    <div class="wrap">
+      <div class="week-card frame" id="diese-woche" data-img="assets/img/">
+        <div class="week-head">
+          <h2 id="woche-titel">Diese Woche im Spiel</h2>
+          <p class="week-when" data-w="zeit">7.12. – 13.12.2026</p>
+        </div>
+        <dl class="week-facts" data-w="fakten"><div><dt>Element der Woche</dt><dd data-w="el"><img class="kr" src="assets/img/kristall-lunar.png" alt="">Mond</dd></div><div><dt>Boss im Riss</dt><dd data-w="boss">Nocthera, Schlund der Nacht</dd></div><div><dt>Turmregel</dt><dd data-w="turm">Rasende Gegner</dd></div><div><dt>Traumsaison</dt><dd data-w="saison">Saison der schwebenden Inseln<span class="sub">Saison-Keeper <a href="wiki/keeper/star_wolf.html">Sternenwolf</a> · Event-Woche bis 13.12.</span></dd></div></dl>
+        <p class="week-more"><a href="wiki/spielmodi.html#wochenplan">Ganzer Wochenplan im Wiki →</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- /diese-woche -->
   <section class="hero">
     <div class="wrap">
       <div>
@@ -101,6 +167,21 @@
     </div>
   </section>
 
+  <!-- spielvideo (web_extra.py) -->
+  <section id="video">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">IM KAMPF</span>
+        <h2>Ein Bosskampf aus dem Spiel</h2>
+        <p class="muted">Ames, Igo und der Himmelsdrache gegen Elyndor, der Traumherrscher, den Boss von Welt 10 – auf AUTO, aufgenommen im Spiel, ohne Ton.</p>
+      </div>
+      <div class="video-frame frame reveal">
+        <video class="game-video" controls preload="none" playsinline poster="assets/video/kampf-de-poster.jpg" width="1280" height="720" aria-label="Video: ein Bosskampf aus dem Spiel"><source src="assets/video/kampf-de.mp4" type="video/mp4"></video>
+        <p class="video-dl"><a href="assets/video/kampf-de.mp4" download>Video herunterladen (MP4, 6.6 MB)</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- /spielvideo -->
   <section id="bilder">
     <div class="wrap">
       <div class="section-head reveal">
@@ -194,9 +275,10 @@
 
 <footer class="site-foot"><div class="wrap">
   <div>© <span id="jahr">2026</span> DreamKeepers</div>
-  <nav><a href="wiki/index.html">Wiki</a><a href="neuigkeiten.html">Neuigkeiten</a><a href="forum.html">Forum</a><a href="rangliste.html">Rangliste</a><a href="beta.html">Beta</a><a href="portal.html">Spieler-Portal</a><a href="konto-loeschen.html">Konto löschen</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+  <nav><a href="wiki/index.html">Wiki</a><a href="neuigkeiten.html">Neuigkeiten</a><a href="forum.html">Forum</a><a href="rangliste.html">Rangliste</a><a href="beta.html">Beta</a><a href="portal.html">Spieler-Portal</a><a href="presse.html">Presse</a><a href="konto-loeschen.html">Konto löschen</a><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
 </div></footer>
 <script src="assets/js/figuren.js"></script>
+<script src="assets/js/woche.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

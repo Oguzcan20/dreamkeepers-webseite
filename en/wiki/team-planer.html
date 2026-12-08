@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team planner – Dream Wiki – DreamKeepers</title>
+<meta name="description" content="Team planner for DreamKeepers: put together up to four keepers and see their roles, element advantages against every foe and the Twin Bond.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Team planner – Dream Wiki – DreamKeepers">
+<meta property="og:description" content="Team planner for DreamKeepers: put together up to four keepers and see their roles, element advantages against every foe and the Twin Bond.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/en/wiki/team-planer.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamkeepers.de/en/wiki/team-planer.html">
+<link rel="alternate" hreflang="de" href="https://dreamkeepers.de/wiki/team-planer.html">
+<link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/wiki/team-planer.html">
+<link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/wiki/team-planer.html">
+<link rel="icon" href="../../assets/img/favicon.png">
+<link rel="stylesheet" href="../../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../../en/index.html"><img src="../../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="../../en/index.html">Game</a>
+    <a href="../../en/figuren.html">Keepers</a>
+    <a href="../../en/wiki/index.html" aria-current="page">Wiki</a>
+    <a href="../../en/neuigkeiten.html">News</a>
+    <a href="../../forum.html" hreflang="de">Forum</a>
+    <a href="../../rangliste.html" hreflang="de">Leaderboard</a>
+    <a href="../../en/beta.html">Beta</a>
+    <a href="../../portal.html" hreflang="de">Portal</a>
+  </nav>
+  <a class="lang-switch" href="../../wiki/team-planer.html" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>Team <span class="gold">planner</span></h1>
+    <p>Put together a team of up to 4 keepers. The planner shows which roles are in it and how hard your keepers hit every element.</p>
+  </div>
+  <nav class="wiki-nav wrap" aria-label="Wiki sections"><a href="index.html">Overview</a><a href="keeper/index.html">Keepers</a><a href="elemente.html">Elements</a><a href="rollen.html">Roles &amp; rarities</a><a href="kampf.html">Combat</a><a href="effekte.html">Effects</a><a href="gegner.html">Foes</a><a href="modus-gegner.html">Mode foes</a><a href="welten.html">Worlds</a><a href="spielmodi.html">Game modes</a><a href="fortschritt.html">Progress</a><a href="ausruestung.html">Gear</a><a href="beschwoerung.html">Summoning</a><a href="belohnungen.html">Rewards</a><a href="waehrungen.html">Currencies</a><a href="konto.html">Account</a><a href="team-planer.html" aria-current="page">Team planner</a></nav>
+  <section style="padding-top:10px">
+    <div class="wrap wiki-col">
+      <div class="frame box" id="planer" data-img="../../assets/img/">
+        <h2>Your team</h2>
+        <p class="muted">Pick the keepers and, if you know it, the element of your foe. You can share the link in the forum.</p>
+        <noscript><p>The team planner needs JavaScript. All rules are also on the pages Elements and Roles.</p></noscript>
+        <div class="tp-form">
+          <div class="tp-field"><label for="tp-1">Slot 1</label><select id="tp-1"></select></div>
+          <div class="tp-field"><label for="tp-2">Slot 2</label><select id="tp-2"></select></div>
+          <div class="tp-field"><label for="tp-3">Slot 3</label><select id="tp-3"></select></div>
+          <div class="tp-field"><label for="tp-4">Slot 4</label><select id="tp-4"></select></div>
+          <div class="tp-field tp-foe"><label for="tp-gegner">Foe's element</label><select id="tp-gegner"></select></div>
+        </div>
+        <p class="tp-actions"><button type="button" class="btn btn-ghost btn-small" id="tp-leeren">Clear</button><button type="button" class="btn btn-ghost btn-small" id="tp-link">Copy link to this team</button><span id="tp-status" aria-live="polite"></span></p>
+      </div>
+      <div id="tp-ergebnis" class="tp-result" aria-live="polite"></div>
+      <div class="frame box" id="regeln">
+        <h2>How the planner counts</h2>
+        <ul><li>The element factors come from the game and are listed under <a href="elemente.html">Elements</a>: with an advantage the attack counts 25% more, at a disadvantage 20% less.</li><li>What tanks, damage dealers, supports, healers, control and guardians do is under <a href="rollen.html">Roles &amp; rarities</a>.</li><li>Twin Bond: When Igo and Ames are in the same team, both have × 1.75 attack and defense. More under <a href="kampf.html">Combat</a>.</li><li>The planner does not know level, stars, skill level or gear: it only shows elements and roles.</li></ul>
+      </div>
+      <p class="stand">As of beta version 29. All numbers come straight from the game and may change with an update.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../../en/wiki/index.html">Wiki</a><a href="../../en/neuigkeiten.html">News</a><a href="../../forum.html" hreflang="de">Forum</a><a href="../../rangliste.html" hreflang="de">Leaderboard</a><a href="../../en/beta.html">Beta</a><a href="../../portal.html" hreflang="de">Player portal</a><a href="../../en/presse.html">Press</a><a href="../../konto-loeschen.html" hreflang="de">Delete account</a><a href="../../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../../impressum.html" hreflang="de">Legal notice (German)</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../../assets/js/figuren-en.js"></script>
+<script src="../../assets/js/site.js"></script>
+<script src="../../assets/js/team-planer.js"></script>
+</body>
+</html>

@@ -11,10 +11,62 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://dreamkeepers.de/en/index.html">
 <meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://dreamkeepers.de/en/index.html">
 <link rel="alternate" hreflang="de" href="https://dreamkeepers.de/">
 <link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/index.html">
 <link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/">
+<!-- strukturdaten (web_extra.py) -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebSite",
+   "@id": "https://dreamkeepers.de/#website",
+   "name": "DreamKeepers",
+   "url": "https://dreamkeepers.de/",
+   "inLanguage": [
+    "de",
+    "en"
+   ]
+  },
+  {
+   "@type": "VideoGame",
+   "@id": "https://dreamkeepers.de/#spiel",
+   "name": "DreamKeepers",
+   "url": "https://dreamkeepers.de/en/index.html",
+   "description": "DreamKeepers: collect dream creatures of five elements, build your team and fight your way through the campaign, the Dream Tower and the Rift.",
+   "image": "https://dreamkeepers.de/assets/img/titel.jpg",
+   "screenshot": [
+    "https://dreamkeepers.de/assets/img/spiel/g-hafen-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-ankunft-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-kampf-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-boss-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel/g-sieg-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel-en/g-riss-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel-en/g-team-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel-en/g-schrein-gross.jpg",
+    "https://dreamkeepers.de/assets/img/spiel-en/g-turm-gross.jpg"
+   ],
+   "genre": "Collectible role-playing game with team battles",
+   "gamePlatform": "PC",
+   "operatingSystem": "Windows 10 or 11 (64-bit)",
+   "applicationCategory": "Game",
+   "playMode": "SinglePlayer",
+   "inLanguage": "en",
+   "softwareVersion": "29",
+   "publisher": {
+    "@type": "Organization",
+    "name": "DreamKeepers",
+    "url": "https://dreamkeepers.de/",
+    "email": "dreamkeeperssupport@gmail.com"
+   }
+  }
+ ]
+}
+</script>
+<!-- /strukturdaten -->
 <link rel="icon" href="../assets/img/favicon.png">
 <link rel="stylesheet" href="../assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -53,6 +105,20 @@
     </div>
   </section>
   <!-- /neueste-neuigkeit -->
+  <!-- diese-woche (web_extra.py) -->
+  <section class="week-box" aria-labelledby="woche-titel">
+    <div class="wrap">
+      <div class="week-card frame" id="diese-woche" data-img="../assets/img/">
+        <div class="week-head">
+          <h2 id="woche-titel">This week in the game</h2>
+          <p class="week-when" data-w="zeit">7 Dec – 13 Dec 2026</p>
+        </div>
+        <dl class="week-facts" data-w="fakten"><div><dt>Element of the week</dt><dd data-w="el"><img class="kr" src="../assets/img/kristall-lunar.png" alt="">Lunar</dd></div><div><dt>Rift boss</dt><dd data-w="boss">Nocthera, Maw of Night</dd></div><div><dt>Tower modifier</dt><dd data-w="turm">Frenzied foes</dd></div><div><dt>Dream Season</dt><dd data-w="saison">Season of the Floating Isles<span class="sub">Season keeper <a href="wiki/keeper/star_wolf.html">Star Wolf</a> · event week until 13 Dec</span></dd></div></dl>
+        <p class="week-more"><a href="wiki/spielmodi.html#wochenplan">Full weekly plan in the wiki →</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- /diese-woche -->
   <section class="hero">
     <div class="wrap">
       <div>
@@ -100,6 +166,21 @@
     </div>
   </section>
 
+  <!-- spielvideo (web_extra.py) -->
+  <section id="video">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="kicker">IN BATTLE</span>
+        <h2>A boss fight from the game</h2>
+        <p class="muted">Ames, Igo and the Celestial Dragon against Elyndor, The Dream Sovereign, the boss of world 10 – on AUTO, recorded in the game, no sound.</p>
+      </div>
+      <div class="video-frame frame reveal">
+        <video class="game-video" controls preload="none" playsinline poster="../assets/video/kampf-en-poster.jpg" width="1280" height="720" aria-label="Video: a boss fight from the game"><source src="../assets/video/kampf-en.mp4" type="video/mp4"></video>
+        <p class="video-dl"><a href="../assets/video/kampf-en.mp4" download>Download the video (MP4, 6.6 MB)</a></p>
+      </div>
+    </div>
+  </section>
+  <!-- /spielvideo -->
   <section id="bilder">
     <div class="wrap">
       <div class="section-head reveal">
@@ -192,9 +273,10 @@
 
 <footer class="site-foot"><div class="wrap">
   <div>© <span id="jahr">2026</span> DreamKeepers</div>
-  <nav><a href="../en/wiki/index.html">Wiki</a><a href="../en/neuigkeiten.html">News</a><a href="../forum.html" hreflang="de">Forum</a><a href="../rangliste.html" hreflang="de">Leaderboard</a><a href="../en/beta.html">Beta</a><a href="../portal.html" hreflang="de">Player portal</a><a href="../konto-loeschen.html" hreflang="de">Delete account</a><a href="../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../impressum.html" hreflang="de">Legal notice (German)</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+  <nav><a href="../en/wiki/index.html">Wiki</a><a href="../en/neuigkeiten.html">News</a><a href="../forum.html" hreflang="de">Forum</a><a href="../rangliste.html" hreflang="de">Leaderboard</a><a href="../en/beta.html">Beta</a><a href="../portal.html" hreflang="de">Player portal</a><a href="../en/presse.html">Press</a><a href="../konto-loeschen.html" hreflang="de">Delete account</a><a href="../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../impressum.html" hreflang="de">Legal notice (German)</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
 </div></footer>
 <script src="../assets/js/figuren-en.js"></script>
+<script src="../assets/js/woche.js"></script>
 <script src="../assets/js/site.js"></script>
 </body>
 </html>
