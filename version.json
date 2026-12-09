@@ -1,13 +1,13 @@
 {
- "version": 30,
+ "version": 31,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 29,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v30/DreamKeepers-Beta-Update-v29-auf-v30.zip",
- "updateBytes": 218185311,
- "updateSha256": "0732ac23632dd27b76401862e81d56651fa32390b5283e6637d9d201ab69f2ea",
- "notesDe": "Neu: Freundeskampf – dein Team gegen das Team eines Freundes, 4 gegen 4. Im Freunde-Fenster wählst du deine Verteidigung.",
- "notesEn": "New: friend fight – your team against a friend's team, 4 against 4. Choose your defence in the friends window.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v30/DreamKeepers-Beta.zip",
- "fullBytes": 616293806,
- "fullSha256": "5406356fe5df28700a9edf48a343255d30150fddb6f0cdcc1a587d08853116ba"
+ "updateFrom": 30,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v31/DreamKeepers-Beta-Update-v30-auf-v31.zip",
+ "updateBytes": 218234565,
+ "updateSha256": "7d854e0788a0243a73a120372a4cf2bff18bf9230bcf68751aa657c64a81bd8e",
+ "notesDe": "Neu: die Traumliga – in der Arena gegen die Teams echter Spieler, von Bronze IV bis zum Traummeister, mit Wochen-Belohnung.",
+ "notesEn": "New: the Dream League – fight real players' teams in the arena, from Bronze IV to Dream Master, with a weekly reward.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v31/DreamKeepers-Beta.zip",
+ "fullBytes": 616342421,
+ "fullSha256": "324952ecce5f764999ac5adfc5e5c106187617be3755afa5c4de99d2b1cd4602"
 }
