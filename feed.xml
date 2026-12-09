@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-09T01:21:55+01:00</updated>
+  <updated>2026-12-09T06:11:19+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 31: Traumliga</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v31</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v31"/>
+    <published>2026-12-09T06:11:19+01:00</published>
+    <updated>2026-12-09T06:11:19+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v31-traumliga.jpg" alt="Der Bildschirm der Traumliga: links Rang Gold IV mit 860 LP, Liga-Kämpfe, Woche und Wochenlohn; rechts drei Gegner mit je vier Keepern – die Spieler Mira und Juno und ein Traumschatten –, jeder mit dem Knopf „Angreifen“." width="1280" height="720"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Neuer Reiter „Traumliga“ unter „Arena &amp;amp; Schlünde“: Dein Kampagnen-Team greift die Verteidigung echter Spieler an, 4 gegen 4, von selbst. Offen mit mindestens 4 Keepern und offener Arena, nur angemeldet.&lt;/li&gt;&lt;li&gt;Siege bringen Liga-Punkte (LP). Alle 100 LP geht es einen Rang höher: Bronze, Silber, Gold, Platin und Diamant mit je 4 Stufen, ab 2.000 LP Traummeister. In Bronze IV bis Bronze II kostet eine Niederlage nichts.&lt;/li&gt;&lt;li&gt;Drei Gegner zur Wahl: einer unter dir, einer auf deiner Höhe, einer über dir. Ist kein Spieler in der Nähe, kämpfst du gegen einen Traumschatten aus Keepern des Spiels.&lt;/li&gt;&lt;li&gt;5 Liga-Kämpfe am Tag, bis zu 10 lassen sich sparen. Wer in einer Woche mindestens 5 Kämpfe beginnt, bekommt den Wochenlohn seines Rangs – von 40 Edelsteinen und 1.000 Gold bis 400 Edelsteinen und 8.000 Gold.&lt;/li&gt;&lt;li&gt;Eine Saison dauert 28 Tage; die erste beginnt am 21. Dezember 2026, bis dahin läuft die Vorsaison. Wer in einer Saison mindestens einen Liga-Kampf beginnt, bekommt an ihrem Ende einen Titel mit der höchsten Farbe, die er erreicht hat.&lt;/li&gt;&lt;li&gt;Wer gewinnt, rechnet der Server nach – gewertet wird sein Ergebnis. Die Zahlen der Traumliga sind vorläufig.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 30.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 30 hat, lädt im Spiel nur die geänderten Dateien (218 MB statt 616 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki erklärt die Traumliga unter „Spielmodi“ mit allen Rängen und dem Wochenlohn; die Datenschutzerklärung nennt, was der Server dafür speichert.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 30: Freundeskampf</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v30</id>
