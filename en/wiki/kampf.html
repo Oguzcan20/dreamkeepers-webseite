@@ -53,7 +53,7 @@
           <li>A team has up to 4 keepers. In the Campaign it faces one foe on every stage; on boss stages 2 foes come first as a vanguard, then the boss. All foes are listed under <a href="gegner.html">Foes</a>.</li>
           <li>Every fighter fills an attack bar. Each second, speed&nbsp;÷&nbsp;100 is added: with speed&nbsp;100 a fighter attacks once per second, with speed&nbsp;50 every two seconds.</li>
           <li>These are seconds of the battle clock. It stands still while a fighter has its turn, that is while it runs to the foe and strikes. Cooldowns, effects and announcements also count in this battle time.</li>
-          <li>The game calculates in steps of 0.1&nbsp;seconds. In each step at most one fighter attacks: the one with the fullest bar, on a tie the faster one, and at the same speed first your keepers in team order, then the foes. The others keep their full bar and get their turn in the next steps.</li>
+          <li>The game calculates in steps of 0.1&nbsp;seconds. In each step at most one fighter attacks: the one with the fullest bar, on a tie the faster one, and at the same speed first your keepers in team order, then the foes. The others keep their full bar and get their turn in the next steps. In a <a href="konto.html#freundeskampf">friend fight</a> a tie is settled differently (see there).</li>
           <li>Each of a fighter's own basic attacks charges its ultimate by 1. How many hits it needs is shown on each keeper's page.</li>
           <li>If you tap a skill, it comes as the next turn – on top of the basic attacks; the attack bar stays as it is. Until then the button shows “NEXT”. Several tapped skills come in the order you tapped them. If the keeper is stunned or has fallen by then, the tap is dropped. The Active Skill is ready from the start of the battle.</li>
           <li>The active skill is ready again after its cooldown. The bonus line “Cooldown” shortens it, by at most 50% in total. <a href="ausruestung.html#bonus">Gear</a> gives at most 35% less cooldown. More is only possible in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> with the rule “Quick Blades”: it adds 15%.</li>
@@ -89,7 +89,7 @@
           <li>Boosts from Supports multiply. Two boosts of 25% each make +56% together.</li>
           <li>Healing power comes from <a href="ausruestung.html">Gear</a> and, in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a>, from the rule “Healers' Day” (+100% for healers and supports). The weekly modifier “Half healing” in the <a href="spielmodi.html#traumturm">Dream Tower</a> takes away 50%. Without healing power, only Attack × Factor counts. Healing power also strengthens Regeneration.</li>
           <li>On top of that, many skills apply <a href="effekte.html">effects</a> such as Burn or Armor Break.</li>
-          <li>Foes do not use Active Skills, not even keepers that appear as foes (for example in the Endless Trial). Only bosses without phases show an Ultimate: the bosses of the Campaign and of the dungeons (see <a href="#bosse">Campaign bosses</a>).</li>
+          <li>Foes do not use Active Skills, not even keepers that appear as foes (for example in the Endless Trial). Only in a <a href="konto.html#freundeskampf">friend fight</a> do both teams use their skills. Only bosses without phases show an Ultimate: the bosses of the Campaign and of the dungeons (see <a href="#bosse">Campaign bosses</a>).</li>
         </ul>
       </div>
       <div class="frame box" id="schilde">
@@ -116,7 +116,7 @@
       <div class="frame box" id="bosse">
         <h2>Campaign bosses</h2>
         <p>The last stage of every world is a boss battle with three waves: 2 foes as a vanguard, then the boss. The vanguard are the foes of the third and fourth stage of the same world, with 30% of their HP and 40% of their attack.</p>
-        <p>Like a keeper, every boss charges an ultimate. When it is full, the boss uses it in place of its next basic attack. In beta version 29 it deals the same damage as a basic attack. It applies no effect of the boss's <a href="#effekt-regeln">effect rule</a>, and for rules like “every 3 attacks” only its basic attacks count.</p>
+        <p>Like a keeper, every boss charges an ultimate. When it is full, the boss uses it in place of its next basic attack. In beta version 30 it deals the same damage as a basic attack. It applies no effect of the boss's <a href="#effekt-regeln">effect rule</a>, and for rules like “every 3 attacks” only its basic attacks count.</p>
         <p>On top of that, every boss has a rule of its own. It triggers once per battle:</p>
         <div class="table-wrap"><table class="data"><caption class="skip">Rules of the bosses in the Campaign</caption>
           <thead><tr><th scope="col">Rule</th><th scope="col">Effect</th><th scope="col">Bosses of the worlds</th></tr></thead>
@@ -161,7 +161,7 @@
           <li><strong>Numbers in battle:</strong> A “!” after a damage number means element advantage, “CRIT” before it a critical hit. “×2” after the hit points shows how many shield charges are left.</li>
         </ul>
       </div>
-      <p class="stand">State: beta version 29. All numbers come straight from the game and may change with an update.</p>
+      <p class="stand">State: beta version 30. All numbers come straight from the game and may change with an update.</p>
     </div>
   </section>
 </main>
