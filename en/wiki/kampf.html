@@ -60,12 +60,13 @@
       <div class="frame box" id="ablauf">
         <h2>Battle flow</h2>
         <ul>
-          <li>A team has up to 4 keepers. In the Campaign it faces one foe on every stage; on boss stages 2 foes come first as a vanguard, then the boss. All foes are listed under <a href="gegner.html">Foes</a>.</li>
+          <li>A team has up to 4 keepers. In the Campaign it faces one foe on every stage; on boss stages 2 foes come first as a vanguard, then the boss. All foes are listed under <a href="gegner.html">Foes</a>. In a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> two teams of up to 4 keepers face each other, without waves.</li>
           <li>Every fighter fills an attack bar. Each second, speed&nbsp;÷&nbsp;100 is added: with speed&nbsp;100 a fighter attacks once per second, with speed&nbsp;50 every two seconds.</li>
           <li>These are seconds of the battle clock. It stands still while a fighter has its turn, that is while it runs to the foe and strikes. Cooldowns, effects and announcements also count in this battle time.</li>
           <li>The game calculates in steps of 0.1&nbsp;seconds. In each step at most one fighter attacks: the one with the fullest bar, on a tie the faster one, and at the same speed first your keepers in team order, then the foes. The others keep their full bar and get their turn in the next steps. In a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> a tie is settled differently (see friend fight).</li>
+          <li>Friend fight and Dream League last at most 90&nbsp;seconds of battle time. Then the team that has the larger share of its whole HP left wins (fallen keepers count as 0); with the same share the attacking team loses.</li>
           <li>Each of a fighter's own basic attacks charges its ultimate by 1. How many hits it needs is shown on each keeper's page.</li>
-          <li>If you tap a skill, it comes as the next turn – on top of the basic attacks; the attack bar stays as it is. Until then the button shows “NEXT”. Several tapped skills come in the order you tapped them. If the keeper is stunned or has fallen by then, the tap is dropped. The Active Skill is ready from the start of the battle.</li>
+          <li>If you tap a skill, it comes as the next turn – on top of the basic attacks; the attack bar stays as it is. Until then the button shows “NEXT”. Several tapped skills come in the order you tapped them. If the keeper is stunned or has fallen by then, the tap is dropped. The Active Skill is ready from the start of the battle. In a friend fight and in the Dream League you cannot tap anything: there both teams fight on their own.</li>
           <li>The active skill is ready again after its cooldown. The bonus line “Cooldown” shortens it, by at most 50% in total. <a href="ausruestung.html#bonus">Gear</a> gives at most 35% less cooldown. More is only possible in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> with the rule “Quick Blades”: it adds 15%.</li>
           <li>Once a wave is defeated, the next one comes. HP is not restored in between. All attack bars start again at 0; the charge of the Ultimates, cooldowns, shields and buffs stay.</li>
         </ul>
@@ -73,7 +74,7 @@
       <div class="frame box" id="schaden">
         <h2>Damage of a hit</h2>
         <p class="formel"><strong>Damage = (Attack × Element × Factor − Defense × 0.5) × Variance</strong></p>
-        <dl class="facts"><dt>Attack</dt><dd>The attacker's attack value, including every boost gained during the battle.</dd><dt>Element</dt><dd>×&nbsp;1.25 with an advantage, ×&nbsp;0.8 with a disadvantage, otherwise ×&nbsp;1. Who beats whom is shown under <a href="elemente.html">Elements</a>.</dd><dt>Factor</dt><dd>1 for the basic attack, otherwise the factor of the skill. It is shown on every keeper page under “In battle”.</dd><dt>Defense</dt><dd>50% of the target's defense is subtracted.</dd><dt>Variance</dt><dd>Every hit varies randomly between ×&nbsp;0.9 and ×&nbsp;1.1.</dd><dt>Minimum</dt><dd>A hit deals at least 1 damage – counted before Damage Reduction and shield. If it hits a shield, less is left; the number shown can then be 0.</dd><dt>Critical</dt><dd>Critical hits happen with crit chance from <a href="ausruestung.html">Gear</a> and in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> with the rule “Critical Day”: +20% crit chance (at most 50% in total) and +30% crit damage. A critical hit deals ×&nbsp;(1.5 + crit damage).</dd></dl>
+        <dl class="facts"><dt>Attack</dt><dd>The attacker's attack value, including every boost gained during the battle.</dd><dt>Element</dt><dd>×&nbsp;1.25 with an advantage, ×&nbsp;0.8 with a disadvantage, otherwise ×&nbsp;1. Who beats whom is shown under <a href="elemente.html">Elements</a>.</dd><dt>Factor</dt><dd>1 for the basic attack, otherwise the factor of the skill. It is shown on every keeper page under “In battle”.</dd><dt>Defense</dt><dd>50% of the target's defense is subtracted.</dd><dt>Variance</dt><dd>Every hit varies randomly between ×&nbsp;0.9 and ×&nbsp;1.1. In a friend fight and in the Dream League the variation and critical hits come from a number the server sends for the fight (see <a href="konto.html#freundeskampf">Friend fight</a>).</dd><dt>Minimum</dt><dd>A hit deals at least 1 damage – counted before Damage Reduction and shield. If it hits a shield, less is left; the number shown can then be 0.</dd><dt>Critical</dt><dd>Critical hits happen with crit chance from <a href="ausruestung.html">Gear</a> and in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> with the rule “Critical Day”: +20% crit chance (at most 50% in total) and +30% crit damage. A critical hit deals ×&nbsp;(1.5 + crit damage).</dd></dl>
         <p>Example: <a href="keeper/ember_fox.html">Ember Fox</a> at level&nbsp;60 with 5&nbsp;stars has 140&nbsp;attack. Its ultimate (×&nbsp;2.2) hits Flarefang (30&nbsp;defense, element factor ×&nbsp;1): 140 × 1 × 2.2 − 30 × 0.5 = 293. With variance, that becomes 264 to 322&nbsp;damage.</p>
         <p class="muted small">Armor Break already counts in the formula: it makes the defense deduction smaller, before chance and minimum damage. The critical hit comes after chance. After that, these apply in this order: Shatter, Damage Reduction and shield. Armor Break, Shatter and Damage Reduction are explained under <a href="effekte.html">Effects</a>.</p>
       </div>
@@ -83,6 +84,7 @@
           <li>Your keepers always attack the foremost living foe.</li>
           <li>Foes attack tanks and guardians first. If the team has several, the one with the lowest share of HP is hit.</li>
           <li>Once no tank and no guardian is left alive, the keeper with the lowest share of HP is hit.</li>
+          <li>In a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> both teams attack the frontmost living keeper of the other team; tanks and guardians draw no attacks there.</li>
           <li>The healing of an active skill goes to the ally with the lowest share of HP.</li>
           <li>On a tie – for example at the start, when everyone has full HP – the one further back in team order is hit or healed.</li>
         </ul>
@@ -99,7 +101,7 @@
           <li>Boosts from Supports multiply. Two boosts of 25% each make +56% together.</li>
           <li>Healing power comes from <a href="ausruestung.html">Gear</a> and, in the <a href="spielmodi.html#tagespruefung">Daily Challenge</a>, from the rule “Healers' Day” (+100% for healers and supports). The weekly modifier “Half healing” in the <a href="spielmodi.html#traumturm">Dream Tower</a> takes away 50%. Without healing power, only Attack × Factor counts. Healing power also strengthens Regeneration.</li>
           <li>On top of that, many skills apply <a href="effekte.html">effects</a> such as Burn or Armor Break.</li>
-          <li>Foes do not use Active Skills, not even keepers that appear as foes (for example in the Endless Trial). Only in a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> do both teams use their skills. Only bosses without phases show an Ultimate: the bosses of the Campaign and of the dungeons (see <a href="#bosse">Campaign bosses</a>).</li>
+          <li>Foes do not use Active Skills, not even keepers that appear as foes (for example in the Endless Trial). Only in a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> do both teams use their skills. Otherwise only bosses without phases show an Ultimate: the bosses of the Campaign and of the dungeons (see <a href="#bosse">Campaign bosses</a>).</li>
         </ul>
       </div>
       <div class="frame box" id="schilde">
@@ -111,6 +113,7 @@
           <li>A stunned fighter does not fill its attack bar. So a stun of 2&nbsp;seconds costs a foe with speed&nbsp;100 two attacks.</li>
           <li>Stuns do not add up: a new one only counts if it lasts longer than what is left of the old one.</li>
           <li>When a boss announces a big attack, a stun cancels it (see <a href="#phasen">Bosses with phases</a>).</li>
+          <li>Only skills can stun. So your keepers are stunned only in a friend fight and in the Dream League, where the other team uses skills too.</li>
         </ul>
       </div>
       <div class="frame box" id="passiv">
@@ -120,6 +123,7 @@
           <li><a href="keeper/ames.html">Ames</a>: attack rises the less HP is left – by up to 60%. At half HP it is 30%.</li>
           <li><a href="keeper/igo.html">Igo</a> comes back once per battle with 30% HP instead of falling. Debuffs end when this happens.</li>
           <li><strong>Twin Bond:</strong> When <a href="keeper/igo.html">Igo</a> and <a href="keeper/ames.html">Ames</a> are in the same team, both have ×&nbsp;1.75 attack and defense. This also applies when one of the two is borrowed from a friend (<a href="konto.html#freund-mitnehmen">Bring a friend</a>).</li>
+          <li>In a <a href="konto.html#freundeskampf">friend fight</a> and in the <a href="spielmodi.html#traumliga">Dream League</a> this also applies to the keepers of the other team: their passive skills, their <a href="effekte.html">effects</a>, the revive and the Twin Bond.</li>
           <li>Lifesteal from <a href="ausruestung.html">Gear</a> and from the rule “Lifesteal” of the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> (+15%) heals the attacker by a share of the damage its hit deals – counted after shield and Damage Reduction, including damage beyond the target's last hit points.</li>
         </ul>
       </div>
@@ -140,14 +144,14 @@
       </div>
       <div class="frame box" id="phasen">
         <h2>Bosses with phases</h2>
-        <p>The bosses in the <a href="spielmodi.html#traumturm">Dream Tower</a>, in the <a href="spielmodi.html#traumtiefe">Dream Depth</a> and in the <a href="spielmodi.html#riss">Rift</a>, the giant of the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> and the Warden at the end of the <a href="spielmodi.html#element-woche">Element Week</a> fight in phases and announce big attacks.</p>
+        <p>The bosses in the <a href="spielmodi.html#traumturm">Dream Tower</a>, in the <a href="spielmodi.html#traumtiefe">Dream Depth</a> and in the <a href="spielmodi.html#riss">Rift</a>, the <a href="spielmodi.html#duo-traumboss">Duo Dream Boss</a>, the giant of the <a href="spielmodi.html#tagespruefung">Daily Challenge</a> and the Warden at the end of the <a href="spielmodi.html#element-woche">Element Week</a> fight in phases and announce big attacks.</p>
         <ul>
           <li>A big attack is announced 3&nbsp;seconds in advance. In that time you can react: a stun cancels it, shields and Damage Reduction weaken it.</li>
           <li>The targets are fixed with the announcement; red rings under the keepers show them. Anyone who falls before the hit is skipped.</li>
           <li>“Every … seconds” in the tables is the waiting time until the next announcement. It only starts once the last big attack has hit or was cancelled, and it stands still while the boss is stunned. From one hit to the next, the waiting time plus 3&nbsp;seconds of announcement pass.</li>
           <li>A new phase begins as soon as the boss's HP has fallen to the given share. The changes stay and multiply.</li>
           <li>The first announcement of a phase comes after only half the waiting time.</li>
-          <li>In the Rift, the phases do not begin by HP but by time: after 20 and after 40&nbsp;seconds. The waiting time there is 8&nbsp;seconds instead of 9&nbsp;seconds.</li>
+          <li>In the Rift and at the Duo Dream Boss, the phases do not begin by HP but by time: after 20 and after 40&nbsp;seconds of the try – counted like the 60&nbsp;seconds of the try, so also while a keeper runs to the boss (see <a href="#bedienung">Speed</a>). The waiting time there is 8&nbsp;seconds instead of 9&nbsp;seconds.</li>
           <li>When the bosses in the Dream Tower fight in two and when in three phases is listed under <a href="modus-gegner.html#traumturm">Foes of the game modes</a>.</li>
           <li>In the Dream Depth, the boss fights in two phases up to Depth&nbsp;45 and in three from Depth&nbsp;50 on – with the base values of the tables.</li>
         </ul>
@@ -163,10 +167,11 @@
         <h2>Speed, auto battle and fleeing</h2>
         <ul>
           <li><strong>Speed:</strong> 1× and 2× are open to everyone. 3× is part of the VIP Pass.</li>
-          <li>In the <a href="spielmodi.html#riss">Rift</a> the 60&nbsp;seconds also run while a keeper runs to the boss. At 2× the keepers run only a little faster than at 1×. At a higher speed a try therefore leaves less time for attacks.</li>
-          <li><strong>Auto battle:</strong> is part of the VIP Pass as well.</li>
+          <li>In the <a href="spielmodi.html#riss">Rift</a> and at the <a href="spielmodi.html#duo-traumboss">Duo Dream Boss</a> the 60&nbsp;seconds of a try also run while a keeper runs to the boss. At 2× the keepers run only a little faster than at 1×. At a higher speed a try therefore leaves less time for attacks.</li>
+          <li><strong>Auto battle:</strong> is part of the VIP Pass as well. In a friend fight and in the Dream League both teams fight on their own for everyone; it cannot be switched off there.</li>
+          <li>Auto battle uses an Ultimate as soon as it is full and an Active Skill as soon as it is ready. Healers use either only when a keeper of their team has lost HP – their Active Skill also when its cleanse can remove a debuff. A guardian's Ultimate comes only when a keeper of its team has no shield. A heavy skill waits while its target carries no Armor Break and a keeper of the team who is not stunned applies it with every basic attack. The keepers take their turn in team order; in a friend fight and in the Dream League the team that did not act last comes first. After a new wave enters, auto battle waits 0.8&nbsp;seconds. In a friend fight and in the Dream League the other team uses its skills by these rules too.</li>
           <li>The VIP Pass is an item in the Shop. In the beta it is locked and cannot be obtained.</li>
-          <li><strong>Flee:</strong> ends the battle at once and without a result. Whatever the battle cost stays spent – see <a href="spielmodi.html#allgemein">Game modes</a>.</li>
+          <li><strong>Flee:</strong> ends the battle at once and without a result. Whatever the battle cost stays spent – see <a href="spielmodi.html#allgemein">Game modes</a>. Only a fight of the <a href="spielmodi.html#traumliga">Dream League</a> is still scored by the server.</li>
           <li><strong>Power:</strong> A team's “Power” number is the sum over its keepers: HP × 0.2 + Attack + Defense + Speed × 0.3, calculated with each keeper's current values. It is only a guide and changes nothing in battle.</li>
           <li><strong>Numbers in battle:</strong> A “!” after a damage number means element advantage, “CRIT” before it a critical hit. “×2” after the hit points shows how many shield charges are left.</li>
         </ul>

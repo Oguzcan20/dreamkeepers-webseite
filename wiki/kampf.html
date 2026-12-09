@@ -60,12 +60,13 @@
       <div class="frame box" id="ablauf">
         <h2>Ablauf</h2>
         <ul>
-          <li>Ein Team besteht aus bis zu 4 Keepern. In der Kampagne steht ihm auf jeder Stufe ein Gegner gegenüber; auf Boss-Stufen kommen erst 2 Gegner als Vorhut und dann der Boss. Alle Gegner stehen unter <a href="gegner.html">Gegner</a>.</li>
+          <li>Ein Team besteht aus bis zu 4 Keepern. In der Kampagne steht ihm auf jeder Stufe ein Gegner gegenüber; auf Boss-Stufen kommen erst 2 Gegner als Vorhut und dann der Boss. Alle Gegner stehen unter <a href="gegner.html">Gegner</a>. Im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> stehen sich zwei Teams mit bis zu 4 Keepern gegenüber, ohne Wellen.</li>
           <li>Jeder Kämpfer füllt eine Angriffsleiste. Pro Sekunde kommt Tempo&nbsp;÷&nbsp;100 dazu: Mit Tempo&nbsp;100 greift ein Kämpfer einmal pro Sekunde an, mit Tempo&nbsp;50 alle zwei Sekunden.</li>
           <li>Gemeint sind Sekunden der Kampfuhr. Sie steht, solange ein Kämpfer am Zug ist, also zum Gegner läuft und zuschlägt. Auch Abklingzeiten, Effekte und Ankündigungen zählen in dieser Kampfzeit.</li>
           <li>Das Spiel rechnet in Schritten von 0,1&nbsp;Sekunden. In jedem Schritt greift höchstens ein Kämpfer an: der mit der vollsten Leiste, bei Gleichstand der schnellere, bei gleichem Tempo zuerst deine Keeper in der Reihenfolge des Teams, dann die Gegner. Die anderen behalten ihre volle Leiste und sind in den nächsten Schritten dran. Im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> ist das bei gleichem Stand anders geregelt (siehe Freundeskampf).</li>
+          <li>Freundeskampf und Traumliga dauern höchstens 90&nbsp;Sekunden Kampfzeit. Dann gewinnt das Team, dem ein größerer Anteil seiner ganzen Lebenspunkte bleibt (gefallene Keeper zählen mit 0); bei gleichem Anteil verliert das angreifende Team.</li>
           <li>Jeder eigene Standardangriff lädt die ultimative Fähigkeit um 1 auf. Wie viele Treffer sie braucht, steht auf der Seite jedes Keepers.</li>
-          <li>Tippst du eine Fähigkeit an, kommt sie als nächster Zug – zusätzlich zu den Standardangriffen; die Angriffsleiste bleibt, wie sie ist. Bis dahin steht auf der Taste „GLEICH“. Mehrere angetippte Fähigkeiten kommen in der Reihenfolge, in der du sie angetippt hast. Ist der Keeper bis dahin betäubt oder gefallen, verfällt der Tipp. Die aktive Fähigkeit ist ab Beginn des Kampfes bereit.</li>
+          <li>Tippst du eine Fähigkeit an, kommt sie als nächster Zug – zusätzlich zu den Standardangriffen; die Angriffsleiste bleibt, wie sie ist. Bis dahin steht auf der Taste „GLEICH“. Mehrere angetippte Fähigkeiten kommen in der Reihenfolge, in der du sie angetippt hast. Ist der Keeper bis dahin betäubt oder gefallen, verfällt der Tipp. Die aktive Fähigkeit ist ab Beginn des Kampfes bereit. Im Freundeskampf und in der Traumliga kannst du nichts antippen: Dort kämpfen beide Teams von selbst.</li>
           <li>Die aktive Fähigkeit ist nach ihrer Abklingzeit wieder bereit. Die Bonuszeile „Abklingzeit“ verkürzt sie, insgesamt höchstens um 50&nbsp;%. Aus <a href="ausruestung.html#bonus">Ausrüstung</a> kommen höchstens 35&nbsp;% weniger Abklingzeit. Mehr gibt es nur in der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> mit der Regel „Schnelle Klingen“: Sie gibt 15&nbsp;% dazu.</li>
           <li>Ist eine Welle besiegt, kommt die nächste. Lebenspunkte werden dazwischen nicht aufgefüllt. Alle Angriffsleisten beginnen wieder bei 0; die Aufladung der ultimativen Fähigkeiten, Abklingzeiten, Schilde und Verstärkungen bleiben.</li>
         </ul>
@@ -73,7 +74,7 @@
       <div class="frame box" id="schaden">
         <h2>Schaden eines Treffers</h2>
         <p class="formel"><strong>Schaden = (Angriff × Element × Faktor − Verteidigung × 0,5) × Zufall</strong></p>
-        <dl class="facts"><dt>Angriff</dt><dd>Der Angriffswert des Angreifers mit allen Verstärkungen, die im Kampf dazugekommen sind.</dd><dt>Element</dt><dd>×&nbsp;1,25 im Vorteil, ×&nbsp;0,8 im Nachteil, sonst ×&nbsp;1. Wer wen schlägt, steht unter <a href="elemente.html">Elemente</a>.</dd><dt>Faktor</dt><dd>1 beim Standardangriff, sonst der Faktor der Fähigkeit. Er steht auf jeder Keeper-Seite unter „Im Kampf“.</dd><dt>Verteidigung</dt><dd>50&nbsp;% der Verteidigung des Ziels werden abgezogen.</dd><dt>Zufall</dt><dd>Jeder Treffer schwankt zufällig zwischen ×&nbsp;0,9 und ×&nbsp;1,1.</dd><dt>Mindestens</dt><dd>Ein Treffer richtet mindestens 1 Schaden an – gerechnet vor Schadensreduktion und Schild. Trifft er auf einen Schild, bleibt weniger übrig; die angezeigte Zahl kann dann 0 sein.</dd><dt>Kritisch</dt><dd>Kritische Treffer gibt es mit Krit-Chance aus <a href="ausruestung.html">Ausrüstung</a> und in der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> mit der Regel „Kritischer Tag“: +20&nbsp;% Krit-Chance (zusammen höchstens 50&nbsp;%) und +30&nbsp;% Krit-Schaden. Ein kritischer Treffer richtet ×&nbsp;(1,5 + Krit-Schaden) an.</dd></dl>
+        <dl class="facts"><dt>Angriff</dt><dd>Der Angriffswert des Angreifers mit allen Verstärkungen, die im Kampf dazugekommen sind.</dd><dt>Element</dt><dd>×&nbsp;1,25 im Vorteil, ×&nbsp;0,8 im Nachteil, sonst ×&nbsp;1. Wer wen schlägt, steht unter <a href="elemente.html">Elemente</a>.</dd><dt>Faktor</dt><dd>1 beim Standardangriff, sonst der Faktor der Fähigkeit. Er steht auf jeder Keeper-Seite unter „Im Kampf“.</dd><dt>Verteidigung</dt><dd>50&nbsp;% der Verteidigung des Ziels werden abgezogen.</dd><dt>Zufall</dt><dd>Jeder Treffer schwankt zufällig zwischen ×&nbsp;0,9 und ×&nbsp;1,1. Im Freundeskampf und in der Traumliga kommen Zufall und kritische Treffer aus einer Zahl, die der Server für den Kampf schickt (siehe <a href="konto.html#freundeskampf">Freundeskampf</a>).</dd><dt>Mindestens</dt><dd>Ein Treffer richtet mindestens 1 Schaden an – gerechnet vor Schadensreduktion und Schild. Trifft er auf einen Schild, bleibt weniger übrig; die angezeigte Zahl kann dann 0 sein.</dd><dt>Kritisch</dt><dd>Kritische Treffer gibt es mit Krit-Chance aus <a href="ausruestung.html">Ausrüstung</a> und in der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> mit der Regel „Kritischer Tag“: +20&nbsp;% Krit-Chance (zusammen höchstens 50&nbsp;%) und +30&nbsp;% Krit-Schaden. Ein kritischer Treffer richtet ×&nbsp;(1,5 + Krit-Schaden) an.</dd></dl>
         <p>Beispiel: <a href="keeper/ember_fox.html">Glutfuchs</a> auf Stufe&nbsp;60 mit 5&nbsp;Sternen hat 140&nbsp;Angriff. Seine ultimative Fähigkeit (×&nbsp;2,2) trifft Flammenzahn (30&nbsp;Verteidigung, Element-Faktor ×&nbsp;1): 140 × 1 × 2,2 − 30 × 0,5 = 293. Mit dem Zufall werden daraus 264 bis 322&nbsp;Schaden.</p>
         <p class="muted small">Rüstungsbruch zählt schon in der Formel: Er verkleinert den Abzug der Verteidigung, vor Zufall und Mindestschaden. Der kritische Treffer kommt nach dem Zufall. Danach wirken, in dieser Reihenfolge, Zerschmetterung, Schadensreduktion und Schild. Rüstungsbruch, Zerschmetterung und Schadensreduktion stehen unter <a href="effekte.html">Effekte</a>.</p>
       </div>
@@ -83,6 +84,7 @@
           <li>Deine Keeper greifen immer den vordersten lebenden Gegner an.</li>
           <li>Gegner greifen zuerst Tanks und Wächter an. Stehen mehrere im Team, trifft es den mit dem geringsten Anteil an Lebenspunkten.</li>
           <li>Lebt kein Tank und kein Wächter mehr, trifft es den Keeper mit dem geringsten Anteil an Lebenspunkten.</li>
+          <li>Im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> greifen beide Teams den vordersten lebenden Keeper des anderen Teams an; Tanks und Wächter ziehen dort keine Angriffe auf sich.</li>
           <li>Die Heilung einer aktiven Fähigkeit geht an den Verbündeten mit dem geringsten Anteil an Lebenspunkten.</li>
           <li>Bei Gleichstand – etwa zu Beginn, wenn alle volle Lebenspunkte haben – trifft oder heilt es den, der in der Reihenfolge des Teams weiter hinten steht.</li>
         </ul>
@@ -99,7 +101,7 @@
           <li>Verstärkungen von Unterstützern vervielfachen sich. Zwei Verstärkungen um je 25 % ergeben zusammen +56 %.</li>
           <li>Heilkraft kommt aus <a href="ausruestung.html">Ausrüstung</a> und in der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> aus der Regel „Tag der Heiler“ (+100&nbsp;% für Heiler und Unterstützer). Die Wochenregel „Halbe Heilung“ im <a href="spielmodi.html#traumturm">Traumturm</a> zieht 50&nbsp;% ab. Ohne Heilkraft zählt nur Angriff × Faktor. Heilkraft verstärkt auch Regeneration.</li>
           <li>Zusätzlich setzen viele Fähigkeiten <a href="effekte.html">Effekte</a> wie Verbrennung oder Rüstungsbruch.</li>
-          <li>Gegner setzen keine aktiven Fähigkeiten ein, auch Keeper nicht, die als Gegner auftreten (etwa in der Endlosen Prüfung). Nur im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> setzen beide Teams ihre Fähigkeiten ein. Eine ultimative Fähigkeit zeigen nur Bosse ohne Phasen: die Bosse der Kampagne und der Schlünde (siehe <a href="#bosse">Bosse der Kampagne</a>).</li>
+          <li>Gegner setzen keine aktiven Fähigkeiten ein, auch Keeper nicht, die als Gegner auftreten (etwa in der Endlosen Prüfung). Nur im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> setzen beide Teams ihre Fähigkeiten ein. Sonst zeigen nur Bosse ohne Phasen eine ultimative Fähigkeit: die Bosse der Kampagne und der Schlünde (siehe <a href="#bosse">Bosse der Kampagne</a>).</li>
         </ul>
       </div>
       <div class="frame box" id="schilde">
@@ -111,6 +113,7 @@
           <li>Ein betäubter Kämpfer füllt seine Angriffsleiste nicht. Eine Betäubung von 2&nbsp;Sekunden kostet einen Gegner mit Tempo&nbsp;100 also zwei Angriffe.</li>
           <li>Betäubungen addieren sich nicht: Eine neue zählt nur, wenn sie länger ist als der Rest der alten.</li>
           <li>Kündigt ein Boss einen Großangriff an, bricht eine Betäubung ihn ab (siehe <a href="#phasen">Bosse mit Phasen</a>).</li>
+          <li>Betäuben können nur Fähigkeiten. Deine Keeper werden deshalb nur im Freundeskampf und in der Traumliga betäubt, wo auch das andere Team Fähigkeiten einsetzt.</li>
         </ul>
       </div>
       <div class="frame box" id="passiv">
@@ -120,6 +123,7 @@
           <li><a href="keeper/ames.html">Ames</a>: Der Angriff steigt, je weniger Lebenspunkte übrig sind – um bis zu 60&nbsp;%. Bei halben Lebenspunkten sind es 30&nbsp;%.</li>
           <li><a href="keeper/igo.html">Igo</a> kehrt einmal pro Kampf mit 30&nbsp;% der Lebenspunkte zurück, statt zu fallen. Schädliche Effekte enden dabei.</li>
           <li><strong>Zwillingsbund:</strong> Stehen <a href="keeper/igo.html">Igo</a> und <a href="keeper/ames.html">Ames</a> zusammen im Team, haben beide ×&nbsp;1,75 Angriff und Verteidigung. Das gilt auch, wenn einer der beiden von einem Freund geliehen ist (<a href="konto.html#freund-mitnehmen">Freund mitnehmen</a>).</li>
+          <li>Im <a href="konto.html#freundeskampf">Freundeskampf</a> und in der <a href="spielmodi.html#traumliga">Traumliga</a> gilt das auch für die Keeper des anderen Teams: ihre passiven Fähigkeiten, ihre <a href="effekte.html">Effekte</a>, die Rückkehr und der Zwillingsbund.</li>
           <li>Lebensraub aus <a href="ausruestung.html">Ausrüstung</a> und aus der Regel „Lebensraub“ der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> (+15&nbsp;%) heilt den Angreifer um einen Anteil des Schadens, den sein Treffer anrichtet – gezählt nach Schild und Schadensreduktion, auch über die letzten Lebenspunkte des Ziels hinaus.</li>
         </ul>
       </div>
@@ -140,14 +144,14 @@
       </div>
       <div class="frame box" id="phasen">
         <h2>Bosse mit Phasen</h2>
-        <p>Die Bosse im <a href="spielmodi.html#traumturm">Traumturm</a>, in der <a href="spielmodi.html#traumtiefe">Traumtiefe</a> und im <a href="spielmodi.html#riss">Riss</a>, der Riese der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> und der Hüter am Ende der <a href="spielmodi.html#element-woche">Element-Woche</a> kämpfen in Phasen und kündigen Großangriffe an.</p>
+        <p>Die Bosse im <a href="spielmodi.html#traumturm">Traumturm</a>, in der <a href="spielmodi.html#traumtiefe">Traumtiefe</a> und im <a href="spielmodi.html#riss">Riss</a>, der <a href="spielmodi.html#duo-traumboss">Duo-Traumboss</a>, der Riese der <a href="spielmodi.html#tagespruefung">Tagesprüfung</a> und der Hüter am Ende der <a href="spielmodi.html#element-woche">Element-Woche</a> kämpfen in Phasen und kündigen Großangriffe an.</p>
         <ul>
           <li>Ein Großangriff wird 3&nbsp;Sekunden vorher angekündigt. In dieser Zeit kannst du reagieren: Eine Betäubung bricht ihn ab, Schilde und Schadensreduktion schwächen ihn.</li>
           <li>Die Ziele stehen mit der Ankündigung fest; rote Ringe unter den Keepern zeigen sie. Wer bis zum Treffer fällt, wird übersprungen.</li>
           <li>„Alle … Sekunden“ in den Tabellen ist die Wartezeit bis zur nächsten Ankündigung. Sie beginnt erst, wenn der letzte Großangriff getroffen hat oder abgebrochen wurde, und steht, solange der Boss betäubt ist. Von einem Treffer zum nächsten vergehen also die Wartezeit und 3&nbsp;Sekunden Ankündigung.</li>
           <li>Eine neue Phase beginnt, sobald die Lebenspunkte des Bosses auf den genannten Anteil gefallen sind. Die Änderungen bleiben und vervielfachen sich.</li>
           <li>Die erste Ankündigung einer Phase kommt schon nach der halben Wartezeit.</li>
-          <li>Im Riss beginnen die Phasen nicht nach Lebenspunkten, sondern nach Zeit: nach 20 und nach 40&nbsp;Sekunden. Die Wartezeit beträgt dort 8&nbsp;Sekunden statt 9&nbsp;Sekunden.</li>
+          <li>Im Riss und beim Duo-Traumboss beginnen die Phasen nicht nach Lebenspunkten, sondern nach Zeit: nach 20 und nach 40&nbsp;Sekunden des Versuchs – gezählt wie die 60&nbsp;Sekunden des Versuchs, also auch, während ein Keeper zum Boss läuft (siehe <a href="#bedienung">Tempo</a>). Die Wartezeit beträgt dort 8&nbsp;Sekunden statt 9&nbsp;Sekunden.</li>
           <li>Wann die Bosse im Traumturm in zwei und wann in drei Phasen kämpfen, steht unter <a href="modus-gegner.html#traumturm">Gegner der Spielmodi</a>.</li>
           <li>In der Traumtiefe kämpft der Boss bis Tiefe&nbsp;45 in zwei Phasen, ab Tiefe&nbsp;50 in drei – mit den Grundwerten der Tabellen.</li>
         </ul>
@@ -163,10 +167,11 @@
         <h2>Tempo, Auto-Kampf und Fliehen</h2>
         <ul>
           <li><strong>Tempo:</strong> 1× und 2× stehen jedem offen. 3× gehört zum VIP-Pass.</li>
-          <li>Im <a href="spielmodi.html#riss">Riss</a> laufen die 60&nbsp;Sekunden auch, während ein Keeper zum Boss läuft. Bei 2× laufen die Keeper aber nur wenig schneller als bei 1×. Bei höherem Tempo bleibt in einem Versuch deshalb weniger Zeit für Angriffe.</li>
-          <li><strong>Auto-Kampf:</strong> gehört ebenfalls zum VIP-Pass.</li>
+          <li>Im <a href="spielmodi.html#riss">Riss</a> und beim <a href="spielmodi.html#duo-traumboss">Duo-Traumboss</a> laufen die 60&nbsp;Sekunden eines Versuchs auch, während ein Keeper zum Boss läuft. Bei 2× laufen die Keeper aber nur wenig schneller als bei 1×. Bei höherem Tempo bleibt in einem Versuch deshalb weniger Zeit für Angriffe.</li>
+          <li><strong>Auto-Kampf:</strong> gehört ebenfalls zum VIP-Pass. Im Freundeskampf und in der Traumliga kämpfen beide Teams für jeden von selbst; abschalten lässt sich das dort nicht.</li>
+          <li>Der Auto-Kampf setzt eine ultimative Fähigkeit ein, sobald sie voll ist, und eine aktive, sobald sie bereit ist. Heiler setzen beide nur ein, wenn ein Keeper ihres Teams Lebenspunkte verloren hat – ihre aktive Fähigkeit auch, wenn deren Reinigung einen schädlichen Effekt nehmen kann. Die ultimative Fähigkeit eines Wächters kommt nur, wenn ein Keeper seines Teams keinen Schild hat. Eine schwere Fähigkeit wartet, solange das Ziel keinen Rüstungsbruch trägt und ein nicht betäubter Keeper des Teams ihn mit jedem Standardangriff setzt. Die Keeper kommen in der Reihenfolge des Teams dran; im Freundeskampf und in der Traumliga zuerst das Team, das zuletzt nicht gehandelt hat. Nach dem Einzug einer neuen Welle wartet der Auto-Kampf 0,8&nbsp;Sekunden. Nach diesen Regeln setzt im Freundeskampf und in der Traumliga auch das andere Team seine Fähigkeiten ein.</li>
           <li>Der VIP-Pass ist ein Artikel im Laden. In der Beta ist er gesperrt und lässt sich nicht bekommen.</li>
-          <li><strong>Fliehen:</strong> beendet den Kampf sofort und ohne Ergebnis. Was der Kampf gekostet hat, bleibt verbraucht – siehe <a href="spielmodi.html#allgemein">Spielmodi</a>.</li>
+          <li><strong>Fliehen:</strong> beendet den Kampf sofort und ohne Ergebnis. Was der Kampf gekostet hat, bleibt verbraucht – siehe <a href="spielmodi.html#allgemein">Spielmodi</a>. Nur einen Kampf der <a href="spielmodi.html#traumliga">Traumliga</a> wertet der Server trotzdem.</li>
           <li><strong>Stärke:</strong> Die Zahl „Stärke“ eines Teams ist die Summe über seine Keeper: Lebenspunkte × 0,2 + Angriff + Verteidigung + Tempo × 0,3, gerechnet mit den aktuellen Werten jedes Keepers. Sie dient der Orientierung und ändert im Kampf nichts.</li>
           <li><strong>Zahlen im Kampf:</strong> Ein „!“ hinter einer Schadenszahl heißt Element-Vorteil, „KRIT“ davor ein kritischer Treffer. „×2“ hinter den Lebenspunkten zeigt, wie viele Schildladungen noch übrig sind.</li>
         </ul>
