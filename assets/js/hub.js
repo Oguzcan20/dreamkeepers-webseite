@@ -20,24 +20,49 @@
   var ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   var CODE_LEN = 8, POLL_MS = 3000, TIMEOUT_MS = 15000, RELOAD_MS = 5000;
 
+  // Claude 2026-12-10 (Sitzung Webseite, User „a“: englische Fassung des Portals): dieselbe Datei für portal.html
+  // und en/portal.html. Die Sprache kommt aus <html lang>, der Weg zur Wurzel der Seite aus der Adresse dieses
+  // Skripts ("assets/js/hub.js" oder "../assets/js/hub.js"); die deutsche Seite bleibt, wie sie war.
+  var EN = String(document.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2) === "en";
+  function L(de, en) { return EN ? en : de; }
+  var LOCALE = L("de-DE", "en-GB");
+  var SELF = (document.currentScript && document.currentScript.getAttribute("src")) || "";
+  var UP = SELF.indexOf("assets/js/hub.js") > 0 ? SELF.slice(0, SELF.indexOf("assets/js/hub.js")) : "";
+  if (!/^(\.\.\/)*$/.test(UP)) UP = "";
+
   var T = {
-    gone: "Die Anmeldung in diesem Browser gilt nicht mehr. Verbinde die Seite neu.",
-    ended: "Die Verbindung wurde getrennt. Mit einem neuen Code aus dem Spiel kannst du die Seite wieder verbinden.",
-    refused: "Die Verbindung wurde im Spiel abgelehnt, oder die Zeit ist abgelaufen. Erzeuge im Spiel einen neuen Code.",
-    cancelled: "Abgebrochen. Der Code gilt nicht mehr. Erzeuge im Spiel einen neuen Code.",
-    busy: "Der Server ist gerade beschäftigt. Versuch es gleich noch einmal.",
-    net: "Keine Verbindung zu den Online-Diensten des Spiels. Prüfe dein Internet und versuch es noch einmal.",
-    many: "Zu viele Anfragen. Warte einen Moment und versuch es noch einmal.",
-    storage: "Dein Browser erlaubt dieser Seite keinen Speicher. Ohne ihn kann „Mein Konto“ nicht verbunden bleiben.",
-    server: "Die Online-Dienste des Spiels antworten gerade nicht richtig. Versuch es später noch einmal.",
-    framed: "„Mein Konto“ funktioniert nur, wenn du diese Seite direkt öffnest.",
-    otherTab: "Die Verbindung wurde in einem anderen Fenster beendet.",
-    unlinked: "Verbindung getrennt. Die Anmeldung in diesem Browser ist gelöscht.",
-    unlinkedKept: "Verbindung getrennt. Die anonyme Kennung dieses Browsers ließ sich bei Unity gerade nicht löschen. Sie hat keinen Zugang mehr zu deinem Konto.",
-    forgot: "Die Anmeldung in diesem Browser ist gelöscht.",
-    codeLength: "Der Code hat 8 Zeichen. Du findest ihn im Spiel unter „Community“.",
-    checking: "Prüfe den Code …",
-    loading: "Lade …"
+    gone: L("Die Anmeldung in diesem Browser gilt nicht mehr. Verbinde die Seite neu.",
+      "The sign-in in this browser is no longer valid. Connect the page again."),
+    ended: L("Die Verbindung wurde getrennt. Mit einem neuen Code aus dem Spiel kannst du die Seite wieder verbinden.",
+      "The connection was ended. With a new code from the game you can connect the page again."),
+    refused: L("Die Verbindung wurde im Spiel abgelehnt, oder die Zeit ist abgelaufen. Erzeuge im Spiel einen neuen Code.",
+      "The connection was refused in the game, or the time ran out. Create a new code in the game."),
+    cancelled: L("Abgebrochen. Der Code gilt nicht mehr. Erzeuge im Spiel einen neuen Code.",
+      "Cancelled. The code is no longer valid. Create a new code in the game."),
+    busy: L("Der Server ist gerade beschäftigt. Versuch es gleich noch einmal.",
+      "The server is busy right now. Try again in a moment."),
+    net: L("Keine Verbindung zu den Online-Diensten des Spiels. Prüfe dein Internet und versuch es noch einmal.",
+      "No connection to the online services of the game. Check your internet and try again."),
+    many: L("Zu viele Anfragen. Warte einen Moment und versuch es noch einmal.",
+      "Too many requests. Wait a moment and try again."),
+    storage: L("Dein Browser erlaubt dieser Seite keinen Speicher. Ohne ihn kann „Mein Konto“ nicht verbunden bleiben.",
+      "Your browser allows this page no storage. Without it, “My account” cannot stay connected."),
+    server: L("Die Online-Dienste des Spiels antworten gerade nicht richtig. Versuch es später noch einmal.",
+      "The online services of the game are not answering properly right now. Try again later."),
+    framed: L("„Mein Konto“ funktioniert nur, wenn du diese Seite direkt öffnest.",
+      "“My account” only works when you open this page directly."),
+    otherTab: L("Die Verbindung wurde in einem anderen Fenster beendet.",
+      "The connection was ended in another window."),
+    unlinked: L("Verbindung getrennt. Die Anmeldung in diesem Browser ist gelöscht.",
+      "Disconnected. The sign-in in this browser is deleted."),
+    unlinkedKept: L("Verbindung getrennt. Die anonyme Kennung dieses Browsers ließ sich bei Unity gerade nicht löschen. Sie hat keinen Zugang mehr zu deinem Konto.",
+      "Disconnected. The anonymous ID of this browser could not be deleted at Unity just now. It no longer has access to your account."),
+    forgot: L("Die Anmeldung in diesem Browser ist gelöscht.",
+      "The sign-in in this browser is deleted."),
+    codeLength: L("Der Code hat 8 Zeichen. Du findest ihn im Spiel unter „Community“.",
+      "The code has 8 characters. You find it in the game under “Community”."),
+    checking: L("Prüfe den Code …", "Checking the code …"),
+    loading: L("Lade …", "Loading …")
   };
 
   // ---------------------------------------------------------------- Ansichten
@@ -229,14 +254,17 @@
   function claimText(r) {
     if (!r || !r.ok) return T.busy;
     if (r.state === "invalid") {
-      var t = "Dieser Code passt nicht oder gilt nicht mehr. Erzeuge im Spiel einen neuen Code.";
-      if (typeof r.left === "number") t += r.left > 1 ? " Du hast noch " + r.left + " Versuche in dieser Stunde."
-        : r.left === 1 ? " Du hast noch 1 Versuch in dieser Stunde." : " Das war der letzte Versuch für diese Stunde.";
+      var t = L("Dieser Code passt nicht oder gilt nicht mehr. Erzeuge im Spiel einen neuen Code.",
+        "This code does not match or is no longer valid. Create a new code in the game.");
+      if (typeof r.left === "number") t += r.left > 1 ? L(" Du hast noch " + r.left + " Versuche in dieser Stunde.", " You have " + r.left + " more tries this hour.")
+        : r.left === 1 ? L(" Du hast noch 1 Versuch in dieser Stunde.", " You have 1 more try this hour.")
+        : L(" Das war der letzte Versuch für diese Stunde.", " That was the last try for this hour.");
       return t;
     }
     if (r.state === "blocked") {
       var m = Math.max(1, Math.floor(Number(r.minutes)) || 1);
-      return "Zu viele falsche Codes. Versuch es in etwa " + (m === 1 ? "1 Minute" : m + " Minuten") + " wieder.";
+      return L("Zu viele falsche Codes. Versuch es in etwa " + (m === 1 ? "1 Minute" : m + " Minuten") + " wieder.",
+        "Too many wrong codes. Try again in about " + (m === 1 ? "1 minute" : m + " minutes") + ".");
     }
     return T.busy;
   }
@@ -265,15 +293,16 @@
   function stopWait() { clearTimeout(pollTimer); clearInterval(tickTimer); pollTimer = 0; tickTimer = 0; pollFails = 0; }
   function tick() {
     var left = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    var clock = Math.floor(left / 60) + ":" + (left % 60 < 10 ? "0" : "") + (left % 60);
     out("wait-time").textContent = left > 0
-      ? "Der Code gilt noch " + Math.floor(left / 60) + ":" + (left % 60 < 10 ? "0" : "") + (left % 60) + " Minuten."
-      : "Die Zeit ist abgelaufen.";
+      ? L("Der Code gilt noch " + clock + " Minuten.", "The code is valid for another " + clock + " minutes.")
+      : L("Die Zeit ist abgelaufen.", "The time has run out.");
   }
   function fillWait(r) {
     var name = typeof r.name === "string" ? r.name : "";
     out("wait-who").textContent = name
-      ? "Diese Seite möchte sich mit dem Spielkonto „" + name + "“ verbinden."
-      : "Diese Seite möchte sich mit einem Spielkonto verbinden.";
+      ? L("Diese Seite möchte sich mit dem Spielkonto „" + name + "“ verbinden.", "This page wants to connect with the game account “" + name + "”.")
+      : L("Diese Seite möchte sich mit einem Spielkonto verbinden.", "This page wants to connect with a game account.");
     out("check").textContent = String(r.check || "").replace(/[^0-9]/g, "").slice(0, 4);
     deadline = Date.now() + Math.max(1, Number(r.seconds) || 0) * 1000;
     tick();
@@ -316,13 +345,14 @@
 
   // ---------------------------------------------------------------- Mein Konto
   var ELF = ["ember", "tide", "bloom", "lunar", "astral"];
-  var RAR = ["Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mythisch", "Exklusiv"];
+  var RAR = EN ? ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic", "Exclusive"]
+    : ["Gewöhnlich", "Ungewöhnlich", "Selten", "Episch", "Legendär", "Mythisch", "Exklusiv"];
   var FIG = {}, FIGS = [];
   (Array.isArray(window.DK_FIGUREN) ? window.DK_FIGUREN : []).forEach(function (f) {
     if (f && typeof f.id === "string" && /^[a-z0-9_]+$/.test(f.id) && !FIG[f.id]) { FIG[f.id] = f; FIGS.push(f); }
   });
   function num(v) { v = Math.floor(Number(v)); return isFinite(v) && v > 0 ? v : 0; }
-  function nf(n) { return num(n).toLocaleString("de-DE"); }
+  function nf(n) { return num(n).toLocaleString(LOCALE); }
   var MAX_STARS = num(DATA.maxStars) || 5, MAX_TEAM = num(DATA.maxTeam) || 4;
 
   function stat(label, value, total, unit) {
@@ -330,7 +360,7 @@
     li.appendChild(el("span", "hub-stat-label", label));
     var shown = total ? Math.min(value, total) : value;
     var v = el("span", "hub-stat-value", nf(shown));
-    if (total) v.appendChild(el("span", "hub-stat-of", " von " + nf(total)));
+    if (total) v.appendChild(el("span", "hub-stat-of", L(" von ", " of ") + nf(total)));
     li.appendChild(v);
     if (unit) li.appendChild(el("span", "hub-stat-unit", unit));
     if (total) {
@@ -347,21 +377,21 @@
     n = num(n);
     var s = el("span", "hub-stars");
     s.setAttribute("role", "img");
-    if (n > MAX_STARS) { s.textContent = n + " ★"; s.setAttribute("aria-label", n + " Sterne"); return s; }
+    if (n > MAX_STARS) { s.textContent = n + " ★"; s.setAttribute("aria-label", n + L(" Sterne", " stars")); return s; }
     var t = "";
     for (var i = 0; i < MAX_STARS; i++) t += i < n ? "★" : "☆";
     s.textContent = t;
-    s.setAttribute("aria-label", n + " von " + MAX_STARS + " Sternen");
+    s.setAttribute("aria-label", n + L(" von ", " of ") + MAX_STARS + L(" Sternen", " stars"));
     return s;
   }
   function pic(f) {
     var p = el("span", "pic");
     var img = document.createElement("img");
     img.loading = "lazy"; img.width = 320; img.height = 320; img.alt = "";
-    img.src = "assets/img/figuren/" + encodeURIComponent(f.id) + ".jpg";
+    img.src = UP + "assets/img/figuren/" + encodeURIComponent(f.id) + ".jpg";
     p.appendChild(img);
     var e = ELF[f.el];
-    if (e) { var c = document.createElement("img"); c.className = "crystal"; c.alt = ""; c.src = "assets/img/kristall-" + e + ".png"; p.appendChild(c); }
+    if (e) { var c = document.createElement("img"); c.className = "crystal"; c.alt = ""; c.src = UP + "assets/img/kristall-" + e + ".png"; p.appendChild(c); }
     return p;
   }
   function keeperCard(f, level, starCount, count, missing) {
@@ -373,35 +403,35 @@
     if (missing) {
       var r = RAR[f.rar] ? el("span", "rar rar-" + f.rar, RAR[f.rar]) : el("span");
       meta.appendChild(r);
-      meta.appendChild(el("span", "", "fehlt noch"));
+      meta.appendChild(el("span", "", L("fehlt noch", "not owned yet")));
     } else {
-      meta.appendChild(el("span", "", "Stufe " + nf(level)));
+      meta.appendChild(el("span", "", L("Stufe ", "Level ") + nf(level)));
       meta.appendChild(stars(starCount));
     }
     a.appendChild(meta);
-    if (!missing && num(count) > 1) a.appendChild(el("span", "hub-card-count", nf(count) + " Stück"));
+    if (!missing && num(count) > 1) a.appendChild(el("span", "hub-card-count", nf(count) + L(" Stück", " copies")));
     return a;
   }
   function otherCard() {
     var d = el("div", "card frame hub-card hub-other");
     var p = el("span", "pic");
     var img = document.createElement("img");
-    img.alt = ""; img.width = 96; img.height = 96; img.src = "assets/img/favicon.png";
+    img.alt = ""; img.width = 96; img.height = 96; img.src = UP + "assets/img/favicon.png";
     p.appendChild(img);
     d.appendChild(p);
-    d.appendChild(el("strong", "hub-card-name", "Weiterer Keeper"));
+    d.appendChild(el("strong", "hub-card-name", L("Weiterer Keeper", "Another keeper")));
     var meta = el("span", "hub-card-meta");
-    meta.appendChild(el("span", "", "nicht im Wiki"));
+    meta.appendChild(el("span", "", L("nicht im Wiki", "not in the wiki")));
     d.appendChild(meta);
     return d;
   }
   function render(r) {
     var p = r.profile && typeof r.profile === "object" ? r.profile : null;
-    out("name").textContent = typeof r.name === "string" && r.name ? "Spielername: " + r.name : "";
+    out("name").textContent = typeof r.name === "string" && r.name ? L("Spielername: ", "Player name: ") + r.name : "";
     var when = typeof r.at === "string" && r.at ? new Date(r.at) : null;
     out("saved").textContent = when && !isNaN(when.getTime())
-      ? "Online-Spielstand vom " + when.toLocaleDateString("de-DE", { day: "numeric", month: "long", year: "numeric" }) +
-        ", " + when.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr"
+      ? L("Online-Spielstand vom ", "Online save of ") + when.toLocaleDateString(LOCALE, { day: "numeric", month: "long", year: "numeric" }) +
+        ", " + when.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" }) + L(" Uhr", "")
       : "";
     box("nosave").hidden = !!p;
     box("profile").hidden = !p;
@@ -410,17 +440,17 @@
     if (!p) return;
 
     var S = out("stats");
-    S.appendChild(stat("Spielerstufe", num(p.level)));
-    S.appendChild(stat("Kampagne", num(p.stage), num(DATA.stages), "Stufen geschafft"));
-    S.appendChild(stat("Die Endlose Prüfung", num(p.arena), num(DATA.arena), "Etagen geschafft"));
-    S.appendChild(stat("Traumturm", num(p.tower), num(DATA.tower), "Etagen geschafft"));
-    S.appendChild(stat("Der Riss", num(p.riftBest), 0, "Schaden im besten Versuch"));
-    S.appendChild(stat("Gewonnene Kämpfe", num(p.wins)));
-    S.appendChild(stat("Besiegte Bosse", num(p.bosses)));
-    S.appendChild(stat("Beschwörungen", num(p.summons)));
-    S.appendChild(stat("Siege in der Endlosen Prüfung", num(p.arenaWins)));
-    S.appendChild(stat("Schlünde geschafft", num(p.dungeons)));
-    S.appendChild(stat("Erfolge", num(p.achievementTiers), 0, "Stufen erreicht"));
+    S.appendChild(stat(L("Spielerstufe", "Player level"), num(p.level)));
+    S.appendChild(stat(L("Kampagne", "Campaign"), num(p.stage), num(DATA.stages), L("Stufen geschafft", "stages cleared")));
+    S.appendChild(stat(L("Die Endlose Prüfung", "The Endless Trial"), num(p.arena), num(DATA.arena), L("Etagen geschafft", "floors cleared")));
+    S.appendChild(stat(L("Traumturm", "Dream Tower"), num(p.tower), num(DATA.tower), L("Etagen geschafft", "floors cleared")));
+    S.appendChild(stat(L("Der Riss", "The Rift"), num(p.riftBest), 0, L("Schaden im besten Versuch", "damage in the best attempt")));
+    S.appendChild(stat(L("Gewonnene Kämpfe", "Battles won"), num(p.wins)));
+    S.appendChild(stat(L("Besiegte Bosse", "Bosses defeated"), num(p.bosses)));
+    S.appendChild(stat(L("Beschwörungen", "Summons"), num(p.summons)));
+    S.appendChild(stat(L("Siege in der Endlosen Prüfung", "Wins in the Endless Trial"), num(p.arenaWins)));
+    S.appendChild(stat(L("Schlünde geschafft", "Dungeons cleared"), num(p.dungeons)));
+    S.appendChild(stat(L("Erfolge", "Achievements"), num(p.achievementTiers), 0, L("Stufen erreicht", "tiers reached")));
 
     var team = (Array.isArray(p.team) ? p.team : []).slice(0, MAX_TEAM);
     var TM = out("team");
@@ -437,7 +467,7 @@
       if (k && typeof k.id === "string" && FIG[k.id]) own[k.id] = k; else unknown++;
     });
     var order = FIGS.slice().sort(function (a, b) {
-      return (own[b.id] ? 1 : 0) - (own[a.id] ? 1 : 0) || num(b.rar) - num(a.rar) || String(a.name).localeCompare(String(b.name), "de");
+      return (own[b.id] ? 1 : 0) - (own[a.id] ? 1 : 0) || num(b.rar) - num(a.rar) || String(a.name).localeCompare(String(b.name), L("de", "en"));
     });
     var C = out("coll");
     C.textContent = "";
@@ -446,8 +476,9 @@
       C.appendChild(item(k ? keeperCard(f, k.level, k.stars, k.count, false) : keeperCard(f, 0, 0, 0, true)));
     });
     var have = Object.keys(own).length, others = num(p.others) + unknown;
-    out("coll-count").textContent = have + " von " + FIGS.length + " Keepern aus dem Wiki" +
-      (others ? ", dazu " + others + (others === 1 ? " weiterer" : " weitere") : "") + ".";
+    out("coll-count").textContent = EN
+      ? have + " of " + FIGS.length + " keepers from the wiki" + (others ? ", plus " + others + " more" : "") + "."
+      : have + " von " + FIGS.length + " Keepern aus dem Wiki" + (others ? ", dazu " + others + (others === 1 ? " weiterer" : " weitere") : "") + ".";
   }
   async function loadProfile(focus) {
     var r = await run("HubProfile", {});
@@ -502,7 +533,7 @@
       lastReload = Date.now();
       guard(async function () {
         say("account-msg", T.loading);
-        try { await loadProfile(false); if (current === "account") say("account-msg", "Stand neu geladen."); }
+        try { await loadProfile(false); if (current === "account") say("account-msg", L("Stand neu geladen.", "Reloaded.")); }
         catch (e) { fail(e, "account-msg"); }
       });
     },

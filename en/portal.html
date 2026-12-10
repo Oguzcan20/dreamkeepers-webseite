@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player portal – DreamKeepers</title>
+<meta name="description" content="Your DreamKeepers account in the browser: progress, team and collection.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Player portal – DreamKeepers">
+<meta property="og:description" content="Your DreamKeepers account in the browser: progress, team and collection.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/en/portal.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamkeepers.de/en/portal.html">
+<!-- vorschau (web_extra.py) -->
+<meta property="og:site_name" content="DreamKeepers">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="The DreamKeepers logo with the five element crystals in front of floating ruins">
+<meta name="twitter:image:alt" content="The DreamKeepers logo with the five element crystals in front of floating ruins">
+<!-- /vorschau -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://player-auth.services.api.unity.com https://cloud-code.services.api.unity.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<link rel="alternate" hreflang="de" href="https://dreamkeepers.de/portal.html">
+<link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/portal.html">
+<link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/portal.html">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../en/index.html"><img src="../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="../en/index.html">Game</a>
+    <a href="../en/figuren.html">Keepers</a>
+    <a href="../en/wiki/index.html">Wiki</a>
+    <a href="../en/neuigkeiten.html">News</a>
+    <a href="../forum.html" hreflang="de">Forum</a>
+    <a href="../rangliste.html" hreflang="de">Leaderboard</a>
+    <a href="../en/beta.html">Beta</a>
+    <a href="../en/portal.html" aria-current="page">Portal</a>
+  </nav>
+  <a class="lang-switch" href="../portal.html" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>Player <span class="gold">portal</span></h1>
+    <p>Your progress from the game, here in the browser.</p>
+  </div>
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="hub frame" id="hub">
+        <noscript>
+          <h2>My account</h2>
+          <p>Please turn on JavaScript for “My account”.</p>
+        </noscript>
+
+        <div data-view="load" hidden>
+          <h2 tabindex="-1">My account</h2>
+          <p class="muted" role="status">One moment …</p>
+        </div>
+
+        <div data-view="off" hidden>
+          <h2 tabindex="-1">My account</h2>
+          <p>“My account” is switched off right now. You can find your progress in the game.</p>
+        </div>
+
+        <div data-view="fail" hidden>
+          <h2 tabindex="-1">My account</h2>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="fail-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-gold" data-act="retry">Try again</button></p>
+        </div>
+
+        <div data-view="intro" hidden>
+          <h2 tabindex="-1">My account</h2>
+          <p class="hub-lead">See your progress, your team and your collection in the browser.</p>
+          <ul class="hub-points">
+            <li>You connect this page with a code from the game. No password, no new registration.</li>
+            <li>The page can only read. It cannot change your save and cannot delete your account.</li>
+            <li>You can disconnect at any time: here or in the game.</li>
+          </ul>
+          <p><button type="button" class="btn btn-gold" data-act="start">Connect with the game</button></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="intro-msg"></p>
+          <p class="muted hub-small">Only with this button does the page contact the online services of the game (Unity Gaming Services) and remember a sign-in in this browser. More in the <a href="../datenschutz.html" hreflang="de" lang="de">privacy policy (German)</a>.</p>
+        </div>
+
+        <div data-view="code" hidden>
+          <h2 tabindex="-1">Enter the code from the game</h2>
+          <ol class="steps">
+            <li>Open the game and tap the <strong>gear</strong> at the top right.</li>
+            <li>In the account box choose <strong>“Community”</strong> and tap <strong>“Create code”</strong>. The code is valid for 10 minutes.</li>
+            <li>Enter the code here and then confirm the connection in the game.</li>
+          </ol>
+          <form class="hub-form" data-form="code" novalidate>
+            <label for="hub-code">Code</label>
+            <input id="hub-code" name="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="24" placeholder="XXXX-XXXX" aria-describedby="hub-code-msg">
+            <button type="submit" class="btn btn-gold">Check code</button>
+          </form>
+          <p class="hub-msg" role="status" aria-live="polite" id="hub-code-msg" data-out="code-msg"></p>
+          <p class="hub-foot"><button type="button" class="hub-linkbtn" data-act="forget">Delete the sign-in in this browser</button></p>
+        </div>
+
+        <div data-view="wait" hidden>
+          <h2 tabindex="-1">Now confirm in the game</h2>
+          <p data-out="wait-who"></p>
+          <p class="hub-check"><span class="hub-check-label">Check number</span><span class="hub-check-num" data-out="check"></span></p>
+          <p>The game shows the same check number. If it matches, tap <strong>“Yes, connect”</strong> there. If the game shows a different number, tap “No, refuse” there.</p>
+          <p class="muted" data-out="wait-time"></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="wait-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-ghost" data-act="cancel">Cancel</button></p>
+        </div>
+
+        <div data-view="account" hidden>
+          <div class="hub-head">
+            <div>
+              <h2 tabindex="-1">My account</h2>
+              <p class="hub-name" data-out="name"></p>
+              <p class="muted hub-small" data-out="saved"></p>
+            </div>
+            <p class="hub-actions">
+              <button type="button" class="btn btn-ghost btn-small" data-act="reload">Reload</button>
+              <button type="button" class="btn btn-ghost btn-small" data-act="unlink">Disconnect</button>
+            </p>
+          </div>
+          <div class="hub-confirm" data-box="unlink" hidden>
+            <p>Really disconnect? This page will then no longer show your progress. Your save stays as it is.</p>
+            <p><button type="button" class="btn btn-gold btn-small" data-act="unlink-yes">Yes, disconnect</button><button type="button" class="btn btn-ghost btn-small" data-act="unlink-no">No</button></p>
+          </div>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="account-msg"></p>
+          <div data-box="nosave" hidden>
+            <p>There is no online save for this account yet. Play a round and then tap “Reload”.</p>
+          </div>
+          <div data-box="profile" hidden>
+            <h3>Progress</h3>
+            <ul class="hub-stats" data-out="stats"></ul>
+            <h3>Your team</h3>
+            <ul class="hub-cards" data-out="team"></ul>
+            <p class="muted" data-out="team-empty" hidden>You have not set up a team yet.</p>
+            <h3>Your collection</h3>
+            <p class="muted" data-out="coll-count"></p>
+            <ul class="hub-cards" data-out="coll"></ul>
+          </div>
+          <p class="muted hub-small hub-foot">The numbers come from your last save stored online. This page can only read.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="modes">
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🏆</div><h3>Rift leaderboard</h3><p>Weekly and season leaderboard with place, player name and damage – without starting the game. With a connected account you also see your own place there. <a href="../rangliste.html" hreflang="de" lang="de">To the leaderboard (German)</a></p></article>
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">🔐</div><h3>With your game account</h3><p>You connect the page with a code from the game. No new registration, no password.</p></article>
+        <article class="mode frame reveal"><div class="ico" aria-hidden="true">👁️</div><h3>Read only</h3><p>The page shows your progress. It cannot change or delete anything.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../en/wiki/index.html">Wiki</a><a href="../en/neuigkeiten.html">News</a><a href="../forum.html" hreflang="de">Forum</a><a href="../rangliste.html" hreflang="de">Leaderboard</a><a href="../en/beta.html">Beta</a><a href="../en/portal.html">Player portal</a><a href="../en/presse.html">Press</a><a href="../konto-loeschen.html" hreflang="de">Delete account</a><a href="../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../nutzungsbedingungen.html" hreflang="de">Terms of use</a><a href="../impressum.html" hreflang="de">Legal notice</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../assets/js/figuren-en.js"></script>
+<script src="../assets/js/hub-data.js"></script>
+<script src="../assets/js/hub-config.js"></script>
+<script src="../assets/js/hub.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
