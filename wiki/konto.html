@@ -153,7 +153,7 @@
           <li>Andere Spieler findest du unter „Hinzufügen“ über ihren genauen Spielernamen (Groß- und Kleinschreibung egal) oder ihren Freundescode. Dort steht auch dein eigener Code: 8 Zeichen, angezeigt als XXXX-XXXX.</li>
           <li>Du kannst bis zu 50 Freunde haben. Eine Anfrage muss der andere annehmen. Haben beide einander angefragt, seid ihr sofort Freunde.</li>
           <li>Offen haben kannst du höchstens 50 eigene Anfragen, und jeder Spieler bekommt höchstens 50 offene Anfragen. Blockieren kannst du bis zu 100 Spieler.</li>
-          <li>Ist beim Annehmen die Freundesliste des anderen voll oder warten bei ihm schon 50 Anfragen, wenn du ihn anfragst, steht dort „Die Freundesliste dieses Spielers ist voll.“</li>
+          <li>Ist beim Annehmen die Freundesliste des anderen voll oder warten bei ihm schon 50 Anfragen, wenn du ihn anfragst, steht dort „Die Freundesliste dieses Spielers ist voll, oder bei ihm warten schon zu viele Anfragen.“</li>
           <li>Unter „Anfragen“ nimmst du eine Anfrage mit „Annehmen“ an oder lehnst sie mit „Ablehnen“ ab. „Blockieren“ blockiert den Spieler gleich; auch hier fragt das Spiel mit „Sicher?“ nach. Deine eigenen Anfragen ziehst du dort mit „Zurückziehen“ zurück.</li>
           <li>Jedem Freund kannst du einmal am Tag einen Traumfunken schicken. Er bekommt dafür 50&nbsp;Gold.</li>
           <li>Geschenkte Traumfunken holst du mit „Abholen“ ab: höchstens 20 am Tag, also bis zu 1.000&nbsp;Gold. Was liegen bleibt, wartet bis zu 7&nbsp;Tage, höchstens 50 Traumfunken.</li>
@@ -224,7 +224,7 @@
         <ul>
           <li>Im Profil eines Freundes startest du mit „Freundeskampf (heute noch 20)“ einen Kampf gegen sein Team. Das geht nur mit bestätigten Freunden und ab Version 30 des Spiels; älteren Versionen fehlt der Knopf.</li>
           <li>Dein Kampagnen-Team (2 bis 4 Keeper) kämpft gegen die <a href="#verteidigung">Verteidigung</a> deines Freundes (1 bis 4 Keeper). Hat er keine gewählt, verteidigt sein Kampagnen-Team. Seine Keeper kämpfen so, wie er sie hat – mit Stufe, Sternen, Fähigkeitsstufe, Bindung und Ausrüstung, wie bei <a href="#freund-mitnehmen">Freund mitnehmen</a>. Keeper, die deine Spielversion noch nicht kennt, fallen aus seinem Team heraus.</li>
-          <li>Vorher kommt wie sonst die Kampfvorbereitung. Einen Keeper eines Freundes mitnehmen kannst du hier nicht. Hat dein Team weniger als 2 Keeper, startet der Kampf dort nicht („Dieser Kampf braucht mindestens 2 Dreamkeeper im Team.“).</li>
+          <li>Vorher kommt wie sonst die Kampfvorbereitung. Einen Keeper eines Freundes mitnehmen kannst du hier nicht. Hat dein Team weniger als 2 Keeper, fragt das Spiel den Server gar nicht erst, und im Profil steht „Dieser Kampf braucht mindestens 2 Dreamkeeper im Team.“ – ohne Team „Stelle zuerst ein Team auf.“ Dann zählt der Kampf nicht.</li>
           <li>Beide Teams kämpfen von selbst (Auto-Kampf). Fähigkeiten antippen kannst du im Freundeskampf nicht.</li>
           <li>Für beide Teams gelten dieselben Regeln wie für deine Keeper: Fähigkeiten, ultimative Fähigkeiten, Kits und Rückkehr wirken auf beiden Seiten, und beide greifen den vordersten Gegner an. Der Zwillingsbund gilt auch im Team deines Freundes. Es gibt keine Wellen und keinen Boss.</li>
           <li>Streuung und Volltreffer bestimmt eine Zufallszahl, die der Server für diesen Kampf schickt: Mit derselben Zahl liefe der Kampf genauso. Sind zwei Kämpfer verschiedener Teams im selben Moment dran – gleich weit und gleich schnell –, kommt das Team zuerst, das zuletzt nicht gehandelt hat; vor dem ersten Zug entscheidet die Zufallszahl.</li>
@@ -232,7 +232,7 @@
           <li>Ein Freundeskampf dauert höchstens 90&nbsp;Sekunden Kampfzeit. Ist dann noch kein Team besiegt, gewinnt das Team, das mehr von seinem ganzen Leben übrig hat; bei gleichem Anteil hast du verloren. Im Ergebnis steht dann „Zeit um (90 s): gewonnen hat, wer mehr Leben übrig hatte.“</li>
           <li>Am Ende steht zum Beispiel „Du hast gegen Anna gewonnen!“ oder „Anna hat diesmal gewonnen.“ und darunter, wie viele Freundeskämpfe du heute noch hast. „Zu den Freunden“ bringt dich zurück in den Hafen zur Freundesliste.</li>
           <li>Ein Freundeskampf kostet nichts und bringt nichts: keine Energie, keine EP, keine Bindung, keine Punkte, keine Belohnung, und er zählt für keine Mission.</li>
-          <li>Du hast 20 Freundeskämpfe am Tag, egal gegen welchen Freund. Gezählt wird schon, wenn du auf den Knopf tippst – auch wenn du danach nicht kämpfst, verlierst oder fliehst. Der Tag zählt nach Weltzeit (UTC), wie bei den Traumfunken. Sind alle verbraucht, steht dort „Heute keine Freundeskämpfe mehr“.</li>
+          <li>Du hast 20 Freundeskämpfe am Tag, egal gegen welchen Freund. Gezählt wird, sobald das Spiel den Server nach dem Team deines Freundes fragt – auch wenn du danach nicht kämpfst, verlierst oder fliehst. Der Tag zählt nach Weltzeit (UTC), wie bei den Traumfunken. Sind alle verbraucht, steht dort „Heute keine Freundeskämpfe mehr“.</li>
           <li>Hat dein Freund noch kein Team auf dem Server, steht dort „Dein Freund hat noch kein Team zum Kämpfen.“ Dann zählt der Kampf nicht.</li>
           <li>Der Server merkt sich nur, wie viele Freundeskämpfe du heute angefragt hast – nicht gegen wen und nicht, wie sie ausgingen. Mehr dazu in der <a href="../datenschutz.html">Datenschutzerklärung</a>.</li>
         </ul>
@@ -282,7 +282,7 @@
           <li>Alle Einzelheiten stehen auf der Seite <a href="../konto-loeschen.html">Konto löschen</a>.</li>
         </ul>
       </div>
-      <p class="stand">Stand: Beta-Version 32. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
+      <p class="stand">Stand: Beta-Version 33. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
     </div>
   </section>
 </main>
