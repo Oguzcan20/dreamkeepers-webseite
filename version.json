@@ -1,13 +1,13 @@
 {
- "version": 32,
+ "version": 33,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 31,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v32/DreamKeepers-Beta-Update-v31-auf-v32.zip",
- "updateBytes": 218281295,
- "updateSha256": "607330b96862fcad5a6a14bde3f2541dbe85fc14bc74981b12bd69aae56f448b",
- "notesDe": "Neu: der Duo-Traumboss – bilde mit einem Freund ein Duo, euer Schaden zählt zusammen, jede Schwelle belohnt euch beide.",
- "notesEn": "New: the Duo Dream Boss – team up with a friend, your damage adds up, every threshold rewards you both.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261209-v32/DreamKeepers-Beta.zip",
- "fullBytes": 616390208,
- "fullSha256": "7f3c39b73a3f09dfbfd72fab39ab3654d274f5a6c5e54e8ff4cf780f2a59f2d7"
+ "updateFrom": 0,
+ "updateUrl": "",
+ "updateBytes": 0,
+ "updateSha256": "",
+ "notesDe": "Neu: eigene 3D-Modelle für Albtraumwächter und Aetherion, neue Klänge und Stimmen, Standardangriff zweizeilig in „Figur ansehen“.",
+ "notesEn": "New: own 3D models for the Nightmare Warden and Aetherion, new sounds and voices, two-line basic attack in \"Inspect keeper\".",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261210-v33/DreamKeepers-Beta.zip",
+ "fullBytes": 623921447,
+ "fullSha256": "3e5faa2af51eed65fd24222118b6b45b1117603f99390f414b8da8e631fa330a"
 }
