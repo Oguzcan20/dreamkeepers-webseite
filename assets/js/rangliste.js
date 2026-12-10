@@ -19,23 +19,34 @@
   var CODE = LOCAL && typeof cfg.codeBase === "string" && cfg.codeBase ? cfg.codeBase : "https://cloud-code.services.api.unity.com";
   var KEY = "dk_hub_session_v1", OK_KEY = "dk_rangliste_ok";
   var TIMEOUT_MS = 15000;
+  // Claude 2026-12-11 (Sitzung Webseite, User „a“: englische Fassung der Rangliste): dieselbe Datei für rangliste.html
+  // und en/rangliste.html; die Sprache kommt aus <html lang>. Die deutsche Seite bleibt, wie sie war.
+  var EN = String(document.documentElement.getAttribute("lang") || "").toLowerCase().slice(0, 2) === "en";
+  function L(de, en) { return EN ? en : de; }
   // Wochenwechsel montags 00:00 UTC; die Saison wechselt am 1. Januar, April, Juli und Oktober um 00:00 UTC
   // (wie die Ranglisten im Spiel, Dateien rift_weekly_dmg.lb und rift_season_dmg.lb).
   var TABS = [
-    { id: "woche", board: "week", name: "Diese Woche" },
-    { id: "saison", board: "season", name: "Saison" },
-    { id: "letzte", board: "lastweek", name: "Letzte Woche" }
+    { id: "woche", board: "week", name: L("Diese Woche", "This week") },
+    { id: "saison", board: "season", name: L("Saison", "Season") },
+    { id: "letzte", board: "lastweek", name: L("Letzte Woche", "Last week") }
   ];
   var tabOf = function (id) { for (var i = 0; i < TABS.length; i++) if (TABS[i].id === id) return TABS[i]; return TABS[0]; };
 
   var T = {
-    busy: "Der Server ist gerade beschäftigt. Versuch es gleich noch einmal.",
-    net: "Keine Verbindung zu den Online-Diensten des Spiels. Prüfe dein Internet und versuch es noch einmal.",
-    many: "Zu viele Anfragen. Warte einen Moment und versuch es noch einmal.",
-    storage: "Dein Browser erlaubt dieser Seite keinen Speicher. Ohne ihn kann die Rangliste nicht geladen werden.",
-    server: "Die Online-Dienste des Spiels antworten gerade nicht richtig. Versuch es später noch einmal.",
-    framed: "Die Rangliste funktioniert nur, wenn du diese Seite direkt öffnest.",
-    gone: "Die Anmeldung in diesem Browser gilt nicht mehr. Lade die Seite neu."
+    busy: L("Der Server ist gerade beschäftigt. Versuch es gleich noch einmal.",
+      "The server is busy right now. Try again in a moment."),
+    net: L("Keine Verbindung zu den Online-Diensten des Spiels. Prüfe dein Internet und versuch es noch einmal.",
+      "No connection to the online services of the game. Check your internet and try again."),
+    many: L("Zu viele Anfragen. Warte einen Moment und versuch es noch einmal.",
+      "Too many requests. Wait a moment and try again."),
+    storage: L("Dein Browser erlaubt dieser Seite keinen Speicher. Ohne ihn kann die Rangliste nicht geladen werden.",
+      "Your browser allows this page no storage. Without it, the leaderboard cannot be loaded."),
+    server: L("Die Online-Dienste des Spiels antworten gerade nicht richtig. Versuch es später noch einmal.",
+      "The online services of the game are not answering properly right now. Try again later."),
+    framed: L("Die Rangliste funktioniert nur, wenn du diese Seite direkt öffnest.",
+      "The leaderboard only works when you open this page directly."),
+    gone: L("Die Anmeldung in diesem Browser gilt nicht mehr. Lade die Seite neu.",
+      "The sign-in in this browser is no longer valid. Reload the page.")
   };
 
   // ---------------------------------------------------------------- kleine Helfer
@@ -61,13 +72,23 @@
   }
   function link(text, href) { var a = el("a", "", text); a.href = href; return a; }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
-  function nf(n) { n = Math.floor(Number(n) || 0); return n.toLocaleString("de-DE"); }
+  function nf(n) { n = Math.floor(Number(n) || 0); return n.toLocaleString(L("de-DE", "en-GB")); }
   function two(n) { return (n < 10 ? "0" : "") + n; }
-  var DAYS = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
-  function day(d) { return two(d.getDate()) + "." + two(d.getMonth() + 1) + "." + d.getFullYear(); }
-  function at(d) { return DAYS[d.getDay()] + ", " + day(d) + ", " + two(d.getHours()) + ":" + two(d.getMinutes()) + " Uhr"; }
+  var DAYS = EN ? ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+    : ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  var MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function day(d) {
+    return EN ? d.getDate() + " " + MONTHS_EN[d.getMonth()] + " " + d.getFullYear()
+      : two(d.getDate()) + "." + two(d.getMonth() + 1) + "." + d.getFullYear();
+  }
+  function at(d) { return DAYS[d.getDay()] + ", " + day(d) + ", " + two(d.getHours()) + ":" + two(d.getMinutes()) + L(" Uhr", ""); }
   function left(ms) {
     var m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), mi = m % 60;
+    if (EN) {
+      if (d > 0) return d + (d === 1 ? " day" : " days") + (h > 0 ? " and " + h + (h === 1 ? " hour" : " hours") : "") + " left";
+      if (h > 0) return h + (h === 1 ? " hour" : " hours") + (mi > 0 ? " and " + mi + " min." : "") + " left";
+      return mi > 0 ? mi + " min. left" : "any moment now";
+    }
     if (d > 0) return "noch " + d + (d === 1 ? " Tag" : " Tage") + (h > 0 ? " und " + h + (h === 1 ? " Stunde" : " Stunden") : "");
     if (h > 0) return "noch " + h + (h === 1 ? " Stunde" : " Stunden") + (mi > 0 ? " und " + mi + " Min." : "");
     return mi > 0 ? "noch " + mi + " Min." : "gleich";
@@ -196,31 +217,36 @@
     var p = clear(out("period")), now = Date.now();
     if (tab.board === "week") {
       var we = weekEnd(now);
-      p.appendChild(document.createTextNode("Die Woche endet " + at(we) + " (" + left(we - now) + "). Danach beginnt eine neue Woche bei null."));
+      p.appendChild(document.createTextNode(L("Die Woche endet " + at(we) + " (" + left(we - now) + "). Danach beginnt eine neue Woche bei null.",
+        "The week ends " + at(we) + " (" + left(we - now) + "). Then a new week starts at zero.")));
     } else if (tab.board === "season") {
       var se = seasonEnd(now);
-      p.appendChild(document.createTextNode("Die Saison endet " + at(se) + " (" + left(se - now) + ")."));
+      p.appendChild(document.createTextNode(L("Die Saison endet " + at(se) + " (" + left(se - now) + ").",
+        "The season ends " + at(se) + " (" + left(se - now) + ").")));
     } else if (r && r.start && r.end) {
       var a = new Date(Date.parse(r.start)), b = new Date(Date.parse(r.end) - 1);
-      p.appendChild(document.createTextNode("Abgeschlossene Woche vom " + day(a) + " bis " + day(b) + "."));
+      p.appendChild(document.createTextNode(L("Abgeschlossene Woche vom " + day(a) + " bis " + day(b) + ".",
+        "Finished week from " + day(a) + " to " + day(b) + ".")));
     }
   }
   function drawMine(tab, r) {
     var m = clear(out("mine"));
     if (!r.linked) {
-      m.appendChild(document.createTextNode("Deinen eigenen Platz siehst du hier, wenn du die Seite mit deinem Spielkonto verbindest: "));
-      m.appendChild(link("im Spieler-Portal", "portal.html"));
-      m.appendChild(document.createTextNode(". Im Spiel steht er unter „Der Riss“."));
+      m.appendChild(document.createTextNode(L("Deinen eigenen Platz siehst du hier, wenn du die Seite mit deinem Spielkonto verbindest: ",
+        "You see your own place here when you connect the page with your game account: ")));
+      m.appendChild(link(L("im Spieler-Portal", "in the player portal"), "portal.html"));
+      m.appendChild(document.createTextNode(L(". Im Spiel steht er unter „Der Riss“.", ". In the game it is under “The Rift”.")));
       return;
     }
     if (!r.mine) {
-      m.appendChild(document.createTextNode(tab.board === "lastweek" ? "Du warst letzte Woche nicht unter den ersten Plätzen."
-        : tab.board === "season" ? "Du hast in dieser Saison noch keinen Schaden im Riss gemacht." : "Du hast diese Woche noch keinen Schaden im Riss gemacht."));
+      m.appendChild(document.createTextNode(tab.board === "lastweek" ? L("Du warst letzte Woche nicht unter den ersten Plätzen.", "You were not among the top places last week.")
+        : tab.board === "season" ? L("Du hast in dieser Saison noch keinen Schaden im Riss gemacht.", "You have not dealt any damage in the Rift this season yet.")
+        : L("Du hast diese Woche noch keinen Schaden im Riss gemacht.", "You have not dealt any damage in the Rift this week yet.")));
       return;
     }
-    m.appendChild(document.createTextNode("Dein Platz: "));
+    m.appendChild(document.createTextNode(L("Dein Platz: ", "Your place: ")));
     m.appendChild(el("strong", "", nf(r.mine.rank) + "."));
-    m.appendChild(document.createTextNode(" · " + nf(r.mine.score) + " Schaden · "));
+    m.appendChild(document.createTextNode(" · " + nf(r.mine.score) + L(" Schaden · ", " damage · ")));
     m.appendChild(el("span", "", r.mine.name));
   }
   function drawList(r) {
@@ -230,13 +256,15 @@
       li.appendChild(el("span", "rang-place", nf(x.rank) + "."));
       li.appendChild(el("span", "rang-name", String(x.name || "")));
       li.appendChild(el("span", "rang-score", nf(x.score)));
-      if (x.me) li.appendChild(el("span", "rang-you", "du"));
+      if (x.me) li.appendChild(el("span", "rang-you", L("du", "you")));
       list.appendChild(li);
     });
     var empty = out("empty");
     empty.hidden = list.children.length > 0;
-    empty.textContent = r.none ? "Es gibt noch keine abgeschlossene Woche." : "Noch niemand auf der Liste. Der erste Versuch im Riss bringt dich nach oben.";
-    out("total").textContent = r.total > 0 ? (r.total === 1 ? "1 Spieler auf der Liste" : nf(r.total) + " Spieler auf der Liste") : "";
+    empty.textContent = r.none ? L("Es gibt noch keine abgeschlossene Woche.", "There is no finished week yet.")
+      : L("Noch niemand auf der Liste. Der erste Versuch im Riss bringt dich nach oben.", "Nobody on the list yet. Your first attempt in the Rift puts you on top.");
+    out("total").textContent = r.total > 0 ? (r.total === 1 ? L("1 Spieler auf der Liste", "1 player on the list")
+      : nf(r.total) + L(" Spieler auf der Liste", " players on the list")) : "";
   }
   async function draw(focus) {
     var tab = current();

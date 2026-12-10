@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rift leaderboard – DreamKeepers</title>
+<meta name="description" content="The Rift leaderboard of DreamKeepers: the best ten of the week and the season, live from the game.">
+<meta name="theme-color" content="#07060d">
+<meta property="og:title" content="Rift leaderboard – DreamKeepers">
+<meta property="og:description" content="The Rift leaderboard of DreamKeepers: the best ten of the week and the season, live from the game.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dreamkeepers.de/en/rangliste.html">
+<meta property="og:image" content="https://dreamkeepers.de/assets/img/titel.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://dreamkeepers.de/en/rangliste.html">
+<!-- vorschau (web_extra.py) -->
+<meta property="og:site_name" content="DreamKeepers">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="The DreamKeepers logo with the five element crystals in front of floating ruins">
+<meta name="twitter:image:alt" content="The DreamKeepers logo with the five element crystals in front of floating ruins">
+<!-- /vorschau -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-riitXBKGtl5y5ccA7GF6ccqJuwEVP5tm8j0ff/fbw9U='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' https://player-auth.services.api.unity.com https://cloud-code.services.api.unity.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="../assets/css/hub.css">
+<link rel="stylesheet" href="../assets/css/rangliste.css">
+<link rel="alternate" hreflang="de" href="https://dreamkeepers.de/rangliste.html">
+<link rel="alternate" hreflang="en" href="https://dreamkeepers.de/en/rangliste.html">
+<link rel="alternate" hreflang="x-default" href="https://dreamkeepers.de/rangliste.html">
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-head"><div class="wrap">
+  <a class="brand gold" href="../en/index.html"><img src="../assets/img/kristall-astral.png" alt="">DREAM KEEPERS</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav">
+    <a href="../en/index.html">Game</a>
+    <a href="../en/figuren.html">Keepers</a>
+    <a href="../en/wiki/index.html">Wiki</a>
+    <a href="../en/neuigkeiten.html">News</a>
+    <a href="../forum.html" hreflang="de">Forum</a>
+    <a href="../en/rangliste.html" aria-current="page">Leaderboard</a>
+    <a href="../en/beta.html">Beta</a>
+    <a href="../en/portal.html">Portal</a>
+  </nav>
+  <a class="lang-switch" href="../rangliste.html" hreflang="de" lang="de" title="Deutsche Version">DE</a>
+</div></header>
+
+<main id="inhalt">
+  <div class="page-head wrap">
+    <h1>The <span class="gold">Rift</span> leaderboard</h1>
+    <p>Who deals the most damage in the Rift? The best ten of the week and the season – live from the game.</p>
+  </div>
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="hub frame rang-app" id="rangliste">
+        <noscript>
+          <h2>Leaderboard</h2>
+          <p>Please turn on JavaScript for the leaderboard. In the game you find it under “The Rift”.</p>
+        </noscript>
+
+        <div data-view="load" hidden>
+          <h2 tabindex="-1">Leaderboard</h2>
+          <p class="muted" role="status">One moment …</p>
+        </div>
+
+        <div data-view="off" hidden>
+          <h2 tabindex="-1">Leaderboard</h2>
+          <p>The leaderboard is switched off here right now. In the game you find it under “The Rift”.</p>
+        </div>
+
+        <div data-view="fail" hidden>
+          <h2 tabindex="-1">Leaderboard</h2>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="fail-msg"></p>
+          <p class="hub-foot"><button type="button" class="btn btn-gold" data-act="retry" data-out="fail-retry">Try again</button></p>
+        </div>
+
+        <div data-view="intro" hidden>
+          <h2 tabindex="-1">The best in the Rift</h2>
+          <p class="hub-lead">The leaderboards from the game: this week, the whole season and last week.</p>
+          <ul class="hub-points">
+            <li>Anyone can look, no account needed.</li>
+            <li>The damage from the Rift counts, as in the game.</li>
+            <li>If you have connected this page with your game account in the player portal, you also see your own place.</li>
+          </ul>
+          <p><button type="button" class="btn btn-gold" data-act="open">Load leaderboard</button></p>
+          <p class="hub-msg" role="status" aria-live="polite" data-out="intro-msg"></p>
+          <p class="muted hub-small">Only with this button does the page contact the online services of the game (Unity Gaming Services) and remember a sign-in in this browser. More in the <a href="../datenschutz.html" hreflang="de" lang="de">privacy policy (German)</a>.</p>
+        </div>
+
+        <div data-view="board" hidden>
+          <ul class="rang-tabs" aria-label="Leaderboards">
+            <li><a class="rang-tab" href="#woche" data-tab="woche">This week</a></li>
+            <li><a class="rang-tab" href="#saison" data-tab="saison">Season</a></li>
+            <li><a class="rang-tab" href="#letzte" data-tab="letzte">Last week</a></li>
+          </ul>
+          <div class="rang-head">
+            <h2 tabindex="-1" data-out="board-title">This week</h2>
+            <p class="rang-total" data-out="total"></p>
+          </div>
+          <p class="rang-period" data-out="period"></p>
+          <ol class="rang-list" data-out="list"></ol>
+          <p class="rang-empty" data-out="empty" hidden></p>
+          <p class="rang-mine" data-out="mine"></p>
+          <p class="hub-foot"><button type="button" class="hub-linkbtn" data-act="reload">Reload</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="hub-section">
+    <div class="wrap">
+      <div class="frame prose reveal">
+        <h2>How the leaderboard works</h2>
+        <ul>
+          <li>The leaderboard is the same as in the game under “The Rift”. The first ten places are shown here.</li>
+          <li>Accounts that were deleted or excluded from the leaderboard do not appear.</li>
+          <li>What the ranking counts and which rewards the week pays is in the wiki under <a href="wiki/konto.html">Account and online</a>.</li>
+          <li>Your place outside the first ten: connect the page with your game account in the <a href="portal.html">player portal</a>, then it is shown below the list.</li>
+        </ul>
+        <p>You talk about the best teams and attempts in the <a href="../forum.html" hreflang="de" lang="de">forum (German)</a>, section “Teams und Strategie”.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot"><div class="wrap">
+  <div>© <span id="jahr">2026</span> DreamKeepers</div>
+  <nav><a href="../en/wiki/index.html">Wiki</a><a href="../en/neuigkeiten.html">News</a><a href="../forum.html" hreflang="de">Forum</a><a href="../en/rangliste.html">Leaderboard</a><a href="../en/beta.html">Beta</a><a href="../en/portal.html">Player portal</a><a href="../en/presse.html">Press</a><a href="../konto-loeschen.html" hreflang="de">Delete account</a><a href="../datenschutz.html" hreflang="de">Privacy (German)</a><a href="../nutzungsbedingungen.html" hreflang="de">Terms of use</a><a href="../impressum.html" hreflang="de">Legal notice</a><a href="mailto:dreamkeeperssupport@gmail.com">Support</a></nav>
+</div></footer>
+<script src="../assets/js/hub-config.js"></script>
+<script src="../assets/js/rangliste.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
