@@ -5,8 +5,8 @@
  "updateUrl": "",
  "updateBytes": 0,
  "updateSha256": "",
- "notesDe": "Neu: eigene 3D-Modelle für Albtraumwächter und Aetherion, neue Klänge und Stimmen, Standardangriff zweizeilig in „Figur ansehen“.",
- "notesEn": "New: own 3D models for the Nightmare Warden and Aetherion, new sounds and voices, two-line basic attack in \"Inspect keeper\".",
+ "notesDe": "Neu: eigene 3D-Modelle für Albtraumwächter, Aetherion und Morvane, neue Klänge und Stimmen, Standardangriff zweizeilig in „Figur ansehen“.",
+ "notesEn": "New: own 3D models for the Nightmare Warden, Aetherion and Morvane, new sounds and voices, two-line basic attack in \"Inspect keeper\".",
  "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261210-v33/DreamKeepers-Beta.zip",
  "fullBytes": 623921447,
  "fullSha256": "3e5faa2af51eed65fd24222118b6b45b1117603f99390f414b8da8e631fa330a"
