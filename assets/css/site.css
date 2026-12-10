@@ -466,3 +466,7 @@ table.stages tbody th { min-width: 9.5em; }
 .video-dl { text-align: center; margin: 12px 0 0; font-size: .92rem; }
 .box .game-video + .video-dl { text-align: left; }
 .shots figcaption a { display: inline; border: 0; border-radius: 0; background: none; overflow: visible; }
+/* Claude 2026-12-10: picture of a world boss with its own 3D model (wiki/gegner.html, web_doku.py boss_pic) */
+.boss-pic { margin: 4px auto 18px; max-width: 220px; text-align: center; }
+.boss-pic img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); background: #05040a; }
+.boss-pic figcaption { margin-top: 7px; font-size: .84rem; line-height: 1.4; color: var(--muted); }
