@@ -1,13 +1,13 @@
 {
- "version": 33,
+ "version": 34,
  "page": "https://dreamkeepers.de/beta.html",
  "updateFrom": 0,
  "updateUrl": "",
  "updateBytes": 0,
  "updateSha256": "",
- "notesDe": "Neu: eigene 3D-Modelle für Albtraumwächter, Aetherion und Morvane, neue Klänge und Stimmen, Standardangriff zweizeilig in „Figur ansehen“.",
- "notesEn": "New: own 3D models for the Nightmare Warden, Aetherion and Morvane, new sounds and voices, two-line basic attack in \"Inspect keeper\".",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261210-v33/DreamKeepers-Beta.zip",
- "fullBytes": 623921447,
- "fullSha256": "3e5faa2af51eed65fd24222118b6b45b1117603f99390f414b8da8e631fa330a"
+ "notesDe": "Neu: Igo und Ames passen sich in der Kampagne deinem Konto an. Eigene 3D-Modelle für sechs weitere Bosse und eine neue Dornenviper.",
+ "notesEn": "New: Igo and Ames match your account in the campaign. Own 3D models for six more bosses and a new Thorn Viper.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261211-v34/DreamKeepers-Beta.zip",
+ "fullBytes": 669768348,
+ "fullSha256": "d5b18bb22d7ca22b907e15576537062cfddac996399c80541b76a98a363200d4"
 }
