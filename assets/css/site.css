@@ -210,6 +210,7 @@ dialog.figure::backdrop { background: rgba(4, 3, 10, .72); backdrop-filter: blur
 .band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 40, .55), rgba(7, 6, 13, .82)); }
 .band > * { position: relative; }
 .band p { max-width: 640px; margin-inline: auto; color: #e6ddf5; }
+.band .kicker { color: var(--gold-hi); }   /* Barriere-Prüfung 2026-12-12: kleines Gold über dem Bild hatte nur 3,1:1, hell-Gold 4,5:1 */
 
 /* Textseiten */
 .page-head { padding: 54px 0 20px; text-align: center; }
