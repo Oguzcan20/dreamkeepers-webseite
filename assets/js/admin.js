@@ -9,7 +9,8 @@
 // Alles, was vom Server kommt, landet nur als Text in der Seite (textContent), nie als HTML.
 // Seit 2026-12-07 (User: „spielern per name und 2fa auth app sachen zu geben wie char geld diamanten oder was auch
 // immer“): Zwei-Faktor-Anmeldung mit einer Authenticator-App (Reiter „Sicherheit“; den Schlüssel macht der Server, die
-// Seite zeigt ihn einmal als QR-Code – eigener kleiner QR-Kodierer unten, ohne fremde Bibliothek) und Geschenke an
+// Seite zeigt ihn einmal als QR-Code – kleiner QR-Kodierer unten, keine eingebundene Bibliothek, aber im Aufbau eine
+// verkürzte Nachbildung der „QR Code generator library“ von Project Nayuki, MIT-Lizenz, Hinweis dort) und Geschenke an
 // Spieler (beim Spieler: Währungen, Energie, Hüter, Nachricht; jedes Geschenk braucht einen frischen Code).
 (function () {
   "use strict";
@@ -737,9 +738,32 @@
     holder.appendChild(ul);
   }
 
-  // ---------------------------------------------------------------- QR-Code (Claude 2026-12-07, eigener Kodierer nach
+  // ---------------------------------------------------------------- QR-Code (Claude 2026-12-07, Kodierer nach
   // ISO/IEC 18004: Byte-Modus, Fehlerkorrektur M, Versionen 1 bis 10, die Maske mit der kleinsten Strafe; geprüft mit zwei
   // fremden Lesern an 71 Texten, admin-geschenke-20261207/qr). dkQr(text) -> { size, dark(x, y) }; zu lang = Fehler.
+  // Lizenzprüfung 2026-12-12: Aufbau und einzelne Ausdrücke dieses Teils folgen der „QR Code generator library“
+  // von Project Nayuki (Rohmodul-Formel, Reed-Solomon-Rechnung, Füllbytes, Zickzack, Format- und Versionsbits, Strafregeln).
+  // Deshalb gilt für diesen Teil deren MIT-Lizenz:
+  //
+  // QR Code generator library
+  // Copyright (c) Project Nayuki. (MIT License)
+  // https://www.nayuki.io/page/qr-code-generator-library
+  //
+  // Permission is hereby granted, free of charge, to any person obtaining a copy of
+  // this software and associated documentation files (the "Software"), to deal in
+  // the Software without restriction, including without limitation the rights to
+  // use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+  // the Software, and to permit persons to whom the Software is furnished to do so,
+  // subject to the following conditions:
+  // - The above copyright notice and this permission notice shall be included in
+  //   all copies or substantial portions of the Software.
+  // - The Software is provided "as is", without warranty of any kind, express or
+  //   implied, including but not limited to the warranties of merchantability,
+  //   fitness for a particular purpose and noninfringement. In no event shall the
+  //   authors or copyright holders be liable for any claim, damages or other
+  //   liability, whether in an action of contract, tort or otherwise, arising from,
+  //   out of or in connection with the Software or the use or other dealings in the
+  //   Software.
   function dkQr(text) {
     var bytes = Array.from(new TextEncoder().encode(String(text)));
     var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26];
