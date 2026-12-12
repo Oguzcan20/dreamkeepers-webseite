@@ -207,7 +207,7 @@ dialog.figure::backdrop { background: rgba(4, 3, 10, .72); backdrop-filter: blur
 /* Band mit Wolken */
 .band { position: relative; overflow: hidden; border-radius: 20px; padding: 56px 40px; text-align: center; border: 1px solid var(--line); background: url("../img/spiel/band.jpg") center/cover; }
 @media (max-width: 760px) { .band { background-image: url("../img/klein/band-960.jpg"); } }   /* Handy: 960-px-Kopie (web_extra.py Teil 6), 108 statt 206 KB */
-.band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 40, .55), rgba(7, 6, 13, .82)); }
+.band::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 10, 40, .62), rgba(7, 6, 13, .82)); }   /* .55 bis 2026-12-12, Barriere-Prüfung: BETA-Wort mindestens 5,2:1 */
 .band > * { position: relative; }
 .band p { max-width: 640px; margin-inline: auto; color: #e6ddf5; }
 
