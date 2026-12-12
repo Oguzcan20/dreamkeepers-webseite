@@ -5,10 +5,18 @@
 
   // Menü auf dem Handy
   var btn = document.querySelector(".menu-btn"), nav = document.querySelector(".nav");
-  if (btn && nav) btn.addEventListener("click", function () {
-    var open = nav.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
-  });
+  if (btn && nav) {
+    var setMenu = function (open) { nav.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    btn.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
+    // Tastatur (2026-12-12): Esc schließt das offene Menü, der Fokus geht zurück auf den Knopf. Verlässt der Fokus
+    // Knopf und Menü (Tab weiter in die Seite), schließt es sich, sonst liegt es über dem fokussierten Inhalt.
+    document.addEventListener("keydown", function (e) {
+      if ((e.key === "Escape" || e.key === "Esc") && nav.classList.contains("open")) { setMenu(false); btn.focus(); }
+    });
+    document.addEventListener("focusin", function (e) {
+      if (nav.classList.contains("open") && e.target !== btn && !nav.contains(e.target)) setMenu(false);
+    });
+  }
 
   // Sanftes Einblenden beim Scrollen
   var items = document.querySelectorAll(".reveal");
@@ -125,6 +133,37 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNames);
     var fitTimer;
     window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(fitNames, 120); });
+  }
+
+  // Tastatur (2026-12-12): breite Tabellen scrollen in einem Kasten (.table-wrap). Ist der Kasten breiter als der Platz
+  // und steckt nichts zum Anwählen darin, bekommt er tabindex=0 und einen Namen, damit er mit Tab erreichbar ist und
+  // mit den Pfeiltasten scrollt. Passt die Tabelle wieder (Fenster breiter), wird das zurückgenommen.
+  function scrollBoxes() {
+    document.querySelectorAll(".table-wrap").forEach(function (w) {
+      var wide = w.scrollWidth > w.clientWidth + 2;
+      var inner = w.querySelector("a[href], button, input, select, textarea, summary, [tabindex]");
+      if (wide && !inner && !w.hasAttribute("tabindex")) {
+        var cap = w.querySelector("caption"), h = null, p = w;
+        while (!cap && !h && p && p !== document.body) {
+          var s = p.previousElementSibling;
+          while (s && !/^H[2-4]$/.test(s.tagName)) s = s.previousElementSibling;
+          if (s) h = s; else p = p.parentElement;
+        }
+        var name = ((cap || h || {}).textContent || "").trim().replace(/\s+/g, " ");
+        w.setAttribute("tabindex", "0");
+        w.setAttribute("role", "region");
+        w.setAttribute("aria-label", (name ? name + " – " : "") + (EN ? "table, scrolls sideways" : "Tabelle, seitlich scrollbar"));
+        w.setAttribute("data-kb", "1");
+      } else if (!wide && w.getAttribute("data-kb") === "1") {
+        ["tabindex", "role", "aria-label", "data-kb"].forEach(function (a) { w.removeAttribute(a); });
+      }
+    });
+  }
+  if (document.querySelector(".table-wrap")) {
+    scrollBoxes();
+    window.addEventListener("load", scrollBoxes);
+    var boxTimer;
+    window.addEventListener("resize", function () { clearTimeout(boxTimer); boxTimer = setTimeout(scrollBoxes, 150); });
   }
 
   var y = document.getElementById("jahr");

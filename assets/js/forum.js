@@ -104,6 +104,9 @@
   }
   function link(text, href, cls) { var a = el("a", cls || "", text); a.href = href; return a; }
   function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+  // Tastatur (2026-12-12): schließt sich ein Kästchen (Nachfrage, Bearbeiten, Melden), geht der Fokus zurück
+  // auf den Knopf, der es geöffnet hat, statt verloren an den Seitenanfang.
+  function backTo(node) { if (node && node.focus && document.contains(node)) node.focus(); }
   function nf(n) { n = Math.floor(Number(n) || 0); return n.toLocaleString("de-DE"); }
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function when(ms) {
@@ -477,11 +480,12 @@
   function confirmBox(li, question, yes, fn) {
     var old = li.querySelector(".hub-confirm");
     if (old) { old.parentNode.removeChild(old); return; }
+    var back = document.activeElement;
     var c = el("div", "hub-confirm");
     c.appendChild(el("p", "", question));
     var row = el("p");
     row.appendChild(button(yes, "btn btn-gold btn-small", fn));
-    row.appendChild(button("Nein", "btn btn-ghost btn-small", function () { c.parentNode.removeChild(c); }));
+    row.appendChild(button("Nein", "btn btn-ghost btn-small", function () { c.parentNode.removeChild(c); backTo(back); }));
     c.appendChild(row);
     li.appendChild(c);
     row.firstChild.focus();
@@ -493,6 +497,7 @@
   }
   function editForm(li, p, h, msg) {
     if (li.querySelector("form")) return;
+    var back = document.activeElement;
     var f = el("form", "forum-form");
     f.noValidate = true;
     var ti = null;
@@ -511,7 +516,7 @@
     var row = el("p", "forum-form-row");
     var save = el("button", "btn btn-gold btn-small", "Speichern"); save.type = "submit";
     row.appendChild(save);
-    row.appendChild(button("Abbrechen", "btn btn-ghost btn-small", function () { f.parentNode.removeChild(f); }));
+    row.appendChild(button("Abbrechen", "btn btn-ghost btn-small", function () { f.parentNode.removeChild(f); backTo(back); }));
     f.appendChild(row);
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
@@ -531,6 +536,7 @@
   }
   function reportForm(li, p, h, msg) {
     if (li.querySelector("form")) return;
+    var back = document.activeElement;
     var f = el("form", "forum-form");
     f.noValidate = true;
     var l = el("label", "", "Warum meldest du diesen Beitrag?");
@@ -540,7 +546,7 @@
     var row = el("p", "forum-form-row");
     var send = el("button", "btn btn-gold btn-small", "Melden"); send.type = "submit";
     row.appendChild(send);
-    row.appendChild(button("Abbrechen", "btn btn-ghost btn-small", function () { f.parentNode.removeChild(f); }));
+    row.appendChild(button("Abbrechen", "btn btn-ghost btn-small", function () { f.parentNode.removeChild(f); backTo(back); }));
     f.appendChild(row);
     f.appendChild(el("p", "muted hub-small", "Die Moderation sieht, dass gemeldet wurde, aber nicht von wem. Nach drei Meldungen wird ein Beitrag ausgeblendet, bis die Moderation ihn prüft."));
     f.addEventListener("submit", function (ev) {
@@ -550,6 +556,7 @@
           var r = await post("report", { t: h.t, n: String(p.n), why: s.value });
           if (!r.ok) { say2(msg, errText(r), true); return; }
           f.parentNode.removeChild(f);
+          backTo(back);
           say2(msg, r.hidden ? "Danke. Der Beitrag ist jetzt ausgeblendet, bis die Moderation ihn prüft." : "Danke für deine Meldung. Die Moderation schaut sich den Beitrag an.");
         } catch (e) { say2(msg, reason(e), true); }
       });

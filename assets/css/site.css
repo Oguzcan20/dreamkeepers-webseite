@@ -229,6 +229,10 @@ dialog.figure::backdrop { background: rgba(4, 3, 10, .72); backdrop-filter: blur
 
 /* Tastatur: sichtbarer Fokus. :where() hat kein Gewicht, bestehende Regeln gehen vor. */
 :where(a, button, select, input, summary):focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+/* Tastatur-Prüfung 2026-12-12: beim Zurück-Tabben (Umschalt+Tab) scrollt der Browser das Ziel nur knapp ins Bild,
+   dann lag es unter der festen Kopfzeile (69 px). Abstand oben für alles, was den Fokus bekommt; Sprungziele ohne Fokus unverändert. */
+:where(a, button, select, input, textarea, summary, video, [tabindex]) { scroll-margin-top: 84px; }
+.table-wrap[tabindex]:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }   /* breite Tabelle ohne Links, per Tab erreichbar (site.js) */
 
 /* Wiki */
 .btn-small { padding: 9px 18px; font-size: .92rem; }
