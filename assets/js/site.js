@@ -27,6 +27,19 @@
     items.forEach(function (el) { io.observe(el); });
   } else items.forEach(function (el) { el.classList.add("shown"); });
 
+  // Ladezeit (2026-12-12): das Vorschaubild eines Videos (data-poster, 155–175 KB) lädt erst, wenn das Video
+  // in die Nähe kommt; ohne IntersectionObserver sofort.
+  var vids = document.querySelectorAll("video[data-poster]");
+  if (vids.length) {
+    var setPoster = function (v) { v.poster = v.getAttribute("data-poster"); v.removeAttribute("data-poster"); };
+    if ("IntersectionObserver" in window) {
+      var vio = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { setPoster(e.target); vio.unobserve(e.target); } });
+      }, { rootMargin: "800px 0px" });
+      vids.forEach(function (v) { vio.observe(v); });
+    } else vids.forEach(setPoster);
+  }
+
   // Download-Knopf: ohne Link bleibt er gesperrt
   document.querySelectorAll("[data-download]").forEach(function (a) {
     var url = a.getAttribute("data-download");

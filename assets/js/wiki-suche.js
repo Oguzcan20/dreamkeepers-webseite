@@ -6,17 +6,44 @@
   var input = document.getElementById("wiki-suche");
   var list = document.getElementById("wiki-treffer");
   var count = document.getElementById("wiki-treffer-zahl");
-  var data = window.DK_WIKI_INDEX;
-  if (!input || !list || !count || !data) return;
+  if (!input || !list || !count) return;
 
   function fold(s) {   // klein, Umlaute wie ausgeschrieben: "Blüte" findet auch "bluete"
     return s.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
   }
-  var rows = data.map(function (e, i) {
-    return { e: e, i: i, t: fold(e.t), h: fold(e.h), x: fold(e.x) };
-  });
   var MAX = 40;
   var EN = document.documentElement.lang === "en";   // Claude 2026-12-07: the English wiki uses this search too
+
+  // Ladezeit (2026-12-12): der Index (280 KB) ist kein Skript der Seite mehr. Er wird geladen, sobald jemand das
+  // Suchfeld anwählt oder tippt (Adresse in data-index), oder gleich, wenn ?q= gesetzt ist. Steht er schon da
+  // (alte Seite mit Skript-Tag), wird er direkt benutzt.
+  var rows = null, loading = false, waiting = null;
+  function build() {
+    rows = window.DK_WIKI_INDEX.map(function (e, i) {
+      return { e: e, i: i, t: fold(e.t), h: fold(e.h), x: fold(e.x) };
+    });
+  }
+  function ready(then) {
+    if (rows) { if (then) then(); return; }
+    if (window.DK_WIKI_INDEX) { build(); if (then) then(); return; }
+    if (then) waiting = then;
+    var src = input.getAttribute("data-index");
+    if (loading || !src) return;
+    loading = true;
+    var s = document.createElement("script");
+    s.src = src;
+    s.onload = function () {
+      if (!window.DK_WIKI_INDEX) { s.onerror(); return; }
+      build();
+      var w = waiting; waiting = null;
+      if (w) w();
+    };
+    s.onerror = function () {
+      loading = false;
+      count.textContent = EN ? "The search could not be loaded. Please reload the page." : "Die Suche konnte nicht geladen werden. Bitte lade die Seite neu.";
+    };
+    document.head.appendChild(s);
+  }
 
   function search(q) {
     var words = fold(q).split(/\s+/).filter(function (w) { return w.length > 1; });
@@ -90,13 +117,16 @@
   }
 
   var timer = 0;
+  var showNow = function () { show(input.value); };
+  input.addEventListener("focus", function () { ready(null); });
+  input.addEventListener("pointerdown", function () { ready(null); });
   input.addEventListener("input", function () {
     clearTimeout(timer);
-    timer = setTimeout(function () { show(input.value); }, 120);
+    timer = setTimeout(function () { ready(showNow); }, 120);
   });
   var m = /[?&]q=([^&]*)/.exec(location.search);
   if (m) {
     try { input.value = decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (err) { input.value = ""; }
-    show(input.value);
+    ready(showNow);
   }
 })();
