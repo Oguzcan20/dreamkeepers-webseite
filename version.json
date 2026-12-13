@@ -1,13 +1,13 @@
 {
- "version": 34,
+ "version": 35,
  "page": "https://dreamkeepers.de/beta.html",
  "updateFrom": 0,
  "updateUrl": "",
  "updateBytes": 0,
  "updateSha256": "",
- "notesDe": "Neu: Igo und Ames passen sich in der Kampagne deinem Konto an. Eigene 3D-Modelle für sechs weitere Bosse und eine neue Dornenviper.",
- "notesEn": "New: Igo and Ames match your account in the campaign. Own 3D models for six more bosses and a new Thorn Viper.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261211-v34/DreamKeepers-Beta.zip",
- "fullBytes": 669768348,
- "fullSha256": "d5b18bb22d7ca22b907e15576537062cfddac996399c80541b76a98a363200d4"
+ "notesDe": "Neu: Wer lange an einer Stufe steht, bekommt im Niederlage-Fenster einen Tipp, wo sich das Farmen lohnt. Eigene 3D-Modelle für Ignivar, Herrn der Tiefen Asche, und Noctyra, die Endlose Nacht.",
+ "notesEn": "New: if you are stuck at a stage for a long time, the defeat panel tells you where farming pays off. Own 3D models for Ignivar, Lord of the Deep Ash, and Noctyra, the Endless Night.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v35/DreamKeepers-Beta.zip",
+ "fullBytes": 707461976,
+ "fullSha256": "fb38202e5a0c3452d49392be70c62582511b269b2df37bdc580a8904bd02c7c0"
 }
