@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="assets/css/hub.css">
 <link rel="stylesheet" href="assets/css/admin.css">
 <link rel="stylesheet" href="assets/css/dreamguard.css">
+<link rel="stylesheet" href="assets/css/shopadmin.css">
 <link rel="icon" href="assets/img/favicon.png">
 <link rel="stylesheet" href="assets/css/site.css">
 <script>document.documentElement.className += " js";</script>
@@ -84,6 +85,7 @@
           <button type="button" class="chip" data-tab="log" aria-pressed="false">Protokoll</button>
           <button type="button" class="chip" data-tab="security" aria-pressed="false">Sicherheit</button>
           <button type="button" class="chip" data-tab="guard" aria-pressed="false">DreamGuard</button>
+          <button type="button" class="chip" data-tab="shop" aria-pressed="false">Shop</button>
         </div>
         <p class="hub-msg" role="status" aria-live="polite" data-out="msg"></p>
         <div data-view="overview">
@@ -143,6 +145,7 @@
           </div>
         </div>
         <section data-view="guard" hidden><div id="dg-root"></div></section>
+        <section data-view="shop" hidden><div id="shop-root"></div></section>
       </div>
     </div>
   </section>
@@ -155,6 +158,7 @@
 <script src="assets/js/hub-config.js"></script>
 <script src="assets/js/admin.js"></script>
 <script src="assets/js/dreamguard.js"></script>
+<script src="assets/js/shopadmin.js"></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>

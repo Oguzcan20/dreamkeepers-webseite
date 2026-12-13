@@ -191,7 +191,8 @@
   }
   // Das Skript nimmt die Aktion und alles andere als einen JSON-Text „a“ (Cloud Code erlaubt höchstens 10 Parameter).
   // Seit 2026-12-07 auch GuardAdmin (Reiter DreamGuard, Server der Sitzung Endspiel/Mauern, gleiche Anmeldung).
-  var SCRIPTS = ["HubAdmin", "GuardAdmin"];
+  // Seit 2026-12-13 auch ShopAdmin (Reiter Shop, Server der Sitzung Echtgeld-Shop, gleiche Anmeldung, liest nur).
+  var SCRIPTS = ["HubAdmin", "GuardAdmin", "ShopAdmin"];
   function admin(action, params, create) { return call("HubAdmin", action, params, create); }
   async function call(script, action, params, create) {
     if (SCRIPTS.indexOf(script) < 0) throw new AError("script");
@@ -1174,10 +1175,14 @@
   // Claude 2026-12-07 (Absprache mit der Sitzung Endspiel/Mauern): dreamguard.js (deren Datei) ruft den Server nur
   // hierüber auf – dieselbe Anmeldung, kein eigener Zugriff auf Token oder Speicher. GuardAdmin ganz, von HubAdmin nur
   // die Sperren; Anmelden, Passwort, 2FA und Geschenke gehen hier nicht. Abgelaufene Anmeldung: Anmeldebildschirm.
+  // Seit 2026-12-13 auch der Reiter Shop (shopadmin.js der Sitzung Echtgeld-Shop): von ShopAdmin nur die zwei
+  // Lese-Aktionen Übersicht und Spieler.
   var API_HUB = ["ban", "unban", "bans"];
+  var API_SHOP = ["sover", "splayer"];
   window.dkAdminApi = Object.freeze({
     call: function (script, action, params) {
-      if (typeof action !== "string" || !(script === "GuardAdmin" || (script === "HubAdmin" && API_HUB.indexOf(action) >= 0)))
+      if (typeof action !== "string" || !(script === "GuardAdmin" || (script === "HubAdmin" && API_HUB.indexOf(action) >= 0)
+          || (script === "ShopAdmin" && API_SHOP.indexOf(action) >= 0)))
         return Promise.reject(new AError("script"));
       return call(script, action, params, false).catch(function (e) {
         if (e && e.kind === "signin") showLogin("Die Anmeldung ist abgelaufen. Bitte melde dich neu an.");
@@ -1202,6 +1207,7 @@
         if (v === "log") return drawLog();
         if (v === "security") return drawSecurity();
         if (v === "guard") return window.dkGuard && typeof window.dkGuard.open === "function" ? window.dkGuard.open() : undefined;
+        if (v === "shop") return window.dkShop && typeof window.dkShop.open === "function" ? window.dkShop.open() : undefined;
       });
     });
   })(tabs[i]);

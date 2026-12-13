@@ -1,0 +1,56 @@
+/* DreamKeepers – Shop im Verwaltungs-Panel, Claude 2026-12-13 (Sitzung Echtgeld-Shop). Ergänzt hub.css und admin.css.
+   Quelle: shop-20261208/shopadmin/web/shopadmin.css */
+#shop-root { --sa-line: var(--line, rgba(255, 255, 255, .14)); --sa-muted: var(--muted, #a9a3b8); --sa-gold: var(--gold-hi, #f2d38a); }
+#shop-root .sa-head { margin: 0 0 12px; }
+#shop-root .sa-title { margin: 0 0 6px; }
+#shop-root .sa-row { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; margin: 0 0 12px; }
+#shop-root .sa-btn {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, .06); border: 1px solid var(--sa-line); border-radius: 999px;
+  padding: 8px 14px; cursor: pointer; min-height: 40px;
+}
+#shop-root .sa-btn:hover, #shop-root .sa-btn:focus-visible { border-color: var(--sa-gold); }
+#shop-root .sa-btn[aria-pressed="true"] { border-color: var(--sa-gold); color: var(--sa-gold); }
+#shop-root .sa-small { padding: 4px 12px; min-height: 32px; font-size: .9rem; }
+#shop-root .sa-link {
+  background: none; border: 0; border-radius: 0; padding: 0; min-height: 0; color: var(--sa-gold); text-decoration: underline;
+  text-underline-offset: 2px; overflow-wrap: anywhere; text-align: left;
+}
+#shop-root .sa-field { display: flex; flex-direction: column; gap: 4px; flex: 1 1 220px; margin: 0; }
+#shop-root .sa-label { color: var(--sa-muted); font-size: .9rem; }
+#shop-root .sa-hint { color: var(--sa-muted); font-size: .85rem; margin: 4px 0 10px; }
+#shop-root .sa-input {
+  font: inherit; color: inherit; background: rgba(255, 255, 255, .05); border: 1px solid var(--sa-line); border-radius: 10px;
+  padding: 8px 12px; min-height: 40px; width: 100%; box-sizing: border-box;
+}
+#shop-root .sa-msg { min-height: 1.2em; margin: 6px 0 10px; }
+#shop-root .sa-good { color: #c9f5d8; }
+#shop-root .sa-bad { color: #ffb3c2; }
+#shop-root .sa-sub { margin: 20px 0 10px; font-size: 1.1rem; }
+#shop-root .sa-list { display: grid; gap: 8px; }
+#shop-root .sa-card { border: 1px solid var(--sa-line); border-radius: 14px; padding: 12px 14px; margin: 0 0 4px; background: rgba(255, 255, 255, .03); }
+#shop-root .sa-card-warn { border-color: #f2c36b; }
+#shop-root .sa-card-back { border-color: rgba(255, 143, 166, .55); }
+#shop-root .sa-card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 12px; }
+#shop-root .sa-strong { font-weight: 600; overflow-wrap: anywhere; }
+#shop-root .sa-big { font-size: 1.25rem; color: var(--sa-gold); }
+#shop-root .sa-meta { margin: 4px 0 0; font-size: .88rem; color: var(--sa-muted); overflow-wrap: anywhere; }
+#shop-root .sa-warn { margin: 8px 0 0; color: #ffe2a8; font-size: .9rem; }
+#shop-root .sa-tag { border: 1px solid var(--sa-line); border-radius: 999px; padding: 1px 10px; font-size: .85rem; white-space: nowrap; }
+#shop-root .sa-st-paid { border-color: #7fd6a0; color: #c9f5d8; }
+#shop-root .sa-st-refunded { border-color: #ff8fa6; color: #ffc2cf; }
+#shop-root .sa-st-review, #shop-root .sa-st-blocked { border-color: #f2c36b; color: #ffe2a8; }
+#shop-root .sa-empty { color: var(--sa-muted); }
+#shop-root .sa-kvs { display: grid; grid-template-columns: minmax(160px, max-content) 1fr; gap: 6px 16px; align-items: baseline; }
+#shop-root .sa-kv { display: contents; }
+#shop-root .sa-k { color: var(--sa-muted); }
+#shop-root .sa-v { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+#shop-root .sa-tablewrap { overflow-x: auto; margin: 0 0 6px; }
+#shop-root .sa-table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+#shop-root .sa-table th, #shop-root .sa-table td { padding: 6px 10px; border-bottom: 1px solid var(--sa-line); text-align: left; vertical-align: top; }
+#shop-root .sa-table th { color: var(--sa-muted); font-weight: 400; }
+#shop-root .sa-table .sa-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  #shop-root .sa-kvs { grid-template-columns: 1fr; gap: 2px; }
+  #shop-root .sa-k { margin-top: 8px; }
+  #shop-root .sa-field { flex-basis: 100%; }
+}
