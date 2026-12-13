@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-11T04:40:26+01:00</updated>
+  <updated>2026-12-13T01:02:26+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 35: Boss-Tipp bei Stillstand, zwei neue Boss-Modelle</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v35</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v35"/>
+    <published>2026-12-13T01:02:26+01:00</published>
+    <updated>2026-12-13T01:02:26+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v35-bosse.jpg" alt="Die zwei neuen Boss-Modelle aus dem Spiel nebeneinander. Links: Ignivar, Herr der Tiefen Asche, ein muskulöser Riese aus schwarzem Gestein mit glühenden Lavarissen, gebogenen Hörnern und glühenden Krallen. Rechts: Noctyra, die Endlose Nacht, mit Mondkrone und langem, hellviolettem Haar voller Mondsicheln, in dunkler, goldgesäumter Rüstung und einem weiten violetten Gewand, dessen Saum wie Flammen ausläuft." width="1200" height="640"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Boss-Tipp: Liegt deine erste Niederlage an einer Stufe 8 Kalendertage zurück, endet der Tipp im Niederlage-Fenster mit einer Zeile mehr. Sie nennt den letzten Boss vor deiner Stufe und rät, ihn noch einmal zu besiegen – Bosse geben mehr Gold und Erfahrung und immer ein Ausrüstungsteil. Der Team-Tipp ab 5 Tagen bleibt, wie er war. Am Kampf ändert sich nichts.&lt;/li&gt;&lt;li&gt;Neue Boss-Modelle: Ignivar, Herr der Tiefen Asche (Welt 16), und Noctyra, die Endlose Nacht (Welt 19), haben eigene 3D-Figuren.&lt;/li&gt;&lt;li&gt;Lizenzen: Die Lizenzseite im Spiel nennt jetzt auch Programmcode-Bausteine anderer Autoren mit ihren Lizenztexten.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 34.&lt;/li&gt;&lt;li&gt;Update im Spiel: Diesmal lädt das Spiel das ganze Paket (675 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki ist auf Version 35 nachgeführt – mit dem Boss-Tipp bei der Kampagne und mit Bildern der zwei neuen Boss-Modelle bei den Gegnern.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 34: Igo und Ames in der Kampagne, sechs neue Boss-Modelle</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v34</id>
