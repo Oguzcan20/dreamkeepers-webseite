@@ -1,13 +1,13 @@
 {
- "version": 35,
+ "version": 36,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 0,
- "updateUrl": "",
- "updateBytes": 0,
- "updateSha256": "",
- "notesDe": "Neu: Wer lange an einer Stufe steht, bekommt im Niederlage-Fenster einen Tipp, wo sich das Farmen lohnt. Eigene 3D-Modelle für Ignivar, Herrn der Tiefen Asche, und Noctyra, die Endlose Nacht.",
- "notesEn": "New: if you are stuck at a stage for a long time, the defeat panel tells you where farming pays off. Own 3D models for Ignivar, Lord of the Deep Ash, and Noctyra, the Endless Night.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v35/DreamKeepers-Beta.zip",
- "fullBytes": 707461976,
- "fullSha256": "fb38202e5a0c3452d49392be70c62582511b269b2df37bdc580a8904bd02c7c0"
+ "updateFrom": 35,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v36/DreamKeepers-Beta-Update-v35-auf-v36.zip",
+ "updateBytes": 27236863,
+ "updateSha256": "530725f2494e0b20616c130497b0c74b06e178424ea1ce1d9410e3da4f4253b6",
+ "notesDe": "Neu: Schon besiegte Bosse geben die volle Belohnung einmal am Tag; weitere Wiederholungen am selben Tag zählen wie eine normale Stufe und kosten 6 statt 10 Energie.",
+ "notesEn": "New: bosses you have already beaten give the full reward once a day; further replays that day count as a normal stage and cost 6 instead of 10 energy.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v36/DreamKeepers-Beta.zip",
+ "fullBytes": 707464051,
+ "fullSha256": "62b5c59fd29add37c5c34a726d23bc351e46df9c7bebd4f550e27190003e2f24"
 }
