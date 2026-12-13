@@ -69,6 +69,7 @@
         <ul>
           <li>Wie stark ein Teil ist, hängt von vier Dingen ab: der Stufe der Kampagne, auf der es gefunden wurde (Fundstufe), seiner Seltenheit, seiner Stufe und seinen Sternen.</li>
           <li><strong>Hauptwert = (0,15 + 0,05 × Fundstufe) × Seltenheit × 1,1<sup>Stufe − 1</sup> × (1 + 0,06 × Sterne) × Platz × Zufall</strong>. Faktor der Seltenheit: Gewöhnlich 1, Ungewöhnlich 1,4, Selten 1,9, Episch 2,6, Legendär 3,5 und Mythisch 4,6. Faktor des Platzes: Waffe 1,6&nbsp;Angriff, Amulett 8&nbsp;Lebenspunkte, Umhang 1&nbsp;Verteidigung und Ring 0,25&nbsp;Tempo.</li>
+          <li>Der Hauptwert zählt auf ganze Punkte gerundet und ist immer mindestens 1 – auch wo die Formel weniger ergibt (etwa bei frühen Ringen).</li>
           <li>Jedes angelegte Teil lässt sich bis Stufe&nbsp;10 aufwerten (ein Teil in der Tasche nicht). Jede Stufe macht den Hauptwert um 10&nbsp;% größer; auf Stufe&nbsp;10 ist er 2,36-mal so groß wie auf Stufe 1.</li>
           <li>Bis zu 5 Sterne, jeder gibt 6&nbsp;% dazu.</li>
           <li>Jedes Teil fällt etwas anders aus: Der Hauptwert liegt zwischen 85&nbsp;% und 115&nbsp;% des Normalwerts.</li>
@@ -91,7 +92,7 @@
         <h3 id="bonus-hoehe">Wie groß eine Bonuszeile ist</h3>
         <ul>
           <li>Jede Bonuszeile hat eine eigene Güte zwischen 40&nbsp;% und 100&nbsp;%. Sie steht mit dem Fund fest und ändert sich nicht mehr.</li>
-          <li>Ein fester Bonus (Lebenspunkte, Angriff, Verteidigung oder Tempo) beträgt je nach Güte 7,2&nbsp;% bis 18&nbsp;% dessen, was ein gleich starkes Teil als Hauptwert auf diesen Wert gäbe (Güte × 18&nbsp;%). Er wächst mit Stufe und Sternen des Teils mit.</li>
+          <li>Ein fester Bonus (Lebenspunkte, Angriff, Verteidigung oder Tempo) beträgt je nach Güte 7,2&nbsp;% bis 18&nbsp;% dessen, was ein gleich starkes Teil als Hauptwert auf diesen Wert gäbe (Güte × 18&nbsp;%). Er wächst mit Stufe und Sternen des Teils mit, zählt auf ganze Punkte gerundet und ist mindestens 1.</li>
           <li>Ein Prozent-Bonus ist Güte × Höchstwert seiner Seltenheit (Tabelle). Jede Stufe des Teils macht ihn um 2&nbsp;% seines Anfangswerts größer, auf Stufe&nbsp;10 also um 18&nbsp;%. Sterne ändern ihn nicht.</li>
         </ul>
         <div class="table-wrap"><table class="data"><caption>Höchstwert einer Prozent-Bonuszeile auf Stufe 1</caption>
@@ -154,7 +155,7 @@
         <p class="muted small">Die Kürzel: LP = Lebenspunkte, ANG = Angriff, VER = Verteidigung, TEM = Tempo. Prozente der Sets rechnen auf die Werte des Keepers.</p>
         <p class="muted small">„Beste anlegen“ vergleicht nur Hauptwert und Bonuszeilen der Teile; Sets beachtet es nicht.</p>
       </div>
-      <p class="stand">Stand: Beta-Version 36. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
+      <p class="stand">Stand: Beta-Version 37. Alle Zahlen stammen direkt aus dem Spiel und können sich mit einem Update ändern.</p>
     </div>
   </section>
 </main>

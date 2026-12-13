@@ -69,6 +69,7 @@
         <ul>
           <li>How strong an item is depends on four things: the campaign stage it was found on (drop stage), its rarity, its level and its stars.</li>
           <li><strong>Main stat = (0.15 + 0.05 × drop stage) × rarity × 1.1<sup>level − 1</sup> × (1 + 0.06 × stars) × slot × roll</strong>. Rarity factor: Common 1, Uncommon 1.4, Rare 1.9, Epic 2.6, Legendary 3.5 and Mythic 4.6. Slot factor: weapon 1.6&nbsp;attack, charm 8&nbsp;hit points, cloak 1&nbsp;defense and ring 0.25&nbsp;speed.</li>
+          <li>The main stat counts rounded to whole points and is always at least 1 – even where the formula gives less (for example on early rings).</li>
           <li>Every equipped item can be upgraded up to level&nbsp;10 (an item in the bag cannot). Each level makes the main stat 10% bigger; at level&nbsp;10 it is 2.36 times as big as at level 1.</li>
           <li>Up to 5 stars, each adding 6%.</li>
           <li>Every item turns out a little differently: the main stat lies between 85% and 115% of the normal value.</li>
@@ -91,7 +92,7 @@
         <h3 id="bonus-hoehe">How big a bonus line is</h3>
         <ul>
           <li>Each bonus line has its own quality between 40% and 100%. It is fixed when the item is found and never changes.</li>
-          <li>A flat bonus (hit points, attack, defense or speed) is, depending on quality, 7.2% to 18% of what an equally strong item would give as its main stat on that stat (quality × 18%). It grows with the item's level and stars.</li>
+          <li>A flat bonus (hit points, attack, defense or speed) is, depending on quality, 7.2% to 18% of what an equally strong item would give as its main stat on that stat (quality × 18%). It grows with the item's level and stars, counts rounded to whole points and is at least 1.</li>
           <li>A percent bonus is quality × the maximum for its rarity (table). Each level of the item raises it by 2% of its starting value, so by 18% at level&nbsp;10. Stars do not change it.</li>
         </ul>
         <div class="table-wrap"><table class="data"><caption>Maximum of a percent bonus line at level 1</caption>
@@ -154,7 +155,7 @@
         <p class="muted small">The abbreviations: HP = hit points, ATK = attack, DEF = defense, SPD = speed. Set percentages apply to the keeper's stats.</p>
         <p class="muted small">“Equip best” only compares the main stat and the bonus lines of the items; it does not look at sets.</p>
       </div>
-      <p class="stand">State: beta version 36. All numbers come straight from the game and may change with an update.</p>
+      <p class="stand">State: beta version 37. All numbers come straight from the game and may change with an update.</p>
     </div>
   </section>
 </main>

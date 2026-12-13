@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-13T03:46:58+01:00</updated>
+  <updated>2026-12-13T19:24:28+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 37: Ausrüstung ohne „+0“, Boss-Modelle für Welt 20 und 22</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v37</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v37"/>
+    <published>2026-12-13T19:24:28+01:00</published>
+    <updated>2026-12-13T19:24:28+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v37-ausruestung.jpg" alt="Links das Ergebnis-Fenster nach einem Sieg in der Kampagne: Gefunden wurde ein Flüsterring, seine Kachel zeigt „+1 TEM“. Rechts die 3D-Modelle der Bosse von Welt 20 und 22: ein König mit goldener Krone in weißgoldener Rüstung und langem dunkelblauem Umhang und eine schwebende Geistergestalt aus violetten und rosa Splittern." width="1200" height="640"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Ausrüstung: Der Hauptwert eines Teils ist jetzt immer mindestens 1. Frühe Ringe zeigten bisher oft „+0 TEM“ und gaben nichts; auch frühe Umhänge und Waffen konnten auf 0 fallen. Teile, die du schon hast, geben nach dem Update ebenfalls mindestens 1.&lt;/li&gt;&lt;li&gt;Welt 20 und 22: Elyndor, der Letzte Herrscher, und der Albtraumwächter, Unsterblich, haben jetzt ein 3D-Modell – dasselbe wie in Welt 10 und Welt 12.&lt;/li&gt;&lt;li&gt;Ergebnis-Fenster: Die Zeile zur Boss-Tagesregel und die Unterschriften der Belohnungs-Kacheln bleiben in jeder üblichen Fenstergröße in einer Zeile.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 36. Alte Spielstände bleiben gültig.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 36 hat, lädt im Spiel nur die geänderten Dateien (26 MB statt 675 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki ist auf Version 37 nachgeführt – mit der Untergrenze bei der Ausrüstung und den Boss-Bildern bei den Gegnern.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 36: Tagesregel für wiederholte Bosse</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v36</id>
