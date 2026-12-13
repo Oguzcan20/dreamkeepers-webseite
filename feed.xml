@@ -5,8 +5,16 @@
   <id>https://dreamkeepers.de/neuigkeiten.html</id>
   <link rel="self" type="application/atom+xml" href="https://dreamkeepers.de/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html"/>
-  <updated>2026-12-13T01:02:26+01:00</updated>
+  <updated>2026-12-13T03:46:58+01:00</updated>
   <author><name>DreamKeepers</name></author>
+  <entry>
+    <title>Version 36: Tagesregel für wiederholte Bosse</title>
+    <id>https://dreamkeepers.de/neuigkeiten.html#v36</id>
+    <link rel="alternate" type="text/html" href="https://dreamkeepers.de/neuigkeiten.html#v36"/>
+    <published>2026-12-13T03:46:58+01:00</published>
+    <updated>2026-12-13T03:46:58+01:00</updated>
+    <content type="html">&lt;p&gt;&lt;img src="https://dreamkeepers.de/assets/img/neuigkeiten/v36-bosstag.jpg" alt="Zwei Ausschnitte der Kampagne beim schon besiegten Boss von Welt 16, Ignivar, Herr der Tiefen Asche. Links zeigt die Gegnerkarte „Volle Boss-Belohnung: heute noch 1 von 1“, der Spielen-Knopf kostet 10 Energie. Rechts zeigt sie „Heute nur noch Belohnung einer normalen Stufe“, der Knopf kostet 6 Energie." width="1200" height="640"&gt;&lt;/p&gt;&lt;ul&gt;&lt;li&gt;Boss-Tagesregel: Ein schon besiegter Boss gibt die volle Boss-Belohnung – mehr Gold und Erfahrung und immer ein Ausrüstungsteil – beim ersten Wiederholungs-Sieg eines Kalendertags. Gezählt wird über alle Bosse zusammen.&lt;/li&gt;&lt;li&gt;Jeder weitere Sieg an einem schon besiegten Boss am selben Tag gibt Gold, Erfahrung und Ausrüstung wie eine normale Stufe und kostet dafür 6 statt 10 Energie.&lt;/li&gt;&lt;li&gt;Wer seit 8 Tagen an einer Stufe festhängt und den Boss-Tipp sieht, bekommt weiter bei jedem Boss-Sieg die volle Belohnung.&lt;/li&gt;&lt;li&gt;Nicht betroffen: der erste Sieg über einen Boss, Stufen ohne Boss und alle anderen Modi. Die Gegnerkarte der Kampagne, die Kampf-Vorbereitung und das Ergebnis-Fenster zeigen, was gerade gilt.&lt;/li&gt;&lt;li&gt;Sonst bleibt alles wie in Version 35. Alte Spielstände bleiben gültig.&lt;/li&gt;&lt;li&gt;Update im Spiel: Wer Version 35 hat, lädt im Spiel nur die geänderten Dateien (26 MB statt 675 MB).&lt;/li&gt;&lt;li&gt;Webseite: Das Wiki ist auf Version 36 nachgeführt – mit der Tagesregel bei der Kampagne, bei den Belohnungen, bei der Ausrüstung und bei der Energie.&lt;/li&gt;&lt;/ul&gt;</content>
+  </entry>
   <entry>
     <title>Version 35: Boss-Tipp bei Stillstand, zwei neue Boss-Modelle</title>
     <id>https://dreamkeepers.de/neuigkeiten.html#v35</id>
