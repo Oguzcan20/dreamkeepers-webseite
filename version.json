@@ -1,13 +1,13 @@
 {
- "version": 36,
+ "version": 37,
  "page": "https://dreamkeepers.de/beta.html",
- "updateFrom": 35,
- "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v36/DreamKeepers-Beta-Update-v35-auf-v36.zip",
- "updateBytes": 27236863,
- "updateSha256": "530725f2494e0b20616c130497b0c74b06e178424ea1ce1d9410e3da4f4253b6",
- "notesDe": "Neu: Schon besiegte Bosse geben die volle Belohnung einmal am Tag; weitere Wiederholungen am selben Tag zählen wie eine normale Stufe und kosten 6 statt 10 Energie.",
- "notesEn": "New: bosses you have already beaten give the full reward once a day; further replays that day count as a normal stage and cost 6 instead of 10 energy.",
- "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v36/DreamKeepers-Beta.zip",
- "fullBytes": 707464051,
- "fullSha256": "62b5c59fd29add37c5c34a726d23bc351e46df9c7bebd4f550e27190003e2f24"
+ "updateFrom": 36,
+ "updateUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v37/DreamKeepers-Beta-Update-v36-auf-v37.zip",
+ "updateBytes": 27464154,
+ "updateSha256": "f588defab9703e9519e9881c644f5ac3a935a66e7007167f6241a9cd5f497c9a",
+ "notesDe": "Neu: Ausrüstung hat im Hauptwert immer mindestens 1 (kein „+0“ mehr bei frühen Ringen). Elyndor (Welt 20) und der Albtraumwächter (Welt 22) haben 3D-Modelle. Texte im Ergebnis-Fenster bleiben einzeilig.",
+ "notesEn": "New: gear always has at least 1 in its main value (no more \"+0\" on early rings). Elyndor (world 20) and the Nightmare Warden (world 22) have 3D models. Texts in the result window stay on one line.",
+ "fullUrl": "https://github.com/Oguzcan20/dreamkeepers-webseite/releases/download/beta-20261213-v37/DreamKeepers-Beta.zip",
+ "fullBytes": 707463405,
+ "fullSha256": "453ea3902774455275ccf6112a6e7653855c30b213f42b875e159ffd47cd95c9"
 }
